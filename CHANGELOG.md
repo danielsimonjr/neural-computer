@@ -8,6 +8,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Security
+
+- zod moves from 4.4.3 to 4.6.6 (dependency and override) for the high advisory on versions below 4.6.6.
+
 ### Added
 
 - **Behaviour change: `createLlmIntentHandler` defaults to a local Ollama transport.** The new `createOllamaTransport`

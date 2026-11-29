@@ -49,7 +49,7 @@
     "@json-ui/core": "file:../JSON-UI/packages/core",
     "@json-ui/headless": "file:../JSON-UI/packages/headless",
     "@json-ui/react": "file:../JSON-UI/packages/react",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "peerDependencies": {
     "react": "^19.0.0",
@@ -59,7 +59,7 @@
     "react": "$react",
     "react-dom": "$react-dom",
     "@json-ui/core": "file:../JSON-UI/packages/core",
-    "zod": "4.4.3"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@testing-library/react": "^16.3.1",
