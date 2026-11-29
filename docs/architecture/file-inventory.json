@@ -1,24 +1,24 @@
 {
-  "totalFiles": 66,
+  "totalFiles": 68,
   "byDisposition": {
-    "reachable": 37,
-    "build-entry": 3,
+    "reachable": 38,
+    "build-entry": 4,
     "test-only": 0,
-    "orphan": 1,
-    "test": 22,
+    "orphan": 0,
+    "test": 23,
     "tool": 1,
     "config": 2,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 41,
-    "tests": 22,
+    "src": 42,
+    "tests": 23,
     "tools": 1,
     "config": 2
   },
   "byPackage": {
-    "neural-computer": 63,
+    "neural-computer": 65,
     "(root)": 3
   },
   "files": [
@@ -153,14 +153,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 90
+      "loc": 94
     },
     {
       "file": "src/index.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 111
+      "loc": 115
     },
     {
       "file": "src/integration/path-c.test.tsx",
@@ -265,14 +265,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 46
+      "loc": 53
     },
     {
       "file": "src/orchestrator/limits.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 18
+      "loc": 24
     },
     {
       "file": "src/orchestrator/llm-handler.test.ts",
@@ -286,7 +286,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 465
+      "loc": 472
     },
     {
       "file": "src/orchestrator/llm-transport.ts",
@@ -308,6 +308,20 @@
       "area": "src",
       "disposition": "reachable",
       "loc": 99
+    },
+    {
+      "file": "src/orchestrator/ollama-transport.test.ts",
+      "package": "neural-computer",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 185
+    },
+    {
+      "file": "src/orchestrator/ollama-transport.ts",
+      "package": "neural-computer",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 144
     },
     {
       "file": "src/react.ts",
@@ -439,7 +453,7 @@
       "file": "src/test-setup.ts",
       "package": "neural-computer",
       "area": "src",
-      "disposition": "orphan",
+      "disposition": "build-entry",
       "loc": 8
     },
     {

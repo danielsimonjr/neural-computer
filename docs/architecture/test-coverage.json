@@ -1,17 +1,17 @@
 {
   "metadata": {
-    "totalSourceFiles": 41,
-    "totalTestFiles": 22,
-    "testedCount": 33,
+    "totalSourceFiles": 42,
+    "totalTestFiles": 23,
+    "testedCount": 34,
     "untestedCount": 8,
-    "coveragePercent": "80.5",
+    "coveragePercent": "81.0",
     "effectiveCoverage": {
       "policyLoaded": false,
-      "activeFiles": 41,
-      "testedActive": 33,
+      "activeFiles": 42,
+      "testedActive": 34,
       "activeUntested": 8,
       "excludedTotal": 0,
-      "percent": "80.5",
+      "percent": "81.0",
       "breakdown": {
         "active_untested": 8
       }
@@ -49,6 +49,7 @@
     "src/orchestrator/llm-handler.ts",
     "src/orchestrator/llm-transport.ts",
     "src/orchestrator/observation.ts",
+    "src/orchestrator/ollama-transport.ts",
     "src/renderer/error-boundary.tsx",
     "src/renderer/field-id-stability.ts",
     "src/renderer/index.ts",
@@ -75,6 +76,7 @@
       "src/orchestrator/handle-intent.test.ts",
       "src/orchestrator/llm-handler.test.ts",
       "src/orchestrator/observation.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -86,6 +88,7 @@
       "src/orchestrator/handle-intent.test.ts",
       "src/orchestrator/llm-handler.test.ts",
       "src/orchestrator/observation.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -96,6 +99,7 @@
       "src/orchestrator/handle-intent.test.ts",
       "src/orchestrator/llm-handler.test.ts",
       "src/orchestrator/observation.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -106,6 +110,7 @@
       "src/orchestrator/handle-intent.test.ts",
       "src/orchestrator/llm-handler.test.ts",
       "src/orchestrator/observation.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -117,6 +122,7 @@
       "src/orchestrator/handle-intent.test.ts",
       "src/orchestrator/llm-handler.test.ts",
       "src/orchestrator/observation.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -167,11 +173,13 @@
     ],
     "src/orchestrator/limits.ts": [
       "src/app/nc-app.test.tsx",
-      "src/orchestrator/anthropic-transport.test.ts"
+      "src/orchestrator/anthropic-transport.test.ts",
+      "src/orchestrator/ollama-transport.test.ts"
     ],
     "src/orchestrator/llm-handler.ts": [
       "src/app/nc-app.test.tsx",
-      "src/orchestrator/llm-handler.test.ts"
+      "src/orchestrator/llm-handler.test.ts",
+      "src/orchestrator/ollama-transport.test.ts"
     ],
     "src/orchestrator/llm-transport.ts": [
       "src/app/nc-app.test.tsx",
@@ -180,6 +188,10 @@
     "src/orchestrator/observation.ts": [
       "src/app/nc-app.test.tsx",
       "src/orchestrator/observation.test.ts"
+    ],
+    "src/orchestrator/ollama-transport.ts": [
+      "src/app/nc-app.test.tsx",
+      "src/orchestrator/ollama-transport.test.ts"
     ],
     "src/react.ts": [],
     "src/renderer/error-boundary.tsx": [
@@ -212,6 +224,7 @@
       "src/app/nc-app.test.tsx",
       "src/integration/path-c.test.tsx",
       "src/orchestrator/llm-handler.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx",
       "src/runtime/context.test.ts"
     ],
@@ -219,12 +232,14 @@
       "src/app/nc-app.test.tsx",
       "src/integration/path-c.test.tsx",
       "src/orchestrator/llm-handler.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx"
     ],
     "src/runtime/index.ts": [
       "src/app/nc-app.test.tsx",
       "src/integration/path-c.test.tsx",
       "src/orchestrator/llm-handler.test.ts",
+      "src/orchestrator/ollama-transport.test.ts",
       "src/renderer/nc-renderer.test.tsx"
     ],
     "src/test-setup.ts": [],
@@ -252,6 +267,7 @@
       "src/orchestrator/observation.ts",
       "src/orchestrator/llm-handler.ts",
       "src/orchestrator/llm-transport.ts",
+      "src/orchestrator/ollama-transport.ts",
       "src/orchestrator/anthropic-transport.ts",
       "src/orchestrator/limits.ts"
     ],
@@ -342,6 +358,19 @@
       "src/catalog/durable-path.ts",
       "src/catalog/limits.ts",
       "src/orchestrator/observation.ts"
+    ],
+    "src/orchestrator/ollama-transport.test.ts": [
+      "src/orchestrator/ollama-transport.ts",
+      "src/orchestrator/llm-handler.ts",
+      "src/orchestrator/limits.ts",
+      "src/catalog/index.ts",
+      "src/catalog/nc-catalog.ts",
+      "src/catalog/field-id.ts",
+      "src/catalog/durable-path.ts",
+      "src/catalog/limits.ts",
+      "src/runtime/index.ts",
+      "src/runtime/context.ts",
+      "src/runtime/freeze.ts"
     ],
     "src/renderer/field-id-stability.test.ts": [
       "src/renderer/field-id-stability.ts"

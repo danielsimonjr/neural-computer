@@ -1,88 +1,125 @@
-# Neural Computer - File Inventory
+<!-- repo-map:no-verification -->
+<!-- GENERATED FILE -- do not edit by hand.
+     Regenerate with `repo-tools map`. -->
 
-This document gives every area of the tree, the disposition of the files in
-it, and the counts. It answers "what is in this repository, and what is each
-file for". `COMPONENTS.md` describes what each module does.
+# Complete File Inventory
 
----
+This report lists each source file that the map census finds, with a disposition. The census reads the files that git tracks. Outside a git work tree, it walks the folder. The census skips tool state, dependency folders and build output (for example `.git/`, `node_modules/`, `dist/` and `target/`), and `obj/` and `bin/` for C#.
+
+**Language**: typescript
+
+**Total files**: 68
+
+## Disposition counts
+
+| Disposition | Count | Meaning |
+| --- | --: | --- |
+| `reachable` | 38 | A `src`-area file that an entry root reaches. |
+| `build-entry` | 4 | A `src`-area file that is an entry root. |
+| `test-only` | 0 | A `src`-area file that only a test reaches. |
+| `orphan` | 0 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
+| `test` | 23 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 1 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `config` | 2 | A `*.config.*` file of TypeScript or JavaScript. |
+| `example` | 0 | A file in `examples/` or `docs/`. |
+| `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
+| **Total** | **68** | |
 
 ## Per-area counts
 
-| Area      | Files  | Lines of code | What it holds                                              |
-| --------- | ------ | ------------- | ---------------------------------------------------------- |
-| `src`     | 41     | 3825          | The runtime, without test files                            |
-| `tests`   | 22     | 4025          | The `.test.ts` and `.test.tsx` files                       |
-| `tools`   | 1      | 1778          | `tools/create-dependency-graph/create-dependency-graph.ts` |
-| `config`  | 2      | 66            | Build and test configuration                               |
-| **Total** | **66** | **9694**      | —                                                          |
+| Area | Files |
+| --- | --: |
+| `config` | 2 |
+| `src` | 42 |
+| `tests` | 23 |
+| `tools` | 1 |
 
-Source: `file-inventory.json` (`byArea`, and the `loc` of each file). The line total is the same figure
-as `totalLinesOfCode` in `dependency-graph.json`.
+## Per-package counts
 
-The tree has 41 source files, 22 test files, 1 tool file and 2 configuration files. Together they make 66 files.
+| Package | Files |
+| --- | --: |
+| `(root)` | 3 |
+| `neural-computer` | 65 |
 
----
+## All files
 
-## Disposition
+| File | Package | Area | Disposition | Lines |
+| --- | --- | --- | --- | --: |
+| `src/app/index.ts` | neural-computer | src | reachable | 3 |
+| `src/app/nc-app.test.tsx` | neural-computer | tests | test | 226 |
+| `src/app/nc-app.tsx` | neural-computer | src | reachable | 96 |
+| `src/catalog/durable-path.test.ts` | neural-computer | tests | test | 19 |
+| `src/catalog/durable-path.ts` | neural-computer | src | reachable | 24 |
+| `src/catalog/field-id.test.ts` | neural-computer | tests | test | 31 |
+| `src/catalog/field-id.ts` | neural-computer | src | reachable | 26 |
+| `src/catalog/index.ts` | neural-computer | src | reachable | 24 |
+| `src/catalog/limits.ts` | neural-computer | src | reachable | 35 |
+| `src/catalog/nc-catalog.test.ts` | neural-computer | tests | test | 160 |
+| `src/catalog/nc-catalog.ts` | neural-computer | src | reachable | 151 |
+| `src/compute/index.ts` | neural-computer | src | reachable | 24 |
+| `src/compute/isolation.test.ts` | neural-computer | tests | test | 50 |
+| `src/compute/limits.ts` | neural-computer | src | reachable | 27 |
+| `src/compute/python-repl.test.ts` | neural-computer | tests | test | 248 |
+| `src/compute/python-repl.ts` | neural-computer | src | reachable | 623 |
+| `src/compute/types.ts` | neural-computer | src | reachable | 72 |
+| `src/compute/worker-path.ts` | neural-computer | src | reachable | 25 |
+| `src/core.ts` | neural-computer | src | build-entry | 94 |
+| `src/index.ts` | neural-computer | src | build-entry | 115 |
+| `src/integration/path-c.test.tsx` | neural-computer | tests | test | 562 |
+| `src/memory/index.ts` | neural-computer | src | reachable | 8 |
+| `src/memory/projection.test.ts` | neural-computer | tests | test | 93 |
+| `src/memory/projection.ts` | neural-computer | src | reachable | 106 |
+| `src/observer/index.ts` | neural-computer | src | reachable | 5 |
+| `src/observer/nc-headless-components.test.ts` | neural-computer | tests | test | 135 |
+| `src/observer/nc-headless-components.ts` | neural-computer | src | reachable | 138 |
+| `src/observer/nc-observer.test.ts` | neural-computer | tests | test | 193 |
+| `src/observer/nc-observer.ts` | neural-computer | src | reachable | 134 |
+| `src/orchestrator/anthropic-transport.test.ts` | neural-computer | tests | test | 48 |
+| `src/orchestrator/anthropic-transport.ts` | neural-computer | src | reachable | 146 |
+| `src/orchestrator/buffer-isolation.test.ts` | neural-computer | tests | test | 70 |
+| `src/orchestrator/handle-intent.test.ts` | neural-computer | tests | test | 144 |
+| `src/orchestrator/handle-intent.ts` | neural-computer | src | reachable | 75 |
+| `src/orchestrator/index.ts` | neural-computer | src | reachable | 53 |
+| `src/orchestrator/limits.ts` | neural-computer | src | reachable | 24 |
+| `src/orchestrator/llm-handler.test.ts` | neural-computer | tests | test | 511 |
+| `src/orchestrator/llm-handler.ts` | neural-computer | src | reachable | 472 |
+| `src/orchestrator/llm-transport.ts` | neural-computer | src | reachable | 95 |
+| `src/orchestrator/observation.test.ts` | neural-computer | tests | test | 85 |
+| `src/orchestrator/observation.ts` | neural-computer | src | reachable | 99 |
+| `src/orchestrator/ollama-transport.test.ts` | neural-computer | tests | test | 185 |
+| `src/orchestrator/ollama-transport.ts` | neural-computer | src | reachable | 144 |
+| `src/react.ts` | neural-computer | src | build-entry | 20 |
+| `src/renderer/error-boundary.tsx` | neural-computer | src | reachable | 45 |
+| `src/renderer/field-id-stability.test.ts` | neural-computer | tests | test | 72 |
+| `src/renderer/field-id-stability.ts` | neural-computer | src | reachable | 67 |
+| `src/renderer/index.ts` | neural-computer | src | reachable | 25 |
+| `src/renderer/input-components.test.tsx` | neural-computer | tests | test | 214 |
+| `src/renderer/input-components.tsx` | neural-computer | src | reachable | 230 |
+| `src/renderer/intent-flight-context.ts` | neural-computer | src | reachable | 15 |
+| `src/renderer/nc-renderer.test.tsx` | neural-computer | tests | test | 671 |
+| `src/renderer/nc-renderer.tsx` | neural-computer | src | reachable | 251 |
+| `src/renderer/read-only-store.test.ts` | neural-computer | tests | test | 16 |
+| `src/renderer/read-only-store.ts` | neural-computer | src | reachable | 34 |
+| `src/renderer/use-committed-tree.test.tsx` | neural-computer | tests | test | 69 |
+| `src/renderer/use-committed-tree.ts` | neural-computer | src | reachable | 28 |
+| `src/runtime/context.test.ts` | neural-computer | tests | test | 347 |
+| `src/runtime/context.ts` | neural-computer | src | reachable | 211 |
+| `src/runtime/freeze.ts` | neural-computer | src | reachable | 21 |
+| `src/runtime/index.ts` | neural-computer | src | reachable | 4 |
+| `src/test-setup.ts` | neural-computer | src | build-entry | 8 |
+| `src/types/index.ts` | neural-computer | src | reachable | 11 |
+| `src/types/nc-types.test.ts` | neural-computer | tests | test | 61 |
+| `src/types/nc-types.ts` | neural-computer | src | reachable | 189 |
+| `tools/create-dependency-graph/create-dependency-graph.ts` | (root) | tools | tool | 1778 |
+| `tsup.config.ts` | (root) | config | config | 40 |
+| `vitest.config.ts` | (root) | config | config | 26 |
 
-| Disposition   | Files | Meaning                                                       |
-| ------------- | ----- | ------------------------------------------------------------- |
-| `reachable`   | 37    | An entry root reaches the file through imports                |
-| `build-entry` | 3     | An entry point: `src/index.ts`, `src/core.ts`, `src/react.ts` |
-| `orphan`      | 1     | No importer found by static analysis                          |
-| `test`        | 22    | A `.test.ts` or `.test.tsx` file                              |
-| `tool`        | 1     | Developer tooling, not shipped                                |
-| `config`      | 2     | Build and test configuration                                  |
-| `test-only`   | 0     | Reached only from a test                                      |
-| `bench`       | 0     | This repository has no benchmark area                         |
-| `example`     | 0     | Examples live outside the mapped tree                         |
+## Skipped links
 
-Source: `file-inventory.json` (`byDisposition`).
+Links (symbolic links and junctions) that the census did not follow. A link can point to another repository, so no file behind a link is in this inventory or in the graph.
 
-## A disposition count is not a list of files to delete
+_None._
 
-One file carries the `orphan` disposition and `noImporterFileCount` is 1. That
-is a static-analysis result, and it is not a deletion list. The file is
-`src/test-setup.ts`. `vitest.config.ts` loads it in `setupFiles`, and no import reaches it.
+## Warnings
 
-- A static parser cannot see a dynamic `import()`, so a file that only such an
-  import reaches looks orphaned.
-- A barrel file exists to be imported by a consumer, not by this tree.
-- An export that nothing here uses can still be public API. Removing such an
-  export from an entry point or a barrel is a **breaking change**.
-
-`unused-analysis.md` lists the files and the exports and carries the same
-caveats. Triage each entry against the source before acting on it.
-
----
-
-## Related documentation
-
-- [`OVERVIEW.md`](./OVERVIEW.md) — the project summary and the key metrics
-- [`COMPONENTS.md`](./COMPONENTS.md) — what each module does
-- [`DEPENDENCY_GRAPH.md`](./DEPENDENCY_GRAPH.md) — who imports whom (generated)
-- [`unused-analysis.md`](./unused-analysis.md) — files and exports with no importer (generated)
-
----
-
-## Verification
-
-Generated 2026-10-16 by `repo-tools map`.
-Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <repo> --docs=docs/architecture`
-
-| Claim                | Value | Source                |
-| -------------------- | ----- | --------------------- |
-| totalFiles           | 66    | file-inventory.json   |
-| totalSourceFiles     | 66    | dependency-graph.json |
-| totalTypeScriptFiles | 66    | dependency-graph.json |
-| totalLinesOfCode     | 9694  | dependency-graph.json |
-| entryRoots           | 3     | dependency-graph.json |
-| reachableFiles       | 40    | dependency-graph.json |
-| orphanedFiles        | 1     | dependency-graph.json |
-| dormantFiles         | 1     | dependency-graph.json |
-| testOnlyFiles        | 0     | dependency-graph.json |
-| noImporterFileCount  | 1     | unused-analysis.json  |
-
-`reachableFiles` is 40 and the `reachable` disposition is 37. The two count
-different sets: the reachability figure includes the 3 entry roots, which the
-disposition table files separately as `build-entry`. 37 + 3 = 40.
+_None._

@@ -8,52 +8,52 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 41 |
-| Total Test Files | 22 |
-| Source Files with Tests | 33 |
+| Total Source Files | 42 |
+| Total Test Files | 23 |
+| Source Files with Tests | 34 |
 | Source Files without Tests | 8 |
-| Coverage (raw, direct-import) | **80.5%** |
+| Coverage (raw, direct-import) | **81.0%** |
 ---
 
-## Source Files Without Test Coverage
+## Source Files Not Imported By A Test
 
 The following 8 source files are not directly imported by any test file:
 
 ### app/
 
-- `src/app/index.ts` → Expected test: `tests/unit/app/index.test.ts`
+- `src/app/index.ts`
 
 ### root/
 
-- `src/core.ts` → Expected test: `tests/unit/root/core.test.ts`
-- `src/index.ts` → Expected test: `tests/unit/root/index.test.ts`
-- `src/react.ts` → Expected test: `tests/unit/root/react.test.ts`
-- `src/test-setup.ts` → Expected test: `tests/unit/root/test-setup.test.ts`
+- `src/core.ts`
+- `src/index.ts`
+- `src/react.ts`
+- `src/test-setup.ts`
 
 ### memory/
 
-- `src/memory/index.ts` → Expected test: `tests/unit/memory/index.test.ts`
+- `src/memory/index.ts`
 
 ### observer/
 
-- `src/observer/index.ts` → Expected test: `tests/unit/observer/index.test.ts`
+- `src/observer/index.ts`
 
 ### renderer/
 
-- `src/renderer/intent-flight-context.ts` → Expected test: `tests/unit/renderer/intent-flight-context.test.ts`
+- `src/renderer/intent-flight-context.ts`
 
 ---
 
-## Source Files With Test Coverage
+## Source Files Imported By A Test
 
 | Source File | Test Files |
 |-------------|------------|
 | `app/nc-app.tsx` | `nc-app.test.tsx` |
-| `catalog/durable-path.ts` | `nc-app.test.tsx`, `durable-path.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
-| `catalog/field-id.ts` | `nc-app.test.tsx`, `field-id.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
-| `catalog/index.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
-| `catalog/limits.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
-| `catalog/nc-catalog.ts` | `nc-app.test.tsx`, `nc-catalog.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `catalog/durable-path.ts` | `nc-app.test.tsx`, `durable-path.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `catalog/field-id.ts` | `nc-app.test.tsx`, `field-id.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `catalog/index.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `catalog/limits.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `catalog/nc-catalog.ts` | `nc-app.test.tsx`, `nc-catalog.test.ts`, `path-c.test.tsx`, `nc-observer.test.ts`, `handle-intent.test.ts`, `llm-handler.test.ts`, `observation.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
 | `compute/index.ts` | `python-repl.test.ts`, `llm-handler.test.ts` |
 | `compute/limits.ts` | `python-repl.test.ts`, `llm-handler.test.ts` |
 | `compute/python-repl.ts` | `python-repl.test.ts`, `llm-handler.test.ts` |
@@ -65,10 +65,11 @@ The following 8 source files are not directly imported by any test file:
 | `orchestrator/anthropic-transport.ts` | `nc-app.test.tsx`, `anthropic-transport.test.ts` |
 | `orchestrator/handle-intent.ts` | `nc-app.test.tsx`, `handle-intent.test.ts` |
 | `orchestrator/index.ts` | `nc-app.test.tsx` |
-| `orchestrator/limits.ts` | `nc-app.test.tsx`, `anthropic-transport.test.ts` |
-| `orchestrator/llm-handler.ts` | `nc-app.test.tsx`, `llm-handler.test.ts` |
+| `orchestrator/limits.ts` | `nc-app.test.tsx`, `anthropic-transport.test.ts`, `ollama-transport.test.ts` |
+| `orchestrator/llm-handler.ts` | `nc-app.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts` |
 | `orchestrator/llm-transport.ts` | `nc-app.test.tsx`, `llm-handler.test.ts` |
 | `orchestrator/observation.ts` | `nc-app.test.tsx`, `observation.test.ts` |
+| `orchestrator/ollama-transport.ts` | `nc-app.test.tsx`, `ollama-transport.test.ts` |
 | `renderer/error-boundary.tsx` | `path-c.test.tsx` |
 | `renderer/field-id-stability.ts` | `path-c.test.tsx`, `field-id-stability.test.ts` |
 | `renderer/index.ts` | `path-c.test.tsx` |
@@ -76,9 +77,9 @@ The following 8 source files are not directly imported by any test file:
 | `renderer/nc-renderer.tsx` | `path-c.test.tsx`, `nc-renderer.test.tsx` |
 | `renderer/read-only-store.ts` | `read-only-store.test.ts` |
 | `renderer/use-committed-tree.ts` | `path-c.test.tsx`, `use-committed-tree.test.tsx` |
-| `runtime/context.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
-| `runtime/freeze.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `nc-renderer.test.tsx` |
-| `runtime/index.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `nc-renderer.test.tsx` |
+| `runtime/context.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
+| `runtime/freeze.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx` |
+| `runtime/index.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx` |
 | `types/index.ts` | `field-id.test.ts` |
 | `types/nc-types.ts` | `field-id.test.ts`, `nc-types.test.ts` |
 
@@ -88,7 +89,7 @@ The following 8 source files are not directly imported by any test file:
 
 | Test File | Imports from Source |
 |-----------|---------------------|
-| `app/nc-app.test.tsx` | 16 files |
+| `app/nc-app.test.tsx` | 17 files |
 | `catalog/durable-path.test.ts` | 1 files |
 | `catalog/field-id.test.ts` | 3 files |
 | `catalog/nc-catalog.test.ts` | 1 files |
@@ -103,6 +104,7 @@ The following 8 source files are not directly imported by any test file:
 | `orchestrator/handle-intent.test.ts` | 6 files |
 | `orchestrator/llm-handler.test.ts` | 15 files |
 | `orchestrator/observation.test.ts` | 6 files |
+| `orchestrator/ollama-transport.test.ts` | 11 files |
 | `renderer/field-id-stability.test.ts` | 1 files |
 | `renderer/input-components.test.tsx` | 1 files |
 | `renderer/nc-renderer.test.tsx` | 9 files |

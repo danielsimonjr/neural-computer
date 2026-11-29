@@ -164,10 +164,10 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim                | Value | Source                |
 | -------------------- | ----- | --------------------- |
-| totalFiles           | 66    | file-inventory.json   |
+| totalFiles           | 68    | file-inventory.json   |
 | totalModules         | 4     | dependency-graph.json |
 | runtimeCircularDeps  | 0     | dependency-graph.json |
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
-| totalTypeOnlyImports | 15    | dependency-graph.json |
+| totalTypeOnlyImports | 16    | dependency-graph.json |
 
 The loop has one direction: staging, then intent, then commit, then render. `runtimeCircularDeps` of 0 is what makes that direction checkable.

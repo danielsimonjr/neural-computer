@@ -2,9 +2,9 @@ metadata:
   name: neural-computer
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 66
+  totalFiles: 68
   totalModules: 4
-  totalExports: 365
+  totalExports: 381
 modules:
   src:
     src/app/index.ts:
@@ -343,6 +343,7 @@ modules:
             - CreateStubIntentHandlerOptions
             - createLlmIntentHandler
             - composeNcObservation
+            - createOllamaTransport
             - createAnthropicTransport
             - createAnthropicIntentHandler
             - NCLlmError
@@ -351,6 +352,8 @@ modules:
             - NC_LLM_MAX_ROUNDS
             - NC_LLM_DEFAULT_MAX_TOKENS
             - NC_DEFAULT_ANTHROPIC_MODEL
+            - NC_DEFAULT_OLLAMA_URL
+            - NC_DEFAULT_OLLAMA_MODEL
             - CreateLlmIntentHandlerOptions
             - DurableWrite
             - NCLlmTransport
@@ -358,6 +361,7 @@ modules:
             - NCLlmContent
             - NCLlmTool
             - CreateAnthropicTransportOptions
+            - CreateOllamaTransportOptions
             - NCLlmErrorCode
           typeOnly: false
         - file: src/observer/index.ts
@@ -416,6 +420,7 @@ modules:
         - CreateStubIntentHandlerOptions
         - createLlmIntentHandler
         - composeNcObservation
+        - createOllamaTransport
         - createAnthropicTransport
         - createAnthropicIntentHandler
         - NCLlmError
@@ -424,6 +429,8 @@ modules:
         - NC_LLM_MAX_ROUNDS
         - NC_LLM_DEFAULT_MAX_TOKENS
         - NC_DEFAULT_ANTHROPIC_MODEL
+        - NC_DEFAULT_OLLAMA_URL
+        - NC_DEFAULT_OLLAMA_MODEL
         - CreateLlmIntentHandlerOptions
         - DurableWrite
         - NCLlmTransport
@@ -431,6 +438,7 @@ modules:
         - NCLlmContent
         - NCLlmTool
         - CreateAnthropicTransportOptions
+        - CreateOllamaTransportOptions
         - NCLlmErrorCode
         - createNCObserver
         - ncHeadlessRegistry
@@ -517,6 +525,7 @@ modules:
             - CreateStubIntentHandlerOptions
             - createLlmIntentHandler
             - composeNcObservation
+            - createOllamaTransport
             - createAnthropicTransport
             - createAnthropicIntentHandler
             - NCLlmError
@@ -525,6 +534,8 @@ modules:
             - NC_LLM_MAX_ROUNDS
             - NC_LLM_DEFAULT_MAX_TOKENS
             - NC_DEFAULT_ANTHROPIC_MODEL
+            - NC_DEFAULT_OLLAMA_URL
+            - NC_DEFAULT_OLLAMA_MODEL
             - CreateLlmIntentHandlerOptions
             - DurableWrite
             - NCLlmTransport
@@ -532,6 +543,7 @@ modules:
             - NCLlmContent
             - NCLlmTool
             - CreateAnthropicTransportOptions
+            - CreateOllamaTransportOptions
             - NCLlmErrorCode
           typeOnly: false
         - file: src/app/index.ts
@@ -607,6 +619,7 @@ modules:
         - CreateStubIntentHandlerOptions
         - createLlmIntentHandler
         - composeNcObservation
+        - createOllamaTransport
         - createAnthropicTransport
         - createAnthropicIntentHandler
         - NCLlmError
@@ -615,6 +628,8 @@ modules:
         - NC_LLM_MAX_ROUNDS
         - NC_LLM_DEFAULT_MAX_TOKENS
         - NC_DEFAULT_ANTHROPIC_MODEL
+        - NC_DEFAULT_OLLAMA_URL
+        - NC_DEFAULT_OLLAMA_MODEL
         - CreateLlmIntentHandlerOptions
         - DurableWrite
         - NCLlmTransport
@@ -622,6 +637,7 @@ modules:
         - NCLlmContent
         - NCLlmTool
         - CreateAnthropicTransportOptions
+        - CreateOllamaTransportOptions
         - NCLlmErrorCode
         - NCApp
         - NCAppProps
@@ -804,6 +820,11 @@ modules:
             - NCLlmCompleteRequest
             - NCLlmCompleteResponse
           typeOnly: false
+        - file: src/orchestrator/ollama-transport.ts
+          imports:
+            - createOllamaTransport
+            - CreateOllamaTransportOptions
+          typeOnly: false
         - file: src/orchestrator/anthropic-transport.ts
           imports:
             - createAnthropicTransport
@@ -819,6 +840,8 @@ modules:
             - NC_LLM_MAX_TOOL_RESULT_BYTES
             - NC_LLM_DEFAULT_MAX_TOKENS
             - NC_DEFAULT_ANTHROPIC_MODEL
+            - NC_DEFAULT_OLLAMA_URL
+            - NC_DEFAULT_OLLAMA_MODEL
           typeOnly: false
       exports:
         - createStubIntentHandler
@@ -838,6 +861,8 @@ modules:
         - NCLlmTool
         - NCLlmCompleteRequest
         - NCLlmCompleteResponse
+        - createOllamaTransport
+        - CreateOllamaTransportOptions
         - createAnthropicTransport
         - createAnthropicIntentHandler
         - CreateAnthropicTransportOptions
@@ -848,6 +873,8 @@ modules:
         - NC_LLM_MAX_TOOL_RESULT_BYTES
         - NC_LLM_DEFAULT_MAX_TOKENS
         - NC_DEFAULT_ANTHROPIC_MODEL
+        - NC_DEFAULT_OLLAMA_URL
+        - NC_DEFAULT_OLLAMA_MODEL
     src/orchestrator/limits.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -860,6 +887,8 @@ modules:
         - NC_LLM_MAX_TOOL_RESULT_BYTES
         - NC_LLM_DEFAULT_MAX_TOKENS
         - NC_DEFAULT_ANTHROPIC_MODEL
+        - NC_DEFAULT_OLLAMA_URL
+        - NC_DEFAULT_OLLAMA_MODEL
     src/orchestrator/llm-handler.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -901,6 +930,10 @@ modules:
           imports:
             - composeNcObservation
           typeOnly: false
+        - file: src/orchestrator/ollama-transport.ts
+          imports:
+            - createOllamaTransport
+          typeOnly: false
       exports:
         - DurableWrite
         - CreateLlmIntentHandlerOptions
@@ -935,6 +968,25 @@ modules:
         - ComposeNcObservationInput
         - NcObservation
         - composeNcObservation
+    src/orchestrator/ollama-transport.ts:
+      externalDependencies: []
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/orchestrator/limits.ts
+          imports:
+            - NC_DEFAULT_OLLAMA_MODEL
+            - NC_DEFAULT_OLLAMA_URL
+            - NC_LLM_DEFAULT_MAX_TOKENS
+          typeOnly: false
+        - file: src/orchestrator/llm-transport.ts
+          imports:
+            - NCLlmCompleteRequest
+            - NCLlmContent
+            - NCLlmTransport
+          typeOnly: true
+      exports:
+        - CreateOllamaTransportOptions
+        - createOllamaTransport
     src/react.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -1477,6 +1529,35 @@ modules:
             - composeNcObservation
           typeOnly: false
       exports: []
+    src/orchestrator/ollama-transport.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/orchestrator/ollama-transport.ts
+          imports:
+            - createOllamaTransport
+          typeOnly: false
+        - file: src/orchestrator/llm-handler.ts
+          imports:
+            - createLlmIntentHandler
+          typeOnly: false
+        - file: src/orchestrator/limits.ts
+          imports:
+            - NC_DEFAULT_OLLAMA_MODEL
+            - NC_DEFAULT_OLLAMA_URL
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+      exports: []
     src/renderer/field-id-stability.test.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -1617,20 +1698,20 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 66
-  totalSourceFiles: 66
+  totalTypeScriptFiles: 68
+  totalSourceFiles: 68
   totalModules: 4
-  totalLinesOfCode: 9694
-  totalExports: 365
-  entryRoots: 3
-  reachableFiles: 40
-  dormantFiles: 1
-  orphanedFiles: 1
+  totalLinesOfCode: 10051
+  totalExports: 381
+  entryRoots: 4
+  reachableFiles: 42
+  dormantFiles: 0
+  orphanedFiles: 0
   testOnlyFiles: 0
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
-  totalTypeOnlyImports: 15
-  noImporterFileCount: 1
+  totalTypeOnlyImports: 16
+  noImporterFileCount: 0
   unusedExportsCount: 3
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
@@ -1638,20 +1719,20 @@ statistics:
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
   totalClasses: 5
-  totalInterfaces: 24
-  totalFunctions: 24
+  totalInterfaces: 25
+  totalFunctions: 25
   totalTypeGuards: 3
   totalEnums: 0
-  totalConstants: 43
-  totalReExports: 257
+  totalConstants: 45
+  totalReExports: 269
 reachability:
   roots:
     - src/index.ts
     - src/core.ts
     - src/react.ts
-  reachableCount: 40
-  dormantCount: 1
-  orphaned:
     - src/test-setup.ts
+  reachableCount: 42
+  dormantCount: 0
+  orphaned: []
   testOnly: []
 warnings: []

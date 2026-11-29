@@ -37,14 +37,14 @@ npx vitest run -t "reconcile"
 
 ## Architecture in one paragraph
 
-NC is a **composer**. Sibling libraries: `@json-ui/core` + `@json-ui/react` + `@json-ui/headless`, `@danielsimonjr/memoryjs`. User input accumulates in a staging buffer; a named action flushes an `IntentEvent` to `NCIntentHandler`. Invalid trees never reach JSON-UI (last-good stays on screen). The observer shadows successful commits. `createPythonRepl` owns a persistent CPython worker. `createLlmIntentHandler` is the production intent handler (injected transport; Anthropic adapter included). Seven named state surfaces, thirteen testable invariants, backpressure that disables buttons.
+NC is a **composer**. Sibling libraries: `@json-ui/core` + `@json-ui/react` + `@json-ui/headless`, `@danielsimonjr/memoryjs`. User input accumulates in a staging buffer; a named action flushes an `IntentEvent` to `NCIntentHandler`. Invalid trees never reach JSON-UI (last-good stays on screen). The observer shadows successful commits. `createPythonRepl` owns a persistent CPython worker. `createLlmIntentHandler` is the production intent handler (default transport: local Ollama; Anthropic adapter opt-in). Seven named state surfaces, thirteen testable invariants, backpressure that disables buttons.
 
 Module map (`src/index.ts` / `src/core.ts` / `src/react.ts`):
 
 - `types/` — `NCRuntime`, `NCIntentHandler`, `NCCatalogVersion`, `NCObserver`
 - `catalog/` — `ncStarterCatalog` + `NC_CATALOG_VERSION` (`nc-starter-0.3`)
 - `runtime/` — `createNCRuntime` (sync; backpressure + handler slot + observer)
-- `orchestrator/` — `createStubIntentHandler`, `createLlmIntentHandler`, Anthropic transport
+- `orchestrator/` — `createStubIntentHandler`, `createLlmIntentHandler`, Ollama transport (default), Anthropic transport (opt-in)
 - `renderer/` — `NCRenderer`, input components, `useCommittedTree`
 - `memory/` — `defaultNCProjection`
 - `app/` — `NCApp`
