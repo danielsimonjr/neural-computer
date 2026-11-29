@@ -86,8 +86,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/orchestrator/llm-transport.ts`                        | neural-computer | src    | reachable   |    95 |
 | `src/orchestrator/observation.test.ts`                     | neural-computer | tests  | test        |    85 |
 | `src/orchestrator/observation.ts`                          | neural-computer | src    | reachable   |    99 |
-| `src/orchestrator/ollama-transport.test.ts`                | neural-computer | tests  | test        |   185 |
-| `src/orchestrator/ollama-transport.ts`                     | neural-computer | src    | reachable   |   144 |
+| `src/orchestrator/ollama-transport.test.ts`                | neural-computer | tests  | test        |   210 |
+| `src/orchestrator/ollama-transport.ts`                     | neural-computer | src    | reachable   |   153 |
 | `src/react.ts`                                             | neural-computer | src    | build-entry |    20 |
 | `src/renderer/error-boundary.tsx`                          | neural-computer | src    | reachable   |    45 |
 | `src/renderer/field-id-stability.test.ts`                  | neural-computer | tests  | test        |    72 |

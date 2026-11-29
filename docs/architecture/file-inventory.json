@@ -314,14 +314,14 @@
       "package": "neural-computer",
       "area": "tests",
       "disposition": "test",
-      "loc": 185
+      "loc": 210
     },
     {
       "file": "src/orchestrator/ollama-transport.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 144
+      "loc": 153
     },
     {
       "file": "src/react.ts",

@@ -21,6 +21,11 @@ export interface CreateOllamaTransportOptions {
   baseUrl?: string;
   model?: string;
   maxTokens?: number;
+  /**
+   * Context window sent as `options.num_ctx`. Falls back to
+   * `NC_OLLAMA_NUM_CTX`. When neither is set, the server default applies.
+   */
+  numCtx?: number;
   /** Inject a fetch function (tests). Production uses the global fetch. */
   fetch?: typeof fetch;
 }
@@ -107,6 +112,8 @@ export function createOllamaTransport(
   const model =
     options.model ?? env("NC_OLLAMA_MODEL") ?? NC_DEFAULT_OLLAMA_MODEL;
   const maxTokens = options.maxTokens ?? NC_LLM_DEFAULT_MAX_TOKENS;
+  const envCtx = Number(env("NC_OLLAMA_NUM_CTX"));
+  const numCtx = options.numCtx ?? (envCtx > 0 ? envCtx : undefined);
   const fetchFn =
     options.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
   let round = 0;
@@ -125,7 +132,9 @@ export function createOllamaTransport(
             parameters: tool.input_schema,
           },
         })),
-        options: { num_predict: maxTokens },
+        options: numCtx
+          ? { num_predict: maxTokens, num_ctx: numCtx }
+          : { num_predict: maxTokens },
       };
       const res = await fetchFn(`${baseUrl}/api/chat`, {
         method: "POST",

@@ -117,6 +117,31 @@ describe("createOllamaTransport", () => {
     expect(result.content).toEqual([{ type: "text", text: "hi" }]);
   });
 
+  it("sends num_ctx only when numCtx or NC_OLLAMA_NUM_CTX is set", async () => {
+    const fetchFn = vi.fn(async () =>
+      reply({ role: "assistant", content: "hi" }),
+    );
+    await createOllamaTransport({
+      fetch: fetchFn as unknown as typeof fetch,
+    }).complete(request);
+    await createOllamaTransport({
+      fetch: fetchFn as unknown as typeof fetch,
+      numCtx: 4096,
+    }).complete(request);
+    vi.stubEnv("NC_OLLAMA_NUM_CTX", "8192");
+    await createOllamaTransport({
+      fetch: fetchFn as unknown as typeof fetch,
+    }).complete(request);
+    const opts = fetchFn.mock.calls.map(
+      (c) =>
+        JSON.parse(String((c as unknown as [string, RequestInit])[1].body))
+          .options,
+    );
+    expect(opts[0].num_ctx).toBeUndefined();
+    expect(opts[1].num_ctx).toBe(4096);
+    expect(opts[2].num_ctx).toBe(8192);
+  });
+
   it("throws on an HTTP error", async () => {
     const fetchFn = vi.fn(
       async () =>

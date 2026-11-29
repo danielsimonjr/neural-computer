@@ -260,7 +260,7 @@ function createLlmIntentHandler(
 
 Same signature as the stub. Requires `runtime`, `catalog`, `onTreeCommit`, and an `NCLlmTransport`. Optional `repl` advertises Python tools. `durable_write` is always advertised; optional `onDurableWrite` overrides the store. The model must call `commit_ui_tree` with a catalog-valid tree within `maxRounds` (default 8). Invalid trees come back as tool errors. Spec: `docs/specs/2026-08-29-llm-intent-handler-design.md`.
 
-The default transport is `createOllamaTransport`: a local Ollama server (`POST /api/chat`), no API key. `NC_OLLAMA_URL` (default `NC_DEFAULT_OLLAMA_URL`, `http://127.0.0.1:11434`) and `NC_OLLAMA_MODEL` (default `NC_DEFAULT_OLLAMA_MODEL`) override it. Inject `fetch` in tests. `createAnthropicIntentHandler` / `createAnthropicTransport` are opt-in: they map this onto Anthropic Messages and use the API key. Inject `send` in tests. This handler commits complete trees; it does not POST JSON patches to `useCommittedTree`.
+The default transport is `createOllamaTransport`: a local Ollama server (`POST /api/chat`), no API key. `NC_OLLAMA_URL` (default `NC_DEFAULT_OLLAMA_URL`, `http://127.0.0.1:11434`) and `NC_OLLAMA_MODEL` (default `NC_DEFAULT_OLLAMA_MODEL`) override it. `numCtx` or `NC_OLLAMA_NUM_CTX` sets `options.num_ctx`; without it the server default applies. Inject `fetch` in tests. `createAnthropicIntentHandler` / `createAnthropicTransport` are opt-in: they map this onto Anthropic Messages and use the API key. Inject `send` in tests. This handler commits complete trees; it does not POST JSON patches to `useCommittedTree`.
 
 `durable_write` is always advertised. It prefers `onDurableWrite`, then `durableStore.write` (memoryjs `onWrite`), then `durableStore.set` (in-memory).
 

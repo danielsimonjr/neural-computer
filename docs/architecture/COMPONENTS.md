@@ -116,7 +116,7 @@ Barrel.
 
 ### `src/orchestrator/ollama-transport.ts`
 
-`createOllamaTransport`: the default transport of `createLlmIntentHandler`. It calls a local Ollama server (`POST /api/chat`) and needs no API key. Inject `fetch` in tests. Defaults `NC_DEFAULT_OLLAMA_URL` and `NC_DEFAULT_OLLAMA_MODEL`; `NC_OLLAMA_URL` and `NC_OLLAMA_MODEL` override them.
+`createOllamaTransport`: the default transport of `createLlmIntentHandler`. It calls a local Ollama server (`POST /api/chat`) and needs no API key. Inject `fetch` in tests. Defaults `NC_DEFAULT_OLLAMA_URL` and `NC_DEFAULT_OLLAMA_MODEL`; `NC_OLLAMA_URL` and `NC_OLLAMA_MODEL` override them. `numCtx` or `NC_OLLAMA_NUM_CTX` sets `options.num_ctx`.
 
 **Tests**: `ollama-transport.test.ts`.
 
@@ -273,7 +273,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | ---------------- | ----- | ---------------------- |
 | totalFiles       | 68    | file-inventory.json    |
 | totalSourceFiles | 68    | dependency-graph.json  |
-| totalLinesOfCode | 10051 | dependency-graph.json  |
+| totalLinesOfCode | 10085 | dependency-graph.json  |
 | totalModules     | 4     | dependency-graph.json  |
 | totalSymbols     | 112   | duplicate-symbols.json |
 | duplicateCount   | 0     | duplicate-symbols.json |
