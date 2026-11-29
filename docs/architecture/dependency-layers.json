@@ -655,6 +655,7 @@
               "CreateStubIntentHandlerOptions",
               "createLlmIntentHandler",
               "composeNcObservation",
+              "createOllamaTransport",
               "createAnthropicTransport",
               "createAnthropicIntentHandler",
               "NCLlmError",
@@ -663,6 +664,8 @@
               "NC_LLM_MAX_ROUNDS",
               "NC_LLM_DEFAULT_MAX_TOKENS",
               "NC_DEFAULT_ANTHROPIC_MODEL",
+              "NC_DEFAULT_OLLAMA_URL",
+              "NC_DEFAULT_OLLAMA_MODEL",
               "CreateLlmIntentHandlerOptions",
               "DurableWrite",
               "NCLlmTransport",
@@ -670,6 +673,7 @@
               "NCLlmContent",
               "NCLlmTool",
               "CreateAnthropicTransportOptions",
+              "CreateOllamaTransportOptions",
               "NCLlmErrorCode"
             ],
             "reExport": true
@@ -738,6 +742,7 @@
           "CreateStubIntentHandlerOptions",
           "createLlmIntentHandler",
           "composeNcObservation",
+          "createOllamaTransport",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "NCLlmError",
@@ -746,6 +751,8 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
           "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -753,6 +760,7 @@
           "NCLlmContent",
           "NCLlmTool",
           "CreateAnthropicTransportOptions",
+          "CreateOllamaTransportOptions",
           "NCLlmErrorCode",
           "createNCObserver",
           "ncHeadlessRegistry",
@@ -805,6 +813,7 @@
           "CreateStubIntentHandlerOptions",
           "createLlmIntentHandler",
           "composeNcObservation",
+          "createOllamaTransport",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "NCLlmError",
@@ -813,6 +822,8 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
           "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -820,6 +831,7 @@
           "NCLlmContent",
           "NCLlmTool",
           "CreateAnthropicTransportOptions",
+          "CreateOllamaTransportOptions",
           "NCLlmErrorCode",
           "createNCObserver",
           "ncHeadlessRegistry",
@@ -1018,6 +1030,7 @@
               "CreateStubIntentHandlerOptions",
               "createLlmIntentHandler",
               "composeNcObservation",
+              "createOllamaTransport",
               "createAnthropicTransport",
               "createAnthropicIntentHandler",
               "NCLlmError",
@@ -1026,6 +1039,8 @@
               "NC_LLM_MAX_ROUNDS",
               "NC_LLM_DEFAULT_MAX_TOKENS",
               "NC_DEFAULT_ANTHROPIC_MODEL",
+              "NC_DEFAULT_OLLAMA_URL",
+              "NC_DEFAULT_OLLAMA_MODEL",
               "CreateLlmIntentHandlerOptions",
               "DurableWrite",
               "NCLlmTransport",
@@ -1033,6 +1048,7 @@
               "NCLlmContent",
               "NCLlmTool",
               "CreateAnthropicTransportOptions",
+              "CreateOllamaTransportOptions",
               "NCLlmErrorCode"
             ],
             "reExport": true
@@ -1121,6 +1137,7 @@
           "CreateStubIntentHandlerOptions",
           "createLlmIntentHandler",
           "composeNcObservation",
+          "createOllamaTransport",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "NCLlmError",
@@ -1129,6 +1146,8 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
           "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -1136,6 +1155,7 @@
           "NCLlmContent",
           "NCLlmTool",
           "CreateAnthropicTransportOptions",
+          "CreateOllamaTransportOptions",
           "NCLlmErrorCode",
           "NCApp",
           "NCAppProps",
@@ -1202,6 +1222,7 @@
           "CreateStubIntentHandlerOptions",
           "createLlmIntentHandler",
           "composeNcObservation",
+          "createOllamaTransport",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "NCLlmError",
@@ -1210,6 +1231,8 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
           "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -1217,6 +1240,7 @@
           "NCLlmContent",
           "NCLlmTool",
           "CreateAnthropicTransportOptions",
+          "CreateOllamaTransportOptions",
           "NCLlmErrorCode",
           "NCApp",
           "NCAppProps",
@@ -1577,6 +1601,14 @@
             "reExport": true
           },
           {
+            "file": "./ollama-transport",
+            "imports": [
+              "createOllamaTransport",
+              "CreateOllamaTransportOptions"
+            ],
+            "reExport": true
+          },
+          {
             "file": "./anthropic-transport",
             "imports": [
               "createAnthropicTransport",
@@ -1594,7 +1626,9 @@
               "NC_LLM_MAX_TOOLS_PER_ROUND",
               "NC_LLM_MAX_TOOL_RESULT_BYTES",
               "NC_LLM_DEFAULT_MAX_TOKENS",
-              "NC_DEFAULT_ANTHROPIC_MODEL"
+              "NC_DEFAULT_ANTHROPIC_MODEL",
+              "NC_DEFAULT_OLLAMA_URL",
+              "NC_DEFAULT_OLLAMA_MODEL"
             ],
             "reExport": true
           }
@@ -1618,6 +1652,8 @@
           "NCLlmTool",
           "NCLlmCompleteRequest",
           "NCLlmCompleteResponse",
+          "createOllamaTransport",
+          "CreateOllamaTransportOptions",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "CreateAnthropicTransportOptions",
@@ -1627,7 +1663,9 @@
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL"
+          "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL"
         ],
         "reExported": [
           "createStubIntentHandler",
@@ -1647,6 +1685,8 @@
           "NCLlmTool",
           "NCLlmCompleteRequest",
           "NCLlmCompleteResponse",
+          "createOllamaTransport",
+          "CreateOllamaTransportOptions",
           "createAnthropicTransport",
           "createAnthropicIntentHandler",
           "CreateAnthropicTransportOptions",
@@ -1656,7 +1696,9 @@
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL"
+          "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL"
         ]
       },
       "src/orchestrator/limits.ts": {
@@ -1672,7 +1714,9 @@
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL"
+          "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL"
         ],
         "constants": [
           "NC_OBSERVATION_MAX_BYTES",
@@ -1681,7 +1725,9 @@
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL"
+          "NC_DEFAULT_ANTHROPIC_MODEL",
+          "NC_DEFAULT_OLLAMA_URL",
+          "NC_DEFAULT_OLLAMA_MODEL"
         ]
       },
       "src/orchestrator/llm-handler.ts": {
@@ -1748,6 +1794,12 @@
             "imports": [
               "composeNcObservation"
             ]
+          },
+          {
+            "file": "./ollama-transport",
+            "imports": [
+              "createOllamaTransport"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -1811,6 +1863,40 @@
         ],
         "functions": [
           "composeNcObservation"
+        ]
+      },
+      "src/orchestrator/ollama-transport.ts": {
+        "description": "Options for {@link createOllamaTransport}. `baseUrl` falls back to",
+        "externalDependencies": [],
+        "nodeDependencies": [],
+        "internalDependencies": [
+          {
+            "file": "./limits",
+            "imports": [
+              "NC_DEFAULT_OLLAMA_MODEL",
+              "NC_DEFAULT_OLLAMA_URL",
+              "NC_LLM_DEFAULT_MAX_TOKENS"
+            ]
+          },
+          {
+            "file": "./llm-transport",
+            "imports": [
+              "NCLlmCompleteRequest",
+              "NCLlmContent",
+              "NCLlmTransport"
+            ],
+            "typeOnly": true
+          }
+        ],
+        "workspaceDependencies": [],
+        "exports": [
+          "createOllamaTransport"
+        ],
+        "interfaces": [
+          "CreateOllamaTransportOptions"
+        ],
+        "functions": [
+          "createOllamaTransport"
         ]
       }
     },
@@ -2438,7 +2524,8 @@
         "src/orchestrator/limits.ts",
         "src/orchestrator/llm-handler.ts",
         "src/orchestrator/llm-transport.ts",
-        "src/orchestrator/observation.ts"
+        "src/orchestrator/observation.ts",
+        "src/orchestrator/ollama-transport.ts"
       ]
     },
     {

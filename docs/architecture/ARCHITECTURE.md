@@ -138,7 +138,7 @@ Input components bind to staging via `useStagingField`. `NCButton` forwards `{na
 
 `createStubIntentHandler` requires `catalog`. It maps an `IntentEvent` to a `UITree` via `nextTree`, **validates** that tree, and calls `onTreeCommit` only on success. Invalid `nextTree` results reject; `onTreeCommit` is not called.
 
-`createLlmIntentHandler` is the production handler: it composes an observation, runs a tool loop against an injected `NCLlmTransport`, and commits one catalog-valid tree. `createAnthropicIntentHandler` wraps Anthropic Messages. The orchestrator may import `createPythonRepl`; it still must not import the renderer, React, headless, or `../observer`.
+`createLlmIntentHandler` is the production handler: it composes an observation, runs a tool loop against an `NCLlmTransport` (default: `createOllamaTransport`, a local Ollama server), and commits one catalog-valid tree. `createAnthropicIntentHandler` wraps Anthropic Messages. The orchestrator may import `createPythonRepl`; it still must not import the renderer, React, headless, or `../observer`.
 
 ### Cross-Cutting: Compute (`src/compute/`)
 
@@ -181,7 +181,7 @@ The runtime names **seven** surfaces. The April-11 spec originally named five; P
 | **LLM session state**     | Transport (prompt cache) | Invisible to NCRuntime          | Within session             |
 | **Observer cache**        | createNCRuntime.observer | `getLastRender` / `serialize`   | In-memory, frozen          |
 
-LLM session state is transport-owned (messages, prompt cache). `NCRuntime` does not hold an SDK client. Hosts that want Anthropic construct `createAnthropicTransport` (or pass `send`) themselves.
+LLM session state is transport-owned (messages, prompt cache). `NCRuntime` does not hold an SDK client. The default transport is local Ollama. Hosts that want Anthropic opt in: they construct `createAnthropicTransport` (or pass `send`) themselves.
 
 ---
 
@@ -258,12 +258,12 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim                | Value | Source                |
 | -------------------- | ----- | --------------------- |
-| totalFiles           | 66    | file-inventory.json   |
+| totalFiles           | 68    | file-inventory.json   |
 | totalModules         | 4     | dependency-graph.json |
-| totalLinesOfCode     | 9694  | dependency-graph.json |
+| totalLinesOfCode     | 10085 | dependency-graph.json |
 | runtimeCircularDeps  | 0     | dependency-graph.json |
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
-| entryRoots           | 3     | dependency-graph.json |
+| entryRoots           | 4     | dependency-graph.json |
 
 The three entry roots are `src/index.ts`, `src/core.ts` and `src/react.ts`.
 They are what makes the layering rule checkable: `src/orchestrator/**` and

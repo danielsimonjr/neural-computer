@@ -8,7 +8,13 @@ This package is `private` and unpublished. Sibling checkouts are required:
 Use Bun (`bun install`) to match CI. React 19 is a peer dependency.
 
 ```tsx
-import { createNCRuntime, NCApp, ncStarterCatalog, NC_CATALOG_VERSION, createStubIntentHandler } from "neural-computer";
+import {
+  createNCRuntime,
+  NCApp,
+  ncStarterCatalog,
+  NC_CATALOG_VERSION,
+  createStubIntentHandler,
+} from "neural-computer";
 import { createObservableDataModel } from "@json-ui/core";
 import type { UITree } from "@json-ui/core";
 
@@ -66,7 +72,7 @@ try {
 }
 ```
 
-LLM intent handler (inject a transport; this fake never uses the network). Swap in `createAnthropicIntentHandler` when `ANTHROPIC_API_KEY` is set. Memoryjs hosts pass `onWrite` into `createObservableDataModelFromGraph` so `durable_write` can await a transaction without React calling `store.set()`.
+LLM intent handler (inject a transport; this fake never uses the network). Without a `transport`, the handler uses `createOllamaTransport` (a local Ollama server, no API key). `createAnthropicIntentHandler` is opt-in and uses `ANTHROPIC_API_KEY`. Memoryjs hosts pass `onWrite` into `createObservableDataModelFromGraph` so `durable_write` can await a transaction without React calling `store.set()`.
 
 ```ts
 import {

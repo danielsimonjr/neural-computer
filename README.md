@@ -34,7 +34,7 @@ neural-computer/
 │   ├── types/                # NCRuntime, NCIntentHandler, NCCatalogVersion, NCObserver
 │   ├── catalog/              # ncStarterCatalog (nc-starter-0.3), field-id, limits
 │   ├── runtime/              # createNCRuntime (sync; backpressure + observer)
-│   ├── orchestrator/         # stub + createLlmIntentHandler + Anthropic transport
+│   ├── orchestrator/         # stub + createLlmIntentHandler + Ollama (default) and Anthropic transports
 │   ├── renderer/             # NCRenderer, inputs, error-boundary, field-id-stability
 │   ├── app/                  # NCApp React mounting component
 │   ├── memory/               # defaultNCProjection for memoryjs adapter

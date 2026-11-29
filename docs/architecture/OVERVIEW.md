@@ -208,14 +208,14 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                 |
 | ------------------- | ----- | ---------------------- |
-| totalFiles          | 66    | file-inventory.json    |
-| totalSourceFiles    | 66    | dependency-graph.json  |
-| totalLinesOfCode    | 9694  | dependency-graph.json  |
-| totalExports        | 365   | dependency-graph.json  |
+| totalFiles          | 68    | file-inventory.json    |
+| totalSourceFiles    | 68    | dependency-graph.json  |
+| totalLinesOfCode    | 10085 | dependency-graph.json  |
+| totalExports        | 381   | dependency-graph.json  |
 | totalModules        | 4     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |
 | unusedExportCount   | 3     | unused-analysis.json   |
-| noImporterFileCount | 1     | unused-analysis.json   |
+| noImporterFileCount | 0     | unused-analysis.json   |
 | duplicateCount      | 0     | duplicate-symbols.json |
 
 A file with no importer is not dead code by that fact alone. A static parser

@@ -8,6 +8,14 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Added
+
+- **Behaviour change: `createLlmIntentHandler` defaults to a local Ollama transport.** The new `createOllamaTransport`
+  (`src/orchestrator/ollama-transport.ts`) calls `POST /api/chat` on a local Ollama server and needs no API key.
+  `transport` is now optional; when it is absent, the handler uses `createOllamaTransport()`. `NC_OLLAMA_URL` (default
+  `http://127.0.0.1:11434`) and `NC_OLLAMA_MODEL` (default `qwen3:8b`) override the server and the model. `numCtx` or `NC_OLLAMA_NUM_CTX` sets the context window (`options.num_ctx`). The Anthropic
+  transport stays opt-in: a host must call `createAnthropicTransport` or `createAnthropicIntentHandler`.
+
 ### Security
 
 - **The `brace-expansion` lockfile entry moves from 5.0.9 to 5.0.12.** `bun audit` reported three advisories against 5.0.9:

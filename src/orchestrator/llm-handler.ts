@@ -28,6 +28,7 @@ import {
   type NCLlmTransport,
 } from "./llm-transport";
 import { composeNcObservation } from "./observation";
+import { createOllamaTransport } from "./ollama-transport";
 
 /**
  * One `durable_write` request from the model. `path` is a `/`-separated
@@ -48,7 +49,12 @@ export interface CreateLlmIntentHandlerOptions {
   runtime: NCRuntime;
   catalog: AnyCatalog;
   onTreeCommit: (tree: UITree) => Promise<void> | void;
-  transport: NCLlmTransport;
+  /**
+   * The model transport. Defaults to {@link createOllamaTransport} (a
+   * local Ollama server, no API key). Pass `createAnthropicTransport()`
+   * to opt in to the Anthropic API.
+   */
+  transport?: NCLlmTransport;
   repl?: NCPythonRepl;
   onDurableWrite?: (write: DurableWrite) => Promise<void> | void;
   maxRounds?: number;
@@ -174,6 +180,7 @@ function clampMaxRounds(value: number | undefined): number {
 export function createLlmIntentHandler(
   options: CreateLlmIntentHandlerOptions,
 ): NCIntentHandler {
+  const transport = options.transport ?? createOllamaTransport();
   if (options.catalog !== options.runtime.catalog) {
     throw new NCLlmError(
       "observation",
@@ -212,7 +219,7 @@ export function createLlmIntentHandler(
     for (let round = 0; round < maxRounds; round++) {
       let response;
       try {
-        response = await options.transport.complete({
+        response = await transport.complete({
           system,
           messages,
           tools,

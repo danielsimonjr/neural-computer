@@ -114,9 +114,15 @@ Barrel.
 
 **Tests**: `llm-handler.test.ts` (fake transport; no network).
 
+### `src/orchestrator/ollama-transport.ts`
+
+`createOllamaTransport`: the default transport of `createLlmIntentHandler`. It calls a local Ollama server (`POST /api/chat`) and needs no API key. Inject `fetch` in tests. Defaults `NC_DEFAULT_OLLAMA_URL` and `NC_DEFAULT_OLLAMA_MODEL`; `NC_OLLAMA_URL` and `NC_OLLAMA_MODEL` override them. `numCtx` or `NC_OLLAMA_NUM_CTX` sets `options.num_ctx`.
+
+**Tests**: `ollama-transport.test.ts`.
+
 ### `src/orchestrator/anthropic-transport.ts`
 
-`createAnthropicTransport` / `createAnthropicIntentHandler`. Inject `send` in tests. Default model `NC_DEFAULT_ANTHROPIC_MODEL`.
+`createAnthropicTransport` / `createAnthropicIntentHandler` (opt-in; uses the Anthropic API key). Inject `send` in tests. Default model `NC_DEFAULT_ANTHROPIC_MODEL`.
 
 **Tests**: `anthropic-transport.test.ts`.
 
@@ -265,9 +271,9 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim            | Value | Source                 |
 | ---------------- | ----- | ---------------------- |
-| totalFiles       | 66    | file-inventory.json    |
-| totalSourceFiles | 66    | dependency-graph.json  |
-| totalLinesOfCode | 9694  | dependency-graph.json  |
+| totalFiles       | 68    | file-inventory.json    |
+| totalSourceFiles | 68    | dependency-graph.json  |
+| totalLinesOfCode | 10085 | dependency-graph.json  |
 | totalModules     | 4     | dependency-graph.json  |
-| totalSymbols     | 108   | duplicate-symbols.json |
+| totalSymbols     | 112   | duplicate-symbols.json |
 | duplicateCount   | 0     | duplicate-symbols.json |

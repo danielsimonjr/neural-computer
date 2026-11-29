@@ -64,6 +64,7 @@ export {
   type CreateStubIntentHandlerOptions,
   createLlmIntentHandler,
   composeNcObservation,
+  createOllamaTransport,
   createAnthropicTransport,
   createAnthropicIntentHandler,
   NCLlmError,
@@ -72,6 +73,8 @@ export {
   NC_LLM_MAX_ROUNDS,
   NC_LLM_DEFAULT_MAX_TOKENS,
   NC_DEFAULT_ANTHROPIC_MODEL,
+  NC_DEFAULT_OLLAMA_URL,
+  NC_DEFAULT_OLLAMA_MODEL,
   type CreateLlmIntentHandlerOptions,
   type DurableWrite,
   type NCLlmTransport,
@@ -79,6 +82,7 @@ export {
   type NCLlmContent,
   type NCLlmTool,
   type CreateAnthropicTransportOptions,
+  type CreateOllamaTransportOptions,
   type NCLlmErrorCode,
 } from "./orchestrator";
 

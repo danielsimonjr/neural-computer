@@ -44,7 +44,7 @@ The codebase is organized into the following modules:
 - **entry**: 1 file
 - **memory**: 2 files
 - **observer**: 3 files
-- **orchestrator**: 7 files
+- **orchestrator**: 8 files
 - **renderer**: 8 files
 - **runtime**: 3 files
 - **types**: 2 files
@@ -289,7 +289,7 @@ The codebase is organized into the following modules:
 | `./types` | `asNCCatalogVersion, isNCCatalogVersion` | Re-export |
 | `./runtime` | `createNCRuntime, CreateNCRuntimeOptions` | Re-export |
 | `./memory` | `defaultNCProjection, NCProjectedData, NCProjectedEntity, NCProjectedRelation` | Re-export |
-| `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, NCLlmErrorCode` | Re-export |
+| `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createOllamaTransport, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, NC_DEFAULT_OLLAMA_URL, NC_DEFAULT_OLLAMA_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions, NCLlmErrorCode` | Re-export |
 | `./observer` | `createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions` | Re-export |
 | `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
 
@@ -303,16 +303,17 @@ The codebase is organized into the following modules:
   AnyCatalog, asNCCatalogVersion, isNCCatalogVersion, createNCRuntime, CreateNCRuntimeOptions,
   defaultNCProjection, NCProjectedData, NCProjectedEntity, NCProjectedRelation,
   createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions,
-  createLlmIntentHandler, composeNcObservation, createAnthropicTransport,
+  createLlmIntentHandler, composeNcObservation, createOllamaTransport, createAnthropicTransport,
   createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS,
-  NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL,
-  CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool,
-  CreateAnthropicTransportOptions, NCLlmErrorCode, createNCObserver, ncHeadlessRegistry,
-  CreateNCObserverOptions, createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME,
-  NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES,
-  NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES,
-  NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION,
-  CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode
+  NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, NC_DEFAULT_OLLAMA_URL,
+  NC_DEFAULT_OLLAMA_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage,
+  NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions,
+  NCLlmErrorCode, createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions, createPythonRepl,
+  resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON,
+  NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH,
+  NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES,
+  NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl,
+  NCReplExecResult, NCReplErrorCode
   ```
 
 
@@ -362,7 +363,7 @@ The codebase is organized into the following modules:
 | `./runtime` | `createNCRuntime, CreateNCRuntimeOptions` | Re-export |
 | `./memory` | `defaultNCProjection, NCProjectedData, NCProjectedEntity, NCProjectedRelation` | Re-export |
 | `./renderer` | `NCRenderer, NCContainer, NCText, NCTextField, NCCheckbox, NCSelect, NCButton, useCommittedTree, NCErrorBoundary, NCRendererProps, NCComponentProps, UseCommittedTreeOptions` | Re-export |
-| `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, NCLlmErrorCode` | Re-export |
+| `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createOllamaTransport, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, NC_DEFAULT_OLLAMA_URL, NC_DEFAULT_OLLAMA_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions, NCLlmErrorCode` | Re-export |
 | `./app` | `NCApp, NCAppProps` | Re-export |
 | `./observer` | `createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions` | Re-export |
 | `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
@@ -379,12 +380,13 @@ The codebase is organized into the following modules:
   NCContainer, NCText, NCTextField, NCCheckbox, NCSelect, NCButton, useCommittedTree, NCErrorBoundary,
   NCRendererProps, NCComponentProps, UseCommittedTreeOptions, createStubIntentHandler,
   submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler,
-  composeNcObservation, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError,
-  NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS,
-  NC_DEFAULT_ANTHROPIC_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport,
-  NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, NCLlmErrorCode, NCApp,
-  NCAppProps, createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions, createPythonRepl,
-  resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON,
+  composeNcObservation, createOllamaTransport, createAnthropicTransport, createAnthropicIntentHandler,
+  NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS,
+  NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, NC_DEFAULT_OLLAMA_URL,
+  NC_DEFAULT_OLLAMA_MODEL, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage,
+  NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions,
+  NCLlmErrorCode, NCApp, NCAppProps, createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions,
+  createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON,
   NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH,
   NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES,
   NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl,
@@ -532,8 +534,9 @@ The codebase is organized into the following modules:
 | `./observation` | `composeNcObservation, ComposeNcObservationInput, NcObservation` | Re-export |
 | `./llm-handler` | `createLlmIntentHandler, CreateLlmIntentHandlerOptions, DurableWrite` | Re-export |
 | `./llm-transport` | `NCLlmError, NCLlmErrorCode, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, NCLlmCompleteRequest, NCLlmCompleteResponse` | Re-export |
+| `./ollama-transport` | `createOllamaTransport, CreateOllamaTransportOptions` | Re-export |
 | `./anthropic-transport` | `createAnthropicTransport, createAnthropicIntentHandler, CreateAnthropicTransportOptions` | Re-export |
-| `./limits` | `NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOLS_PER_ROUND, NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL` | Re-export |
+| `./limits` | `NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOLS_PER_ROUND, NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL, NC_DEFAULT_OLLAMA_URL, NC_DEFAULT_OLLAMA_MODEL` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -543,9 +546,11 @@ The codebase is organized into the following modules:
   composeNcObservation, ComposeNcObservationInput, NcObservation, createLlmIntentHandler,
   CreateLlmIntentHandlerOptions, DurableWrite, NCLlmError, NCLlmErrorCode, NCLlmTransport,
   NCLlmMessage, NCLlmContent, NCLlmTool, NCLlmCompleteRequest, NCLlmCompleteResponse,
-  createAnthropicTransport, createAnthropicIntentHandler, CreateAnthropicTransportOptions,
-  NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOLS_PER_ROUND,
-  NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL
+  createOllamaTransport, CreateOllamaTransportOptions, createAnthropicTransport,
+  createAnthropicIntentHandler, CreateAnthropicTransportOptions, NC_OBSERVATION_MAX_BYTES,
+  NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOLS_PER_ROUND,
+  NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL,
+  NC_DEFAULT_OLLAMA_URL, NC_DEFAULT_OLLAMA_MODEL
   ```
 
 
@@ -554,7 +559,14 @@ The codebase is organized into the following modules:
 ### `src/orchestrator/limits.ts` - SPDX-License-Identifier: Apache-2.0
 
 **Exports:**
-- Constants: `NC_OBSERVATION_MAX_BYTES`, `NC_LLM_DEFAULT_MAX_ROUNDS`, `NC_LLM_MAX_ROUNDS`, `NC_LLM_MAX_TOOLS_PER_ROUND`, `NC_LLM_MAX_TOOL_RESULT_BYTES`, `NC_LLM_DEFAULT_MAX_TOKENS`, `NC_DEFAULT_ANTHROPIC_MODEL`
+- Constants:
+
+  ```text
+  NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOLS_PER_ROUND,
+  NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_DEFAULT_MAX_TOKENS, NC_DEFAULT_ANTHROPIC_MODEL,
+  NC_DEFAULT_OLLAMA_URL, NC_DEFAULT_OLLAMA_MODEL
+  ```
+
 
 ---
 
@@ -574,6 +586,7 @@ The codebase is organized into the following modules:
 | `./limits` | `NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_MAX_TOOL_RESULT_BYTES, NC_LLM_MAX_TOOLS_PER_ROUND` | Import |
 | `./llm-transport` | `NCLlmError, NCLlmContent, NCLlmMessage, NCLlmTool, NCLlmToolUseContent, NCLlmTransport` | Import |
 | `./observation` | `composeNcObservation` | Import |
+| `./ollama-transport` | `createOllamaTransport` | Import |
 
 **Exports:**
 - Interfaces: `DurableWrite`, `CreateLlmIntentHandlerOptions`
@@ -605,6 +618,20 @@ The codebase is organized into the following modules:
 **Exports:**
 - Interfaces: `ComposeNcObservationInput`, `NcObservation`
 - Functions: `composeNcObservation`
+
+---
+
+### `src/orchestrator/ollama-transport.ts` - Options for {@link createOllamaTransport}. `baseUrl` falls back to
+
+**Internal Dependencies:**
+| File | Imports | Type |
+|------|---------|------|
+| `./limits` | `NC_DEFAULT_OLLAMA_MODEL, NC_DEFAULT_OLLAMA_URL, NC_LLM_DEFAULT_MAX_TOKENS` | Import |
+| `./llm-transport` | `NCLlmCompleteRequest, NCLlmContent, NCLlmTransport` | Import (type-only) |
+
+**Exports:**
+- Interfaces: `CreateOllamaTransportOptions`
+- Functions: `createOllamaTransport`
 
 ---
 
@@ -831,9 +858,9 @@ The codebase is organized into the following modules:
 |------|--------------|------------|
 | `src/types/index` | 1 file | 10 files |
 | `src/index` | 9 files | 0 files |
+| `src/orchestrator/index` | 7 files | 2 files |
+| `src/orchestrator/llm-handler` | 7 files | 2 files |
 | `src/catalog/index` | 4 files | 4 files |
-| `src/orchestrator/index` | 6 files | 2 files |
-| `src/orchestrator/llm-handler` | 6 files | 2 files |
 | `src/renderer/nc-renderer` | 6 files | 2 files |
 | `src/catalog/limits` | 0 files | 7 files |
 | `src/compute/index` | 4 files | 3 files |
@@ -842,10 +869,12 @@ The codebase is organized into the following modules:
 | `src/observer/index` | 2 files | 3 files |
 | `src/observer/nc-observer` | 4 files | 1 file |
 | `src/orchestrator/anthropic-transport` | 4 files | 1 file |
+| `src/orchestrator/limits` | 0 files | 5 files |
 | `src/runtime/context` | 4 files | 1 file |
 | `src/catalog/nc-catalog` | 3 files | 1 file |
 | `src/compute/python-repl` | 3 files | 1 file |
-| `src/orchestrator/limits` | 0 files | 4 files |
+| `src/orchestrator/llm-transport` | 0 files | 4 files |
+| `src/orchestrator/ollama-transport` | 2 files | 2 files |
 | `src/renderer/input-components` | 2 files | 2 files |
 | `src/runtime/index` | 2 files | 2 files |
 | `src/app/index` | 1 file | 2 files |
@@ -854,7 +883,6 @@ The codebase is organized into the following modules:
 | `src/compute/types` | 0 files | 3 files |
 | `src/compute/worker-path` | 1 file | 2 files |
 | `src/memory/index` | 1 file | 2 files |
-| `src/orchestrator/llm-transport` | 0 files | 3 files |
 | `src/orchestrator/observation` | 1 file | 2 files |
 | `src/runtime/freeze` | 0 files | 3 files |
 | `src/catalog/durable-path` | 1 file | 1 file |
@@ -868,7 +896,6 @@ The codebase is organized into the following modules:
 | `src/renderer/intent-flight-context` | 0 files | 2 files |
 | `src/renderer/read-only-store` | 0 files | 1 file |
 | `src/renderer/use-committed-tree` | 0 files | 1 file |
-| `src/types/nc-types` | 0 files | 1 file |
 
 ---
 
@@ -933,40 +960,41 @@ graph TD
         N25[llm-handler]
         N26[llm-transport]
         N27[observation]
+        N28[ollama-transport]
     end
 
     subgraph Renderer
-        N28[error-boundary]
-        N29[field-id-stability]
-        N30[index]
-        N31[input-components]
-        N32[intent-flight-context]
-        N33[nc-renderer]
-        N34[read-only-store]
-        N35[use-committed-tree]
+        N29[error-boundary]
+        N30[field-id-stability]
+        N31[index]
+        N32[input-components]
+        N33[intent-flight-context]
+        N34[nc-renderer]
+        N35[read-only-store]
+        N36[use-committed-tree]
     end
 
     subgraph Runtime
-        N36[context]
-        N37[freeze]
-        N38[index]
+        N37[context]
+        N38[freeze]
+        N39[index]
     end
 
     subgraph Types
-        N39[index]
-        N40[nc-types]
+        N40[index]
+        N41[nc-types]
     end
 
     N0 --> N1
-    N1 --> N33
-    N1 --> N39
+    N1 --> N34
+    N1 --> N40
     N2 --> N5
     N3 --> N5
     N4 --> N6
     N4 --> N3
     N4 --> N2
     N4 --> N5
-    N6 --> N39
+    N6 --> N40
     N6 --> N3
     N6 --> N5
     N7 --> N8
@@ -978,60 +1006,60 @@ graph TD
     N9 --> N11
     N11 --> N10
     N12 --> N4
+    N12 --> N40
     N12 --> N39
-    N12 --> N38
     N12 --> N16
     N12 --> N23
     N12 --> N18
     N12 --> N7
     N15 --> N4
+    N15 --> N40
     N15 --> N39
-    N15 --> N38
     N15 --> N16
-    N15 --> N30
+    N15 --> N31
     N15 --> N23
     N15 --> N0
     N15 --> N18
     N15 --> N7
     N16 --> N17
-    N17 --> N37
+    N17 --> N38
     N18 --> N20
     N18 --> N19
     N20 --> N19
     N20 --> N5
-    N20 --> N37
-    N20 --> N39
+    N20 --> N38
+    N20 --> N40
     N21 --> N24
     N21 --> N26
     N21 --> N25
-    N21 --> N39
-    N22 --> N39
+    N21 --> N40
+    N22 --> N40
     N23 --> N22
     N23 --> N27
     N23 --> N25
     N23 --> N26
+    N23 --> N28
     N23 --> N21
     N23 --> N24
     N25 --> N4
     N25 --> N7
-    N25 --> N39
+    N25 --> N40
     N25 --> N24
     N25 --> N26
     N25 --> N27
+    N25 --> N28
     N27 --> N24
-    N13 --> N30
+    N28 --> N24
+    N28 --> N26
+    N13 --> N31
     N13 --> N0
-    N30 --> N31
-    N30 --> N33
-    N30 --> N35
-    N30 --> N28
-    N30 --> N29
-    N31 --> N5
     N31 --> N32
-    N33 --> N31
-    N33 --> N39
-    N33 --> N28
-    N33 --> N32
+    N31 --> N34
+    N31 --> N36
+    N31 --> N29
+    N31 --> N30
+    N32 --> N5
+    N32 --> N33
 ```
 
 ---
@@ -1041,17 +1069,17 @@ graph TD
 
 | Category | Count |
 |----------|-------|
-| Total Source Files | 66 |
+| Total Source Files | 68 |
 | Subsystems | 11 |
-| Total Lines of Code | 9694 |
-| Total Exports | 365 |
-| Total Re-exports | 257 |
+| Total Lines of Code | 10085 |
+| Total Exports | 381 |
+| Total Re-exports | 269 |
 | Total Classes | 5 |
-| Total Interfaces | 24 |
-| Total Functions | 24 |
+| Total Interfaces | 25 |
+| Total Functions | 25 |
 | Total Type Guards | 3 |
 | Total Enums | 0 |
-| Type-only Imports | 15 |
+| Type-only Imports | 16 |
 | Runtime Cyclic Components | 0 |
 | Type-only Cyclic Components | 0 |
 | Files in Runtime Cycles | 0 |

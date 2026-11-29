@@ -30,6 +30,11 @@ export {
 } from "./llm-transport";
 
 export {
+  createOllamaTransport,
+  type CreateOllamaTransportOptions,
+} from "./ollama-transport";
+
+export {
   createAnthropicTransport,
   createAnthropicIntentHandler,
   type CreateAnthropicTransportOptions,
@@ -43,4 +48,6 @@ export {
   NC_LLM_MAX_TOOL_RESULT_BYTES,
   NC_LLM_DEFAULT_MAX_TOKENS,
   NC_DEFAULT_ANTHROPIC_MODEL,
+  NC_DEFAULT_OLLAMA_URL,
+  NC_DEFAULT_OLLAMA_MODEL,
 } from "./limits";
