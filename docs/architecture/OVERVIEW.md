@@ -210,7 +210,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | ------------------- | ----- | ---------------------- |
 | totalFiles          | 68    | file-inventory.json    |
 | totalSourceFiles    | 68    | dependency-graph.json  |
-| totalLinesOfCode    | 10051  | dependency-graph.json  |
+| totalLinesOfCode    | 10051 | dependency-graph.json  |
 | totalExports        | 381   | dependency-graph.json  |
 | totalModules        | 4     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |
