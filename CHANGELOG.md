@@ -18,6 +18,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Security
 
+- **`vitest` and `@vitest/coverage-v8` move from 4.1.11 to 4.1.12 (range `^4.1.12`).** `bun audit` reported two moderate advisories
+  against `@vitest/mocker` 4.1.11: GHSA-qxg6-89mg-rqv8 and GHSA-xp26-3454-mjgp. Both are fixed in 4.1.12, the lowest version
+  that carries the fix. Development dependencies only; no runtime dependency changes. `bun audit` reports no vulnerabilities after
+  the change.
 - **The `brace-expansion` lockfile entry moves from 5.0.9 to 5.0.12.** `bun audit` reported three advisories against 5.0.9:
   GHSA-6j4f-fj2g-mc7p and GHSA-qhr7-859c-m2p7 (both high) and GHSA-q2hr-2g5m-vwhr (moderate). All three are denial of service
   through brace patterns. 5.0.12 is the latest 5.x release and no advisory covers it. The package is a transitive development
