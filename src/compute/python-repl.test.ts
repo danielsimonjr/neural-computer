@@ -52,9 +52,25 @@ describe("createWorkerSpawnOptions", () => {
     expect(env.ANTHROPIC_API_KEY).toBeUndefined();
     expect(env.AGENT_TRANSCRIPTS).toBeUndefined();
     expect(env.NC_REPL_LEAK_PROBE).toBeUndefined();
-    expect(Object.keys(env).sort()).toEqual(
-      ["LANG", "LC_ALL", "PATH", "PYTHONIOENCODING", "TMPDIR"].sort(),
-    );
+    const base = ["LANG", "LC_ALL", "PATH", "PYTHONIOENCODING", "TMPDIR"];
+    // Windows adds two path variables. The Python launcher finds the
+    // installed runtimes through LOCALAPPDATA.
+    const expected =
+      process.platform === "win32"
+        ? [...base, "LOCALAPPDATA", "SystemRoot"]
+        : base;
+    expect(Object.keys(env).sort()).toEqual(expected.sort());
+  });
+
+  it("adds the Windows path variables on win32 only", () => {
+    const { env } = createWorkerSpawnOptions();
+    if (process.platform === "win32") {
+      expect(env.LOCALAPPDATA).toBe(process.env.LOCALAPPDATA);
+      expect(env.SystemRoot).toBe(process.env.SystemRoot);
+    } else {
+      expect(env.LOCALAPPDATA).toBeUndefined();
+      expect(env.SystemRoot).toBeUndefined();
+    }
   });
 });
 

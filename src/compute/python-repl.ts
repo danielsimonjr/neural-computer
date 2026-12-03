@@ -43,6 +43,11 @@ const MAX_LINE_BUFFER_BYTES = 2 * 1024 * 1024;
  * Minimal env + cwd for the worker. The child must not inherit host
  * secrets (`ANTHROPIC_API_KEY`, Cursor agent vars, etc.). `-I` only
  * affects Python import paths, not `os.environ`.
+ *
+ * On Windows the env also has `LOCALAPPDATA` and `SystemRoot`. The Python
+ * launcher finds the installed runtimes through `LOCALAPPDATA`. Without
+ * that variable the launcher starts a download of a runtime, and the worker
+ * does not send `ready`.
  */
 export function createWorkerSpawnOptions(): {
   cwd: string;
@@ -57,8 +62,20 @@ export function createWorkerSpawnOptions(): {
       LC_ALL: "C.UTF-8",
       TMPDIR: cwd,
       PYTHONIOENCODING: "utf-8",
+      ...windowsPathVars(),
     },
   };
+}
+
+/** The path variables that the Windows Python launcher and runtime need. */
+function windowsPathVars(): NodeJS.ProcessEnv {
+  if (process.platform !== "win32") return {};
+  const vars: NodeJS.ProcessEnv = {};
+  for (const name of ["LOCALAPPDATA", "SystemRoot"]) {
+    const value = process.env[name];
+    if (value !== undefined) vars[name] = value;
+  }
+  return vars;
 }
 
 interface Pending {

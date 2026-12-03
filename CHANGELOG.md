@@ -55,6 +55,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Fixed
 
+- **The Python worker starts on Windows with the Python install manager.** `createWorkerSpawnOptions` gave the worker five variables and no `LOCALAPPDATA`. The `python3` launcher of the install manager finds the installed runtimes through `LOCALAPPDATA`. Without it, the launcher started a download of a runtime into the temporary folder, and the worker did not send `ready`: 20 of 23 tests of `src/compute/python-repl.test.ts` failed on a time limit. On `win32` the worker environment now also has `LOCALAPPDATA` and `SystemRoot`. Both are paths. The environment on other platforms does not change, and no other host variable is forwarded.
 - **Removed the dead root `bun` Dependabot entry.** No dependency-update ecosystem works on a
   Bun-managed root right now: `bun` fails with "Unsupported bun.lock 'lockfileVersion' 2" and `npm`
   aborts during file fetching with "npm_and_yarn ecosystem cannot update bun.lock". Each error
