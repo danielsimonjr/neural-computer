@@ -63,6 +63,7 @@
     "zod": "4.6.6"
   },
   "devDependencies": {
+    "@danielsimonjr/repo-tools": "2.10.0",
     "@testing-library/react": "^16.3.1",
     "@types/node": "^20.0.0",
     "@types/react": "19.2.3",

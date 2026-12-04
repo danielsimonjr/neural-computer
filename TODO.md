@@ -11,7 +11,7 @@ record what changed and why in `CHANGELOG.md`.
       reads only a three-column table under a "Verification" heading, so it never saw them. Fix: each
       table is a "Verification (key statistics)" section (41 claims, 34 before). A count with no claim
       is removed, and the text points to the generated report. Those counts are test files, test cases,
-      area counts, surfaces and invariants. The open row "No CI step runs either doc gate" below stands.
+      area counts, surfaces and invariants.
 - [x] **The REPL timeout test fails under CPU load.** `timeoutMs` also limited the start of the Python
       interpreter, so a slow start made `createPythonRepl` or the first call after a timeout fail with
       `spawn`. Fix: a separate `startTimeoutMs` budget, and the operation timer starts when the worker is
@@ -49,10 +49,12 @@ record what changed and why in `CHANGELOG.md`.
 
 - [ ] **90 non-gated code-docs `SHOULD` findings.** A separate writing pass, far larger than this
       verification warranted. Not a defect; the gate is at 0 MUST.
-- [ ] **No CI step runs either doc gate.** `ci.yml` runs typecheck, lint, test and build only, so
-      architecture and code docs drift unwatched between manual runs. This is the root cause of the
-      9 findings this PR cleared, and it will recur. The same gap exists in `librarian-mcp`.
-      The fix is a CI step running both gates; it needs a decision on where that job lives.
+- [x] **No CI step runs either doc gate.** `ci.yml` ran typecheck, lint, test and build only, so
+      architecture and code docs drifted unwatched between manual runs. This was the root cause of the
+      9 findings PR #26 cleared. Fix: the job `docs` in `ci.yml` runs the claim check, the code-docs
+      check and the report freshness check on each pull request and push to `main`. The pin of
+      `@danielsimonjr/repo-tools` is the exact devDependency in `package.json`. The job is not a
+      required check yet. The same gap exists in `librarian-mcp`.
 
 ## Five-axis pass — 2026-09-15 (MemoryJS 4.2.0 verification)
 

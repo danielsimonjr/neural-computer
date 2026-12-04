@@ -12,6 +12,7 @@ Instructions for AI coding agents working with this repository.
 
 - Run `bun run typecheck` after each turn to ensure type safety.
 - Run `bun run test` after changes that touch logic or tests. It runs vitest, as CI does. Do not run `bun test`: that starts the Bun test runner, which ignores the vitest configuration, and many tests fail.
+- Before you push, run the three documentation commands that the CI job `docs` runs: `bun x repo-tools check . --docs=docs/architecture`, `bun x repo-tools docs check .` and `bun x repo-tools map` (then `git status` must show no change). Run `bun install` first, so that `bun x` uses the version that `package.json` pins. A change to the code can make a count in `docs/architecture` or a generated report stale, and the job fails on it.
 - Local development requires sibling repos at `../JSON-UI` and `../memoryjs` (see README). Use Bun.
 
 ## Architecture References
