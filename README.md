@@ -79,7 +79,17 @@ The canonical architecture set lives in [`docs/architecture/`](./docs/architectu
 - [`duplicate-symbols.md`](./docs/architecture/duplicate-symbols.md) — names defined more than once
 - [`INVARIANTS.md`](./docs/architecture/INVARIANTS.md) — the spec invariants and the compute rules
 
-Regenerate the generated reports with `repo-tools map` from the repository root. Install the version that wrote the reports once with `npm install -g @danielsimonjr/repo-tools@2.10.0`. Another version can change the wording of a report. Do not edit the generated reports by hand.
+Regenerate the generated reports with `bun x repo-tools map` from the repository root. Run `bun install` first. It installs the version of `@danielsimonjr/repo-tools` that is pinned in `devDependencies` in `package.json`, and `bun x` uses that copy before any global copy. Without it, `bun x repo-tools` can fetch an unrelated package of the same name without the scope. Another version can change the wording of a report. Do not edit the generated reports by hand.
+
+The CI job `docs` in `.github/workflows/ci.yml` runs three checks on each pull request and on each push to `main`. Run the same commands before you push:
+
+```bash
+bun x repo-tools check . --docs=docs/architecture   # the counts in the documents match the code
+bun x repo-tools docs check .                       # each exported symbol has a doc comment
+bun x repo-tools map                                # then `git status` must show no change
+```
+
+The job reads the version from `package.json`, so the pin has one place. To raise the pin, change the exact version in `package.json`, run `bun install`, run `bun x repo-tools map`, and commit the changed reports. Dependabot does not update this directory (see `.github/dependabot.yml`), so a bump is a manual task.
 
 ## Development
 

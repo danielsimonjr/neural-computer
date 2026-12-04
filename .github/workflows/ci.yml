@@ -98,3 +98,53 @@ jobs:
     steps:
       - name: Require every leg
         run: test "${{ needs.test.result }}" = "success"
+
+  # The documentation gates and the report freshness check. Each command reads the
+  # files that git tracks and nothing else, so the job builds no sibling repository
+  # and runs no `bun install`. Measured: the three commands pass in a clone with no
+  # node_modules and no sibling. The job runs on Ubuntu only, and the committed
+  # reports are what Ubuntu writes. The job is not in `needs` of `build`, so the
+  # branch rule does not require it yet.
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+
+      # The one pin of repo-tools is the exact devDependency in package.json.
+      # `bun install` and `bunx repo-tools` use it on a developer machine, and
+      # this step installs the same version without the sibling repositories.
+      # A range or a tag is refused, so the job cannot float to a new release.
+      - name: Install repo-tools at the pinned version
+        run: |
+          version="$(node -p "require('./package.json').devDependencies['@danielsimonjr/repo-tools']")"
+          if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The devDependency @danielsimonjr/repo-tools in package.json must be an exact version. Found: '$version'."
+            exit 1
+          fi
+          npm install --global --ignore-scripts "@danielsimonjr/repo-tools@${version}"
+          test "$(repo-tools --version)" = "$version"
+
+      - name: Claim check (architecture documents match the code)
+        run: repo-tools check . --docs=docs/architecture
+
+      - name: Code-docs check (exported symbols have doc comments)
+        if: ${{ !cancelled() }}
+        run: repo-tools docs check .
+
+      # `repo-tools map` also writes the measured value into each stale row of the
+      # Verification tables. Any changed or new file after the run is a stale report.
+      - name: Freshness check (generated reports match the code)
+        if: ${{ !cancelled() }}
+        run: |
+          repo-tools map
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "::error::The generated reports in docs/architecture are stale. Run 'bun install', then 'bun x repo-tools map' from the repository root, then commit the changed files."
+            git status --short
+            git diff --stat
+            exit 1
+          fi

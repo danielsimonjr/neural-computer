@@ -26,10 +26,12 @@ bun run build
 bun run lint
 bun run format
 bun run format:check
-repo-tools map
+bun x repo-tools check . --docs=docs/architecture
+bun x repo-tools docs check .
+bun x repo-tools map
 ```
 
-`bun run test` runs vitest, as CI does. Do not run `bun test`: it starts the Bun test runner, which ignores the vitest configuration. `repo-tools map` regenerates the reports in `docs/architecture` (install version 2.10.0 with `npm install -g @danielsimonjr/repo-tools@2.10.0`).
+`bun run test` runs vitest, as CI does. Do not run `bun test`: it starts the Bun test runner, which ignores the vitest configuration. The three `repo-tools` commands are the documentation gates and the report freshness check. The CI job `docs` runs them on each pull request and on each push to `main`. `bun x repo-tools map` regenerates the reports in `docs/architecture`, and `git status` must then show no change. Run `bun install` first: it installs the version that `devDependencies` in `package.json` pins, and `bun x` uses that copy before a global copy. Without `bun install`, `bun x repo-tools` can fetch an unrelated package of the same name without the scope.
 
 Single-test patterns:
 
