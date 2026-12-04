@@ -663,9 +663,6 @@
               "NC_LLM_DEFAULT_MAX_ROUNDS",
               "NC_LLM_MAX_ROUNDS",
               "NC_LLM_DEFAULT_MAX_TOKENS",
-              "NC_DEFAULT_ANTHROPIC_MODEL",
-              "NC_DEFAULT_OLLAMA_URL",
-              "NC_DEFAULT_OLLAMA_MODEL",
               "CreateLlmIntentHandlerOptions",
               "DurableWrite",
               "NCLlmTransport",
@@ -750,9 +747,6 @@
           "NC_LLM_DEFAULT_MAX_ROUNDS",
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -821,9 +815,6 @@
           "NC_LLM_DEFAULT_MAX_ROUNDS",
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -937,7 +928,21 @@
             ]
           }
         ],
-        "nodeDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "path",
+            "imports": [
+              "dirname",
+              "join"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
         "internalDependencies": [],
         "workspaceDependencies": [],
         "exports": []
@@ -1038,9 +1043,6 @@
               "NC_LLM_DEFAULT_MAX_ROUNDS",
               "NC_LLM_MAX_ROUNDS",
               "NC_LLM_DEFAULT_MAX_TOKENS",
-              "NC_DEFAULT_ANTHROPIC_MODEL",
-              "NC_DEFAULT_OLLAMA_URL",
-              "NC_DEFAULT_OLLAMA_MODEL",
               "CreateLlmIntentHandlerOptions",
               "DurableWrite",
               "NCLlmTransport",
@@ -1145,9 +1147,6 @@
           "NC_LLM_DEFAULT_MAX_ROUNDS",
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -1230,9 +1229,6 @@
           "NC_LLM_DEFAULT_MAX_ROUNDS",
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL",
           "CreateLlmIntentHandlerOptions",
           "DurableWrite",
           "NCLlmTransport",
@@ -1461,7 +1457,7 @@
     },
     "orchestrator": {
       "src/orchestrator/anthropic-transport.ts": {
-        "description": "Options for {@link createAnthropicTransport}. `model` and",
+        "description": "Options for {@link createAnthropicTransport}. `model` falls back to the",
         "externalDependencies": [
           {
             "package": "@anthropic-ai/sdk",
@@ -1475,7 +1471,6 @@
           {
             "file": "./limits",
             "imports": [
-              "NC_DEFAULT_ANTHROPIC_MODEL",
               "NC_LLM_DEFAULT_MAX_TOKENS"
             ]
           },
@@ -1495,6 +1490,13 @@
             "imports": [
               "createLlmIntentHandler",
               "CreateLlmIntentHandlerOptions"
+            ]
+          },
+          {
+            "file": "./models-file",
+            "imports": [
+              "NC_ROLE_ANTHROPIC",
+              "loadRole"
             ]
           },
           {
@@ -1625,10 +1627,7 @@
               "NC_LLM_MAX_ROUNDS",
               "NC_LLM_MAX_TOOLS_PER_ROUND",
               "NC_LLM_MAX_TOOL_RESULT_BYTES",
-              "NC_LLM_DEFAULT_MAX_TOKENS",
-              "NC_DEFAULT_ANTHROPIC_MODEL",
-              "NC_DEFAULT_OLLAMA_URL",
-              "NC_DEFAULT_OLLAMA_MODEL"
+              "NC_LLM_DEFAULT_MAX_TOKENS"
             ],
             "reExport": true
           }
@@ -1662,10 +1661,7 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
-          "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL"
+          "NC_LLM_DEFAULT_MAX_TOKENS"
         ],
         "reExported": [
           "createStubIntentHandler",
@@ -1695,10 +1691,7 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
-          "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL"
+          "NC_LLM_DEFAULT_MAX_TOKENS"
         ]
       },
       "src/orchestrator/limits.ts": {
@@ -1713,10 +1706,7 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
-          "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL"
+          "NC_LLM_DEFAULT_MAX_TOKENS"
         ],
         "constants": [
           "NC_OBSERVATION_MAX_BYTES",
@@ -1724,10 +1714,7 @@
           "NC_LLM_MAX_ROUNDS",
           "NC_LLM_MAX_TOOLS_PER_ROUND",
           "NC_LLM_MAX_TOOL_RESULT_BYTES",
-          "NC_LLM_DEFAULT_MAX_TOKENS",
-          "NC_DEFAULT_ANTHROPIC_MODEL",
-          "NC_DEFAULT_OLLAMA_URL",
-          "NC_DEFAULT_OLLAMA_MODEL"
+          "NC_LLM_DEFAULT_MAX_TOKENS"
         ]
       },
       "src/orchestrator/llm-handler.ts": {
@@ -1834,6 +1821,85 @@
           "NCLlmTransport"
         ]
       },
+      "src/orchestrator/models-file.ts": {
+        "description": "The models file: the one place that names the model, the context length and",
+        "externalDependencies": [
+          {
+            "package": "yaml",
+            "imports": [
+              "isAlias",
+              "isMap",
+              "isNode",
+              "parseAllDocuments",
+              "visit"
+            ]
+          }
+        ],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "readFileSync"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "dirname",
+              "join"
+            ]
+          },
+          {
+            "module": "url",
+            "imports": [
+              "fileURLToPath"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "MODELS_FILE_ENV",
+          "NC_ROLE_OLLAMA",
+          "NC_ROLE_ANTHROPIC",
+          "SCHEMA_VERSION",
+          "PROVIDERS",
+          "MAX_NUM_CTX",
+          "ModelsFileError",
+          "shippedModelsPath",
+          "modelsPath",
+          "readModelsFile",
+          "parseModelsFile",
+          "resolveRole",
+          "loadRole"
+        ],
+        "classes": [
+          "ModelsFileError"
+        ],
+        "interfaces": [
+          "Host",
+          "Role",
+          "ModelsFile",
+          "ResolvedRole",
+          "RoleOverride"
+        ],
+        "functions": [
+          "shippedModelsPath",
+          "modelsPath",
+          "readModelsFile",
+          "parseModelsFile",
+          "resolveRole",
+          "loadRole"
+        ],
+        "constants": [
+          "MODELS_FILE_ENV",
+          "NC_ROLE_OLLAMA",
+          "NC_ROLE_ANTHROPIC",
+          "SCHEMA_VERSION",
+          "PROVIDERS",
+          "MAX_NUM_CTX"
+        ]
+      },
       "src/orchestrator/observation.ts": {
         "description": "Input for {@link composeNcObservation}. `maxBytes` defaults to",
         "externalDependencies": [
@@ -1866,15 +1932,13 @@
         ]
       },
       "src/orchestrator/ollama-transport.ts": {
-        "description": "Options for {@link createOllamaTransport}. `baseUrl` falls back to",
+        "description": "Options for {@link createOllamaTransport}. Each value that is not blank",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [
           {
             "file": "./limits",
             "imports": [
-              "NC_DEFAULT_OLLAMA_MODEL",
-              "NC_DEFAULT_OLLAMA_URL",
               "NC_LLM_DEFAULT_MAX_TOKENS"
             ]
           },
@@ -1886,6 +1950,13 @@
               "NCLlmTransport"
             ],
             "typeOnly": true
+          },
+          {
+            "file": "./models-file",
+            "imports": [
+              "NC_ROLE_OLLAMA",
+              "loadRole"
+            ]
           }
         ],
         "workspaceDependencies": [],
@@ -2368,6 +2439,47 @@
         ]
       }
     },
+    "test-fixtures": {
+      "src/test-fixtures/models-sandbox.ts": {
+        "description": "The text of a models file with the two NC roles. The default Ollama host is",
+        "externalDependencies": [],
+        "nodeDependencies": [
+          {
+            "module": "fs",
+            "imports": [
+              "mkdtempSync",
+              "rmSync",
+              "writeFileSync"
+            ]
+          },
+          {
+            "module": "os",
+            "imports": [
+              "tmpdir"
+            ]
+          },
+          {
+            "module": "path",
+            "imports": [
+              "join"
+            ]
+          }
+        ],
+        "internalDependencies": [],
+        "workspaceDependencies": [],
+        "exports": [
+          "testModelsText",
+          "modelsSandbox"
+        ],
+        "interfaces": [
+          "TestModelsValues"
+        ],
+        "functions": [
+          "testModelsText",
+          "modelsSandbox"
+        ]
+      }
+    },
     "types": {
       "src/types/index.ts": {
         "description": "SPDX-License-Identifier: Apache-2.0",
@@ -2524,6 +2636,7 @@
         "src/orchestrator/limits.ts",
         "src/orchestrator/llm-handler.ts",
         "src/orchestrator/llm-transport.ts",
+        "src/orchestrator/models-file.ts",
         "src/orchestrator/observation.ts",
         "src/orchestrator/ollama-transport.ts"
       ]
@@ -2547,6 +2660,12 @@
         "src/runtime/context.ts",
         "src/runtime/freeze.ts",
         "src/runtime/index.ts"
+      ]
+    },
+    {
+      "name": "Test-fixtures",
+      "files": [
+        "src/test-fixtures/models-sandbox.ts"
       ]
     },
     {

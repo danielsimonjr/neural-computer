@@ -35,6 +35,7 @@ All design decisions live in `docs/`. Read the relevant spec before implementing
 
 ## Critical Conventions
 
+- **No model name and no model host in `src`, `scripts` or `tools`.** They live in `models.yaml` at the repository root. The transports read it at each request (`NC_MODELS_FILE` overrides the path). `src/model-names.test.ts` fails when a source file holds one.
 - **`NCButton` MUST forward `action.params` to `execute()`.** extraRegistry cannot override built-in `Button`.
 - **`NCRenderer.onIntent` MUST attach a `.catch` on `runtime.emitIntent(event)`.**
 - **`createNCRuntime` owns the intent handler slot via `setIntentHandler`.** `emitIntent` captures the handler BEFORE `await`. The factory is **synchronous**.

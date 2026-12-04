@@ -1,0 +1,18 @@
+# The models that neural-computer uses. This is the only place that names them.
+#
+# Each role names a model, a host and, for an Ollama host, a context length.
+# A host is a model server or a model service. The shipped values are examples.
+# Make each role name a model that your host holds, and set the host URL.
+#
+# NC_MODELS_FILE gives the runtime another file. NC_OLLAMA_URL, NC_OLLAMA_MODEL
+# and NC_OLLAMA_NUM_CTX replace the Ollama values of this file. The Anthropic
+# transport reads its API key from ANTHROPIC_API_KEY, never from this file.
+schema: 1
+hosts:
+  local: { provider: ollama, url: "http://127.0.0.1:11434" }
+  cloud: { provider: anthropic }
+roles:
+  # The default transport of createLlmIntentHandler (createOllamaTransport).
+  intent-ollama: { model: "qwen2.5vl:3b", num_ctx: 16384, host: local }
+  # The opt-in transport (createAnthropicTransport).
+  intent-anthropic: { model: "claude-sonnet-4-5", host: cloud }

@@ -23,6 +23,10 @@ const shared = {
   target: "es2022" as const,
   // CJS has no import.meta; shims polyfill it so resolveWorkerPath finds dist/worker.py.
   shims: true,
+  // The built files sit in dist/, so the shipped models.yaml is one folder up
+  // (see shippedModelsPath in src/orchestrator/models-file.ts). The source
+  // tree and the tests leave this name undefined.
+  define: { __NC_BUNDLED__: "true" },
 };
 
 export default [

@@ -72,7 +72,7 @@ try {
 }
 ```
 
-LLM intent handler (inject a transport; this fake never uses the network). Without a `transport`, the handler uses `createOllamaTransport` (a local Ollama server, no API key). `createAnthropicIntentHandler` is opt-in and uses `ANTHROPIC_API_KEY`. Memoryjs hosts pass `onWrite` into `createObservableDataModelFromGraph` so `durable_write` can await a transaction without React calling `store.set()`.
+LLM intent handler (inject a transport; this fake never uses the network). Without a `transport`, the handler uses `createOllamaTransport` (an Ollama server, no API key). The model and the host come from the models file (`models.yaml`; see the README, "Configure the models file"). `createAnthropicIntentHandler` is opt-in and uses `ANTHROPIC_API_KEY`. Memoryjs hosts pass `onWrite` into `createObservableDataModelFromGraph` so `durable_write` can await a transaction without React calling `store.set()`.
 
 ```ts
 import {

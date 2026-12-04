@@ -1,0 +1,9 @@
+# The models file of the test suite. src/test-setup.ts sets NC_MODELS_FILE to this file.
+# The names are fake, and the Ollama host is a closed port, so no test can reach a model host.
+schema: 1
+hosts:
+  closed: { provider: ollama, url: "http://127.0.0.1:1" }
+  fake-cloud: { provider: anthropic }
+roles:
+  intent-ollama: { model: "fixture-local:1b", num_ctx: 2048, host: closed }
+  intent-anthropic: { model: "fixture-cloud-model", host: fake-cloud }

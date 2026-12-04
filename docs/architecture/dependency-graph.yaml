@@ -2,9 +2,9 @@ metadata:
   name: neural-computer
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 68
+  totalFiles: 72
   totalModules: 4
-  totalExports: 381
+  totalExports: 391
 modules:
   src:
     src/app/index.ts:
@@ -351,9 +351,6 @@ modules:
             - NC_LLM_DEFAULT_MAX_ROUNDS
             - NC_LLM_MAX_ROUNDS
             - NC_LLM_DEFAULT_MAX_TOKENS
-            - NC_DEFAULT_ANTHROPIC_MODEL
-            - NC_DEFAULT_OLLAMA_URL
-            - NC_DEFAULT_OLLAMA_MODEL
             - CreateLlmIntentHandlerOptions
             - DurableWrite
             - NCLlmTransport
@@ -428,9 +425,6 @@ modules:
         - NC_LLM_DEFAULT_MAX_ROUNDS
         - NC_LLM_MAX_ROUNDS
         - NC_LLM_DEFAULT_MAX_TOKENS
-        - NC_DEFAULT_ANTHROPIC_MODEL
-        - NC_DEFAULT_OLLAMA_URL
-        - NC_DEFAULT_OLLAMA_MODEL
         - CreateLlmIntentHandlerOptions
         - DurableWrite
         - NCLlmTransport
@@ -533,9 +527,6 @@ modules:
             - NC_LLM_DEFAULT_MAX_ROUNDS
             - NC_LLM_MAX_ROUNDS
             - NC_LLM_DEFAULT_MAX_TOKENS
-            - NC_DEFAULT_ANTHROPIC_MODEL
-            - NC_DEFAULT_OLLAMA_URL
-            - NC_DEFAULT_OLLAMA_MODEL
             - CreateLlmIntentHandlerOptions
             - DurableWrite
             - NCLlmTransport
@@ -627,9 +618,6 @@ modules:
         - NC_LLM_DEFAULT_MAX_ROUNDS
         - NC_LLM_MAX_ROUNDS
         - NC_LLM_DEFAULT_MAX_TOKENS
-        - NC_DEFAULT_ANTHROPIC_MODEL
-        - NC_DEFAULT_OLLAMA_URL
-        - NC_DEFAULT_OLLAMA_MODEL
         - CreateLlmIntentHandlerOptions
         - DurableWrite
         - NCLlmTransport
@@ -749,7 +737,6 @@ modules:
       internalDependencies:
         - file: src/orchestrator/limits.ts
           imports:
-            - NC_DEFAULT_ANTHROPIC_MODEL
             - NC_LLM_DEFAULT_MAX_TOKENS
           typeOnly: false
         - file: src/orchestrator/llm-transport.ts
@@ -764,6 +751,11 @@ modules:
           imports:
             - createLlmIntentHandler
             - CreateLlmIntentHandlerOptions
+          typeOnly: false
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - NC_ROLE_ANTHROPIC
+            - loadRole
           typeOnly: false
         - file: src/types/index.ts
           imports:
@@ -839,9 +831,6 @@ modules:
             - NC_LLM_MAX_TOOLS_PER_ROUND
             - NC_LLM_MAX_TOOL_RESULT_BYTES
             - NC_LLM_DEFAULT_MAX_TOKENS
-            - NC_DEFAULT_ANTHROPIC_MODEL
-            - NC_DEFAULT_OLLAMA_URL
-            - NC_DEFAULT_OLLAMA_MODEL
           typeOnly: false
       exports:
         - createStubIntentHandler
@@ -872,9 +861,6 @@ modules:
         - NC_LLM_MAX_TOOLS_PER_ROUND
         - NC_LLM_MAX_TOOL_RESULT_BYTES
         - NC_LLM_DEFAULT_MAX_TOKENS
-        - NC_DEFAULT_ANTHROPIC_MODEL
-        - NC_DEFAULT_OLLAMA_URL
-        - NC_DEFAULT_OLLAMA_MODEL
     src/orchestrator/limits.ts:
       externalDependencies: []
       nodeDependencies: []
@@ -886,9 +872,6 @@ modules:
         - NC_LLM_MAX_TOOLS_PER_ROUND
         - NC_LLM_MAX_TOOL_RESULT_BYTES
         - NC_LLM_DEFAULT_MAX_TOKENS
-        - NC_DEFAULT_ANTHROPIC_MODEL
-        - NC_DEFAULT_OLLAMA_URL
-        - NC_DEFAULT_OLLAMA_MODEL
     src/orchestrator/llm-handler.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -955,6 +938,34 @@ modules:
         - NCLlmTransport
         - NCLlmErrorCode
         - NCLlmError
+    src/orchestrator/models-file.ts:
+      externalDependencies:
+        - yaml
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - MODELS_FILE_ENV
+        - NC_ROLE_OLLAMA
+        - NC_ROLE_ANTHROPIC
+        - SCHEMA_VERSION
+        - PROVIDERS
+        - Provider
+        - MAX_NUM_CTX
+        - Host
+        - Role
+        - ModelsFile
+        - ResolvedRole
+        - RoleOverride
+        - ModelsFileError
+        - shippedModelsPath
+        - modelsPath
+        - readModelsFile
+        - parseModelsFile
+        - resolveRole
+        - loadRole
     src/orchestrator/observation.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -974,8 +985,6 @@ modules:
       internalDependencies:
         - file: src/orchestrator/limits.ts
           imports:
-            - NC_DEFAULT_OLLAMA_MODEL
-            - NC_DEFAULT_OLLAMA_URL
             - NC_LLM_DEFAULT_MAX_TOKENS
           typeOnly: false
         - file: src/orchestrator/llm-transport.ts
@@ -984,6 +993,11 @@ modules:
             - NCLlmContent
             - NCLlmTransport
           typeOnly: true
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - NC_ROLE_OLLAMA
+            - loadRole
+          typeOnly: false
       exports:
         - CreateOllamaTransportOptions
         - createOllamaTransport
@@ -1243,11 +1257,24 @@ modules:
         - CreateNCRuntimeOptions
         - freezeDeep
         - dict
+    src/test-fixtures/models-sandbox.ts:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies: []
+      exports:
+        - TestModelsValues
+        - testModelsText
+        - modelsSandbox
     src/test-setup.ts:
       externalDependencies:
         - '@testing-library/react'
         - vitest
-      nodeDependencies: []
+      nodeDependencies:
+        - node:path
+        - node:url
       internalDependencies: []
       exports: []
     src/types/index.ts:
@@ -1412,6 +1439,21 @@ modules:
             - defaultNCProjection
           typeOnly: false
       exports: []
+    src/model-names.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - readModelsFile
+            - shippedModelsPath
+          typeOnly: false
+      exports: []
     src/observer/nc-headless-components.test.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -1453,9 +1495,10 @@ modules:
           imports:
             - createAnthropicTransport
           typeOnly: false
-        - file: src/orchestrator/limits.ts
+        - file: src/test-fixtures/models-sandbox.ts
           imports:
-            - NC_DEFAULT_ANTHROPIC_MODEL
+            - modelsSandbox
+            - testModelsText
           typeOnly: false
       exports: []
     src/orchestrator/buffer-isolation.test.ts:
@@ -1512,6 +1555,30 @@ modules:
             - NCPythonRepl
           typeOnly: true
       exports: []
+    src/orchestrator/models-file.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - MODELS_FILE_ENV
+            - ModelsFileError
+            - loadRole
+            - modelsPath
+            - parseModelsFile
+            - readModelsFile
+            - resolveRole
+            - shippedModelsPath
+          typeOnly: false
+        - file: src/test-fixtures/models-sandbox.ts
+          imports:
+            - modelsSandbox
+            - testModelsText
+          typeOnly: false
+      exports: []
     src/orchestrator/observation.test.ts:
       externalDependencies:
         - '@json-ui/core'
@@ -1543,11 +1610,6 @@ modules:
           imports:
             - createLlmIntentHandler
           typeOnly: false
-        - file: src/orchestrator/limits.ts
-          imports:
-            - NC_DEFAULT_OLLAMA_MODEL
-            - NC_DEFAULT_OLLAMA_URL
-          typeOnly: false
         - file: src/catalog/index.ts
           imports:
             - ncStarterCatalog
@@ -1556,6 +1618,11 @@ modules:
         - file: src/runtime/index.ts
           imports:
             - createNCRuntime
+          typeOnly: false
+        - file: src/test-fixtures/models-sandbox.ts
+          imports:
+            - modelsSandbox
+            - testModelsText
           typeOnly: false
       exports: []
     src/renderer/field-id-stability.test.ts:
@@ -1698,41 +1765,42 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 68
-  totalSourceFiles: 68
+  totalTypeScriptFiles: 72
+  totalSourceFiles: 72
   totalModules: 4
-  totalLinesOfCode: 10085
-  totalExports: 381
+  totalLinesOfCode: 11454
+  totalExports: 391
   entryRoots: 4
-  reachableFiles: 42
-  dormantFiles: 0
+  reachableFiles: 43
+  dormantFiles: 1
   orphanedFiles: 0
-  testOnlyFiles: 0
+  testOnlyFiles: 1
   runtimeCircularDeps: 0
   typeOnlyCircularDeps: 0
   totalTypeOnlyImports: 16
   noImporterFileCount: 0
-  unusedExportsCount: 3
+  unusedExportsCount: 13
   circularDepsTruncated: false
   runtimeCyclicComponents: 0
   typeOnlyCyclicComponents: 0
   runtimeFilesInCycles: 0
   typeOnlyFilesInCycles: 0
-  totalClasses: 5
-  totalInterfaces: 25
-  totalFunctions: 25
+  totalClasses: 6
+  totalInterfaces: 31
+  totalFunctions: 33
   totalTypeGuards: 3
   totalEnums: 0
-  totalConstants: 45
-  totalReExports: 269
+  totalConstants: 48
+  totalReExports: 260
 reachability:
   roots:
     - src/index.ts
     - src/core.ts
     - src/react.ts
     - src/test-setup.ts
-  reachableCount: 42
-  dormantCount: 0
+  reachableCount: 43
+  dormantCount: 1
   orphaned: []
-  testOnly: []
+  testOnly:
+    - src/test-fixtures/models-sandbox.ts
 warnings: []

@@ -8,6 +8,17 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Changed
+
+- **Behaviour change: the models and the model hosts move from the source into `models.yaml`.** The file is at the package root. The runtime reads it at each request, never at import, so an edit takes effect without a restart. `NC_MODELS_FILE` names another file. The file has two roles: `intent-ollama` for `createOllamaTransport` and `intent-anthropic` for `createAnthropicTransport`. Each value has this precedence: the option of the call, then the environment variable (`NC_OLLAMA_URL`, `NC_OLLAMA_MODEL`, `NC_OLLAMA_NUM_CTX`), then the file, then an error that names the path of the file. A blank option or variable counts as absent. A missing, unreadable or invalid file fails with the path. The reader refuses a YAML anchor, alias, tag, duplicate key and second document, and it looks up roles and hosts by own keys only. `src/orchestrator/models-file.ts` holds the reader. `models.yaml` is in `files`.
+- **Breaking: `NC_DEFAULT_ANTHROPIC_MODEL`, `NC_DEFAULT_OLLAMA_URL` and `NC_DEFAULT_OLLAMA_MODEL` are removed** from `neural-computer`, `neural-computer/core` and `src/orchestrator/limits.ts`. A host that imported them reads the models file instead.
+- **Behaviour change: the shipped Ollama model is `qwen2.5vl:3b`.** It replaces `qwen3:8b`, which is installed on no known machine. The shipped Anthropic model stays `claude-sonnet-4-5`. The shipped Ollama host stays `http://127.0.0.1:11434`. The values are examples: set your own (README, "Configure the models file").
+- **Behaviour change: the Ollama transport always sends `options.num_ctx`.** The role needs a `num_ctx`, and the shipped value is `16384`. Before, the request carried no context length unless `numCtx` or `NC_OLLAMA_NUM_CTX` was set, and the server default applied.
+- **Behaviour change: an invalid context length is an error.** `numCtx` and `NC_OLLAMA_NUM_CTX` must be a whole number from 1 to 2147483647. Before, a value that was not positive was ignored. A blank `baseUrl` or `model` option now falls back to the variable and the file. Before, it was used as given.
+- **`yaml` 2.9.1 is a runtime dependency.** The build does not inline dependencies (tsup leaves `dependencies` external), so the package needs `yaml` at run time.
+- **The old default values in the entry below no longer apply.** The entry "`createLlmIntentHandler` defaults to a local Ollama transport" names `http://127.0.0.1:11434` and `qwen3:8b` as code defaults. The code holds no default now. This entry replaces those two values.
+- **A guard test finds model names in the source.** `src/model-names.test.ts` fails when a file in `src`, `scripts` or `tools` holds a value of `models.yaml`, a `name:tag` model name, `o<digits>`, `gpt-`, `gemini-`, `claude-` or the port `11434`. Test files and fixtures are out of the scan. The test suite reads a fixture models file (`src/test-fixtures/nc-test-models.yaml`) with fake names and the closed port `http://127.0.0.1:1`, so no test can reach a model host.
+
 ### CI
 
 - **CI builds against memoryjs 5.2.0.** The workflow pinned the memoryjs checkout at 4.2.0, and the local `file:` link resolves to 5.2.0. The pin is now the 5.2.0 release commit.

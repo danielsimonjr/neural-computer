@@ -1,10 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Anthropic from "@anthropic-ai/sdk";
-import {
-  NC_DEFAULT_ANTHROPIC_MODEL,
-  NC_LLM_DEFAULT_MAX_TOKENS,
-} from "./limits";
+import { NC_LLM_DEFAULT_MAX_TOKENS } from "./limits";
 import type {
   NCLlmCompleteRequest,
   NCLlmContent,
@@ -16,11 +13,14 @@ import {
   createLlmIntentHandler,
   type CreateLlmIntentHandlerOptions,
 } from "./llm-handler";
+import { NC_ROLE_ANTHROPIC, loadRole } from "./models-file";
 import type { NCIntentHandler } from "../types";
 
 /**
- * Options for {@link createAnthropicTransport}. `model` and
- * `maxTokens` fall back to the NC defaults.
+ * Options for {@link createAnthropicTransport}. `model` falls back to the
+ * `intent-anthropic` role of the models file (`NC_MODELS_FILE`, or the
+ * `models.yaml` that ships with the package). `maxTokens` falls back to the
+ * NC default.
  */
 export interface CreateAnthropicTransportOptions {
   apiKey?: string;
@@ -101,7 +101,6 @@ function fromAnthropicContent(
 export function createAnthropicTransport(
   options: CreateAnthropicTransportOptions = {},
 ): NCLlmTransport {
-  const model = options.model ?? NC_DEFAULT_ANTHROPIC_MODEL;
   const maxTokens = options.maxTokens ?? NC_LLM_DEFAULT_MAX_TOKENS;
   const send =
     options.send ??
@@ -115,6 +114,10 @@ export function createAnthropicTransport(
 
   return {
     async complete(request) {
+      // The models file is read now, so an edit takes effect at the next request.
+      const { model } = loadRole(NC_ROLE_ANTHROPIC, "anthropic", {
+        model: options.model,
+      });
       const params: Anthropic.MessageCreateParamsNonStreaming = {
         model,
         max_tokens: maxTokens,
