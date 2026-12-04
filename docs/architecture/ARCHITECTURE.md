@@ -142,7 +142,7 @@ Input components bind to staging via `useStagingField`. `NCButton` forwards `{na
 
 ### Cross-Cutting: Compute (`src/compute/`)
 
-`createPythonRepl({ pythonPath?, timeoutMs?, llmQuery? })` is **async**. It spawns `python3 -u -I -X utf8 worker.py`, waits for a JSON-lines `ready` handshake, and exposes `exec` / `set` / `get` / `loadContext` / `reset` / `isBusy` / `destroy`. One operation at a time (`busy` rather than queue). Timeout SIGKILLs the worker and respawns empty. Restricted builtins are not a jail; see SECURITY.md. Exported from `neural-computer/core`, not from `/react`. Not a field on `NCRuntime`.
+`createPythonRepl({ pythonPath?, timeoutMs?, startTimeoutMs?, llmQuery? })` is **async**. It spawns `python3 -u -I -X utf8 worker.py`, waits for a JSON-lines `ready` handshake, and exposes `exec` / `set` / `get` / `loadContext` / `reset` / `isBusy` / `destroy`. One operation at a time (`busy` rather than queue). Timeout SIGKILLs the worker and respawns empty. Restricted builtins are not a jail; see SECURITY.md. Exported from `neural-computer/core`, not from `/react`. Not a field on `NCRuntime`.
 
 ### Cross-Cutting: Catalog (`src/catalog/`)
 
@@ -260,7 +260,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | -------------------- | ----- | --------------------- |
 | totalFiles           | 72    | file-inventory.json   |
 | totalModules         | 4     | dependency-graph.json |
-| totalLinesOfCode     | 11454 | dependency-graph.json |
+| totalLinesOfCode     | 11585 | dependency-graph.json |
 | runtimeCircularDeps  | 0     | dependency-graph.json |
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
 | entryRoots           | 4     | dependency-graph.json |

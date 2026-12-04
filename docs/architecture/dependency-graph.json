@@ -5,7 +5,7 @@
     "language": "typescript",
     "totalFiles": 72,
     "totalModules": 4,
-    "totalExports": 391
+    "totalExports": 395
   },
   "modules": {
     "src": {
@@ -234,6 +234,7 @@
             "imports": [
               "NC_REPL_CONTEXT_NAME",
               "NC_REPL_DEFAULT_PYTHON",
+              "NC_REPL_DEFAULT_START_TIMEOUT_MS",
               "NC_REPL_DEFAULT_TIMEOUT_MS",
               "NC_REPL_MAX_CODE_BYTES",
               "NC_REPL_MAX_IDENT_LENGTH",
@@ -281,6 +282,7 @@
         "exports": [
           "NC_REPL_CONTEXT_NAME",
           "NC_REPL_DEFAULT_PYTHON",
+          "NC_REPL_DEFAULT_START_TIMEOUT_MS",
           "NC_REPL_DEFAULT_TIMEOUT_MS",
           "NC_REPL_MAX_CODE_BYTES",
           "NC_REPL_MAX_IDENT_LENGTH",
@@ -305,6 +307,7 @@
         "internalDependencies": [],
         "exports": [
           "NC_REPL_DEFAULT_TIMEOUT_MS",
+          "NC_REPL_DEFAULT_START_TIMEOUT_MS",
           "NC_REPL_MAX_CODE_BYTES",
           "NC_REPL_MAX_STDOUT_BYTES",
           "NC_REPL_MAX_VALUE_BYTES",
@@ -329,6 +332,7 @@
             "imports": [
               "NC_REPL_CONTEXT_NAME",
               "NC_REPL_DEFAULT_PYTHON",
+              "NC_REPL_DEFAULT_START_TIMEOUT_MS",
               "NC_REPL_DEFAULT_TIMEOUT_MS",
               "NC_REPL_MAX_CODE_BYTES",
               "NC_REPL_MAX_IDENT_LENGTH",
@@ -499,6 +503,7 @@
               "NCReplError",
               "NC_REPL_CONTEXT_NAME",
               "NC_REPL_DEFAULT_PYTHON",
+              "NC_REPL_DEFAULT_START_TIMEOUT_MS",
               "NC_REPL_DEFAULT_TIMEOUT_MS",
               "NC_REPL_MAX_CODE_BYTES",
               "NC_REPL_MAX_IDENT_LENGTH",
@@ -570,6 +575,7 @@
           "NCReplError",
           "NC_REPL_CONTEXT_NAME",
           "NC_REPL_DEFAULT_PYTHON",
+          "NC_REPL_DEFAULT_START_TIMEOUT_MS",
           "NC_REPL_DEFAULT_TIMEOUT_MS",
           "NC_REPL_MAX_CODE_BYTES",
           "NC_REPL_MAX_IDENT_LENGTH",
@@ -713,6 +719,7 @@
               "NCReplError",
               "NC_REPL_CONTEXT_NAME",
               "NC_REPL_DEFAULT_PYTHON",
+              "NC_REPL_DEFAULT_START_TIMEOUT_MS",
               "NC_REPL_DEFAULT_TIMEOUT_MS",
               "NC_REPL_MAX_CODE_BYTES",
               "NC_REPL_MAX_IDENT_LENGTH",
@@ -798,6 +805,7 @@
           "NCReplError",
           "NC_REPL_CONTEXT_NAME",
           "NC_REPL_DEFAULT_PYTHON",
+          "NC_REPL_DEFAULT_START_TIMEOUT_MS",
           "NC_REPL_DEFAULT_TIMEOUT_MS",
           "NC_REPL_MAX_CODE_BYTES",
           "NC_REPL_MAX_IDENT_LENGTH",
@@ -1862,7 +1870,8 @@
         "nodeDependencies": [
           "node:child_process",
           "node:fs",
-          "node:os"
+          "node:os",
+          "node:path"
         ],
         "internalDependencies": [
           {
@@ -1875,6 +1884,13 @@
               "NCReplError",
               "resolveWorkerPath",
               "NCPythonRepl"
+            ],
+            "typeOnly": false
+          },
+          {
+            "file": "src/compute/python-repl.ts",
+            "imports": [
+              "PythonRepl"
             ],
             "typeOnly": false
           }
@@ -2432,8 +2448,8 @@
     "totalTypeScriptFiles": 72,
     "totalSourceFiles": 72,
     "totalModules": 4,
-    "totalLinesOfCode": 11454,
-    "totalExports": 391,
+    "totalLinesOfCode": 11585,
+    "totalExports": 395,
     "entryRoots": 4,
     "reachableFiles": 43,
     "dormantFiles": 1,
@@ -2443,7 +2459,7 @@
     "typeOnlyCircularDeps": 0,
     "totalTypeOnlyImports": 16,
     "noImporterFileCount": 0,
-    "unusedExportsCount": 13,
+    "unusedExportsCount": 12,
     "circularDepsTruncated": false,
     "runtimeCyclicComponents": 0,
     "typeOnlyCyclicComponents": 0,
@@ -2454,8 +2470,8 @@
     "totalFunctions": 33,
     "totalTypeGuards": 3,
     "totalEnums": 0,
-    "totalConstants": 48,
-    "totalReExports": 260
+    "totalConstants": 49,
+    "totalReExports": 263
   },
   "reachability": {
     "roots": [

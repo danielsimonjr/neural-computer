@@ -6,8 +6,19 @@
  * strings are capped).
  */
 
-/** Per-operation wall clock. Timeout kills the worker and respawns empty. */
+/**
+ * Per-operation wall clock. The clock starts when the worker is ready for the
+ * request. A timeout kills the worker and respawns it empty.
+ */
 export const NC_REPL_DEFAULT_TIMEOUT_MS = 5_000;
+
+/**
+ * Default wall clock for the start of the interpreter, from the spawn until
+ * the worker sends `ready`. The start has its own budget, so a slow start does
+ * not use the budget of the operation. The default is the larger of this value
+ * and the operation budget.
+ */
+export const NC_REPL_DEFAULT_START_TIMEOUT_MS = 10_000;
 
 export const NC_REPL_MAX_CODE_BYTES = 64 * 1024;
 export const NC_REPL_MAX_STDOUT_BYTES = 64 * 1024;
