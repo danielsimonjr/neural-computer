@@ -16,7 +16,16 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # The Windows leg runs the tests only. The Python worker starts through a
+    # launcher there, and a Linux run does not exercise that path.
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -54,14 +63,30 @@ jobs:
         working-directory: JSON-UI
         run: bun install --frozen-lockfile && bun run build
 
-      - name: neural-computer typecheck / lint / test / build
+      # The REPL tests skip when python3 does not start. This step fails first,
+      # so a missing interpreter cannot pass as a skipped suite.
+      - name: Require python3
+        run: python3 --version
+
+      - name: Install
+        working-directory: neural-computer
+        run: bun install --frozen-lockfile
+
+      - name: Typecheck / lint / format
+        if: runner.os == 'Linux'
         working-directory: neural-computer
         run: |
-          python3 --version
-          bun install --frozen-lockfile
           bun run typecheck
           bun run lint
           bun run format:check
-          bun run test
+
+      - name: Test
+        working-directory: neural-computer
+        run: bun run test
+
+      - name: Build
+        if: runner.os == 'Linux'
+        working-directory: neural-computer
+        run: |
           bun run build
           test -f dist/worker.py
