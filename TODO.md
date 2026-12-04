@@ -6,6 +6,12 @@ record what changed and why in `CHANGELOG.md`.
 
 ## In progress
 
+- [x] **The "Key Statistics" tables state counts that the generated reports contradict.** OVERVIEW and
+      ARCHITECTURE stated 65 files and 22 test files; the reports state 71 and 25. `repo-tools check`
+      reads only a three-column table under a "Verification" heading, so it never saw them. Fix: each
+      table is a "Verification (key statistics)" section (41 claims, 34 before). A count with no claim
+      is removed, and the text points to the generated report. Those counts are test files, test cases,
+      area counts, surfaces and invariants. The open row "No CI step runs either doc gate" below stands.
 - [x] **The REPL timeout test fails under CPU load.** `timeoutMs` also limited the start of the Python
       interpreter, so a slow start made `createPythonRepl` or the first call after a timeout fail with
       `spawn`. Fix: a separate `startTimeoutMs` budget, and the operation timer starts when the worker is

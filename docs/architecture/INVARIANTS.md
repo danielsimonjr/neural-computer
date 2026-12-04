@@ -2,7 +2,7 @@
 
 **Source**: `docs/specs/2026-04-11-ephemeral-ui-state-design.md` plus Path C (`2026-04-16-headless-dual-backend-design.md`)
 
-The NC spec defines 13 testable invariants. Each maps to tests in the tree. A change that violates one is a bug.
+The NC spec defines the testable invariants in this document. Each maps to tests in the tree. A change that violates one is a bug.
 
 ---
 
@@ -132,7 +132,7 @@ Both walks use Zod-stripped data: `<Renderer tree={renderTree}>` and `observer.r
 
 ---
 
-## Compute rules (not numbered with 1–13)
+## Compute rules (not numbered with the invariants)
 
 These belong to `src/compute/` and do not extend the UI-runtime invariant list. Spec: `docs/specs/2026-08-29-compute-rlm-repl-design.md`.
 
@@ -164,10 +164,11 @@ These belong to `src/compute/` and do not extend the UI-runtime invariant list. 
 | 12  | Observer shadows React (both walk stripped data) | Covered | `nc-observer.test.ts`, `nc-renderer.test.tsx`, `integration/path-c.test.tsx`   |
 | 13  | Observer failure best-effort / detectable        | Covered | `nc-observer.test.ts`                                                          |
 
-The suite holds 22 test files under `src/**/*.test.*` and 147 test cases.
-Both come from a vitest run, not from a `repo-tools` metric: `repo-tools` counts
-files, never test cases. Compute tests (`python-repl.test.ts`,
-`isolation.test.ts`) are part of that total and cover the REPL rules above.
+This document states no test count. `repo-tools` has no claim for the test
+files or the test cases. The generated [`TEST_COVERAGE.md`](./TEST_COVERAGE.md)
+holds the test-file count. The summary line of `bun run test` holds the
+test-file and test-case counts. Compute tests (`python-repl.test.ts`,
+`isolation.test.ts`) are part of the suite and cover the REPL rules above.
 
 ---
 
@@ -183,5 +184,4 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | runtimeCircularDeps | 0     | dependency-graph.json |
 
 Invariant 7 (buffer isolation) is a layering rule, so the import graph is the
-evidence for it. The test-file and test-case counts above are a vitest result
-and are not gate-checked.
+evidence for it.

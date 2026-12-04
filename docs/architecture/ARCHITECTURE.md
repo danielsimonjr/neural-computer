@@ -25,20 +25,29 @@ Key properties: every tree is validated against a Zod-typed catalog before JSON-
 
 ### Key Statistics
 
-| Metric                | Value                                         | Scope             | Source                                                    |
-| --------------------- | --------------------------------------------- | ----------------- | --------------------------------------------------------- |
-| Files, whole repo     | 65                                            | repo-wide         | `file-inventory.json` (`totalFiles`)                      |
-| Test files            | 22                                            | `src/**/*.test.*` | `git ls-files`; vitest runs the same 22                   |
-| Modules               | 3                                             | repo-wide         | `dependency-graph.json` (`totalModules`)                  |
-| Catalog version       | `nc-starter-0.3`                              | —                 | a direct read of `src/catalog`, not a `repo-tools` metric |
-| Named state surfaces  | 7 (compute is a tool, not a surface)          | —                 | the spec, not a `repo-tools` metric                       |
-| Spec invariants       | 13 UI-runtime, all tested, plus compute rules | —                 | `INVARIANTS.md`, not a `repo-tools` metric                |
-| Circular dependencies | 0                                             | runtime imports   | `dependency-graph.json` (`runtimeCircularDeps`)           |
+`repo-tools check` reads the table below and fails when a value differs from a
+fresh graph of the repository. `repo-tools map` rewrites a stale value.
 
-`OVERVIEW.md` gives the per-area breakdown and explains why the area count for
-tests (17) is smaller than the test-file count (22).
+`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned in `package.json`. React 19 is a peer dependency; host apps must dedupe React (this package's `overrides` do not protect consumers).
 
-`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned to `4.4.3`. React 19 is a peer dependency; host apps must dedupe React (this package's `overrides` do not protect consumers).
+#### Verification (key statistics)
+
+| Claim               | Value | Source                                   |
+| ------------------- | ----- | ---------------------------------------- |
+| totalFiles          | 71    | `file-inventory.json`, repo-wide         |
+| totalModules        | 3     | `dependency-graph.json`, repo-wide       |
+| runtimeCircularDeps | 0     | `dependency-graph.json`, runtime imports |
+
+`repo-tools` has no claim for the area counts, the test files or the test
+cases, so this document states none. The generated
+[`FILE_INVENTORY.md`](./FILE_INVENTORY.md) holds the per-area counts. The
+generated [`TEST_COVERAGE.md`](./TEST_COVERAGE.md) holds the test-file count.
+
+The catalog version is `nc-starter-0.3`, a direct read of `src/catalog`. The
+state surfaces are the list in the section "State Surfaces". The spec
+invariants are in [`INVARIANTS.md`](./INVARIANTS.md), and each has a test. This
+document states no count for either list, because `repo-tools` cannot check
+one.
 
 ---
 
@@ -169,7 +178,7 @@ Input components bind to staging via `useStagingField`. `NCButton` forwards `{na
 
 ## State Surfaces
 
-The runtime names **seven** surfaces. The April-11 spec originally named five; Path C added the observer cache; the in-flight flag is a first-class public surface after the 2026-08-29 audit.
+The runtime names the surfaces in the table below. The April-11 spec originally named five; Path C added the observer cache; the in-flight flag is a first-class public surface after the 2026-08-29 audit.
 
 | Surface                   | Owner                    | Orchestrator Access             | Persistence                |
 | ------------------------- | ------------------------ | ------------------------------- | -------------------------- |
@@ -237,7 +246,7 @@ Derived from `docs/specs/2026-04-11-ephemeral-ui-state-design.md`:
 
 ## Testing Strategy
 
-Unit tests live next to modules (catalog, runtime, orchestrator, renderer, app, memory, observer, types, compute). The meta-test `buffer-isolation.test.ts` walks orchestrator source and asserts no forbidden imports, including `../observer`. Compute has a matching isolation test. `integration/path-c.test.tsx` covers type → submit → intent → reconcile → observer. Field-id stability and last-good-tree behavior live in `nc-renderer.test.tsx` and `field-id-stability.test.ts`. All 13 UI invariants have tests (see [INVARIANTS.md](./INVARIANTS.md)).
+Unit tests live next to modules (catalog, runtime, orchestrator, renderer, app, memory, observer, types, compute). The meta-test `buffer-isolation.test.ts` walks orchestrator source and asserts no forbidden imports, including `../observer`. Compute has a matching isolation test. `integration/path-c.test.tsx` covers type → submit → intent → reconcile → observer. Field-id stability and last-good-tree behavior live in `nc-renderer.test.tsx` and `field-id-stability.test.ts`. Every UI invariant has a test (see [INVARIANTS.md](./INVARIANTS.md)).
 
 ---
 
@@ -265,8 +274,10 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
 | entryRoots           | 4     | dependency-graph.json |
 
-The three entry roots are `src/index.ts`, `src/core.ts` and `src/react.ts`.
-They are what makes the layering rule checkable: `src/orchestrator/**` and
-`src/compute/**` must not import React, the `@json-ui` UI packages, or reach
-sideways into `../renderer`, `../app` or `../observer`. The lint rules enforce
-that; `runtimeCircularDeps` of 0 shows the import graph stays a DAG.
+The `entryRoots` claim counts the roots of the reachability walk. The roots are
+the package entry points `src/index.ts`, `src/core.ts` and `src/react.ts`, and
+the vitest setup file `src/test-setup.ts`. The entry points make the layering
+rule checkable. `src/orchestrator/**` and `src/compute/**` must not import
+React, the `@json-ui` UI packages, or reach sideways into `../renderer`,
+`../app` or `../observer`. The lint rules enforce that; `runtimeCircularDeps`
+of 0 shows the import graph stays a DAG.
