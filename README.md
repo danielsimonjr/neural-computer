@@ -13,7 +13,7 @@ Shipped dependencies:
 
 Not shipped: catalog migration from `nc-starter-0.1` / `0.2`; persistent staging across process restart.
 
-## Named state surfaces (seven)
+## Named state surfaces
 
 1. Durable state (memoryjs)
 2. Current UI tree
@@ -56,7 +56,7 @@ Shipped: `src/compute/` — Python subprocess dispatch via the RLM pattern (`cre
 
 ## Design specs and plans
 
-- [`docs/specs/2026-04-11-ephemeral-ui-state-design.md`](./docs/specs/2026-04-11-ephemeral-ui-state-design.md) — the staging buffer pattern for in-progress user input. The spec originally named five surfaces; the runtime now names seven (in-flight flag and observer cache). Read this first.
+- [`docs/specs/2026-04-11-ephemeral-ui-state-design.md`](./docs/specs/2026-04-11-ephemeral-ui-state-design.md) — the staging buffer pattern for in-progress user input. The spec originally named five surfaces; the runtime now also names the in-flight flag and the observer cache. Read this first.
 - [`docs/specs/2026-04-16-headless-dual-backend-design.md`](./docs/specs/2026-04-16-headless-dual-backend-design.md) — LLM observer (Path C).
 - [`docs/specs/2026-08-29-compute-rlm-repl-design.md`](./docs/specs/2026-08-29-compute-rlm-repl-design.md) — Python REPL compute arm. Independent of `NCRuntime`; exported from `neural-computer/core`.
 - [`docs/specs/2026-08-29-llm-intent-handler-design.md`](./docs/specs/2026-08-29-llm-intent-handler-design.md) — tool-loop intent handler; Anthropic is one transport.
@@ -77,7 +77,7 @@ The canonical architecture set lives in [`docs/architecture/`](./docs/architectu
 - [`DEPENDENCY_GRAPH.md`](./docs/architecture/DEPENDENCY_GRAPH.md) — who imports whom (generated)
 - [`unused-analysis.md`](./docs/architecture/unused-analysis.md) — files and exports with no importer (generated)
 - [`duplicate-symbols.md`](./docs/architecture/duplicate-symbols.md) — names defined more than once
-- [`INVARIANTS.md`](./docs/architecture/INVARIANTS.md) — the 13 spec invariants and the compute rules
+- [`INVARIANTS.md`](./docs/architecture/INVARIANTS.md) — the spec invariants and the compute rules
 
 Regenerate the generated reports with `repo-tools map` from the repository root. Install the version that wrote the reports once with `npm install -g @danielsimonjr/repo-tools@2.10.0`. Another version can change the wording of a report. Do not edit the generated reports by hand.
 
@@ -91,7 +91,7 @@ bun run test
 
 Local development requires sibling checkouts at `../JSON-UI` and `../memoryjs` (`file:` dependencies in `package.json`). Node 20+. Python 3.10+ (`python3`) for `createPythonRepl`. React 19 is a **peer dependency**. This package's npm `overrides` do not protect a host application: consumers must dedupe `react` and `react-dom` so NC and `@json-ui/react` share one dispatcher (NC-086). Import `neural-computer/react` from Client Components; import `neural-computer/core` from Node.
 
-`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned to `4.4.3` to match JSON-UI.
+`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned in `package.json` to match JSON-UI.
 
 Starter catalog: Container is minimal flex (`direction` column or row), not a layout system. TextField supports `multiline` (textarea). Select is a native `<select>` of string options.
 

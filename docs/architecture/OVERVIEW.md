@@ -8,7 +8,7 @@ The runtime validates every UI tree against `ncStarterCatalog` (version `nc-star
 
 ## Key Capabilities
 
-NC ships a Zod-typed starter catalog, a shared staging buffer flushed only on named actions, a public in-flight flag (`isIntentInFlight` / `subscribeIntentFlight`) that disables buttons, a memoryjs projection into the React data model, and DynamicValue resolution of action params against staging before the orchestrator sees them. Thirteen spec invariants are covered by tests under `src/**/*.test.*`.
+NC ships a Zod-typed starter catalog, a shared staging buffer flushed only on named actions, a public in-flight flag (`isIntentInFlight` / `subscribeIntentFlight`) that disables buttons, a memoryjs projection into the React data model, and DynamicValue resolution of action params against staging before the orchestrator sees them. The spec invariants are covered by tests under `src/**/*.test.*`.
 
 What it does **not** ship: persistent staging across process restart, catalog migration from `nc-starter-0.1` / `0.2`, or a memoryjs graph mutation DSL (durable writes are a host `onDurableWrite` callback).
 
@@ -52,7 +52,7 @@ JSON-UI (`@json-ui/core`, `@json-ui/react`, `@json-ui/headless`) validates and r
 
 All three JSON-UI packages and memoryjs are sibling repos consumed via `file:` deps until they publish to npm. React 19 is a **peer dependency**. Consumers must dedupe React themselves (`npm overrides` in this repo do not protect a host app that also depends on React). See NC-086.
 
-## Named state surfaces (seven)
+## Named state surfaces
 
 1. Durable state (memoryjs)
 2. Current UI tree
@@ -126,36 +126,41 @@ neural-computer/
 └── package.json
 ```
 
-`createPythonRepl` lives under `src/compute/`. It is a tool, not an eighth named UI state surface. `NCApp` / `NCRenderer` do not spawn it.
+`createPythonRepl` lives under `src/compute/`. `createPythonRepl` is a tool, not a named UI state surface. `NCApp` / `NCRenderer` do not spawn it.
 
 ## Key Design Principles
 
 Access discipline: the LLM orchestrator sees exactly durable state plus intent payloads. Staging reads happen only at intent flush. Mechanical reconciliation: same field id preserves the value; a missing id drops it. Validation happens **during render** (`useMemo`), so invalid trees never reach JSON-UI's `Renderer`. The last good Zod-stripped tree is what both React and the observer walk. The runtime is created synchronously; the intent handler is installed later via `setIntentHandler`. Buffer isolation (Invariant 7) forbids the orchestrator from importing the renderer, React, headless, or `../observer`. Backpressure is a public flag, not a silent drop: buttons disable while `isIntentInFlight()` is true.
 
-## Key Statistics (after 2026-08-29 remediation)
+## Key Statistics
 
-| Metric                | Value                                | Scope                     | Source                                                                |
-| --------------------- | ------------------------------------ | ------------------------- | --------------------------------------------------------------------- |
-| Files, whole repo     | 65                                   | repo-wide                 | `file-inventory.json` (`totalFiles`)                                  |
-| Non-test source files | 41                                   | `src/`, tests excluded    | `file-inventory.json` (area `src`, 46, minus the 5 `.tsx` test files) |
-| Test files            | 22                                   | `src/**/*.test.*`         | `git ls-files`; vitest runs the same 22                               |
-| Config files          | 2                                    | repo-wide                 | `file-inventory.json` (area `config`)                                 |
-| Lines of code         | 9694                                 | repo-wide                 | `dependency-graph.json` (`totalLinesOfCode`)                          |
-| Exports               | 365                                  | repo-wide, tests included | `dependency-graph.json` (`totalExports`)                              |
-| Catalog version       | `nc-starter-0.3`                     | —                         | a direct read of `src/catalog`, not a `repo-tools` metric             |
-| Named state surfaces  | 7 (compute is a tool, not a surface) | —                         | the spec, not a `repo-tools` metric                                   |
-| Spec invariants       | 13 UI-runtime + compute rules        | —                         | `INVARIANTS.md`, not a `repo-tools` metric                            |
-| Circular dependencies | 0                                    | runtime imports           | `dependency-graph.json` (`runtimeCircularDeps`)                       |
+`repo-tools check` reads the table below and fails when a value differs from a
+fresh graph of the repository. `repo-tools map` rewrites a stale value. Every
+count in this document that `repo-tools` measures is in a table of this kind.
 
-The area counts and the test-file count use different rules, so read the
-scope before comparing them. `file-inventory.json` files a `.tsx` test under
-the `src` area, not under `tests`: area `tests` is 17 and counts only
-`.test.ts`. The five `.tsx` test files make up the difference. The three areas
-still sum to the whole: 41 non-test source + 22 test + 2 config = 65.
-
-`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned to `4.4.3` so sibling `.d.ts` drift surfaces (NC-042 / NC-066).
+`tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned in `package.json`, to the version that JSON-UI uses, so sibling `.d.ts` drift surfaces (NC-042 / NC-066).
 
 Install with Bun (`bun install`) to match CI. Node 20+.
+
+### Verification (key statistics)
+
+| Claim               | Value | Source                                   |
+| ------------------- | ----- | ---------------------------------------- |
+| totalFiles          | 71    | `file-inventory.json`, repo-wide         |
+| totalLinesOfCode    | 9807  | `dependency-graph.json`, repo-wide       |
+| totalExports        | 395   | `dependency-graph.json`, tests included  |
+| runtimeCircularDeps | 0     | `dependency-graph.json`, runtime imports |
+
+`repo-tools` has no claim for the area counts, the test files or the test
+cases, so this document states none. The generated
+[`FILE_INVENTORY.md`](./FILE_INVENTORY.md) holds the per-area counts. The
+generated [`TEST_COVERAGE.md`](./TEST_COVERAGE.md) holds the test-file count.
+The summary line of `bun run test` holds the test-file and test-case counts.
+
+The catalog version is `nc-starter-0.3`, a direct read of `src/catalog`. The
+state surfaces are the list in the section "Named state surfaces". The spec
+invariants are in [`INVARIANTS.md`](./INVARIANTS.md). This document states no
+count for either list, because `repo-tools` cannot check one.
 
 ## Starter catalog (honest v1)
 
@@ -189,11 +194,11 @@ Node / orchestrator processes should import `neural-computer/core` so they do no
 
 ## Related Documentation
 
-- **[Architecture Details](./ARCHITECTURE.md)** — layers, seven surfaces, backpressure public API
+- **[Architecture Details](./ARCHITECTURE.md)** — layers, state surfaces, backpressure public API
 - **[Component Reference](./COMPONENTS.md)** — per-file documentation
 - **[Data Flow](./DATAFLOW.md)** — type-click-intent-commit-render loop
 - **[API Reference](./API.md)** — public exports including `neural-computer/core` and `/react`
-- **[Invariants Reference](./INVARIANTS.md)** — all 13 NC spec invariants
+- **[Invariants Reference](./INVARIANTS.md)** — all NC spec invariants
 - **[Dependency Graph](./DEPENDENCY_GRAPH.md)** — file-level map (regenerate after install)
 - **[Test Coverage](./TEST_COVERAGE.md)** — test file inventory
 
