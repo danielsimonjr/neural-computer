@@ -1,24 +1,24 @@
 {
-  "totalFiles": 68,
+  "totalFiles": 72,
   "byDisposition": {
-    "reachable": 38,
+    "reachable": 39,
     "build-entry": 4,
-    "test-only": 0,
+    "test-only": 1,
     "orphan": 0,
-    "test": 23,
+    "test": 25,
     "tool": 1,
     "config": 2,
     "bench": 0,
     "example": 0
   },
   "byArea": {
-    "src": 42,
-    "tests": 23,
+    "src": 44,
+    "tests": 25,
     "tools": 1,
     "config": 2
   },
   "byPackage": {
-    "neural-computer": 65,
+    "neural-computer": 69,
     "(root)": 3
   },
   "files": [
@@ -125,14 +125,14 @@
       "package": "neural-computer",
       "area": "tests",
       "disposition": "test",
-      "loc": 248
+      "loc": 264
     },
     {
       "file": "src/compute/python-repl.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 623
+      "loc": 640
     },
     {
       "file": "src/compute/types.ts",
@@ -153,14 +153,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 94
+      "loc": 91
     },
     {
       "file": "src/index.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 115
+      "loc": 112
     },
     {
       "file": "src/integration/path-c.test.tsx",
@@ -189,6 +189,13 @@
       "area": "src",
       "disposition": "reachable",
       "loc": 106
+    },
+    {
+      "file": "src/model-names.test.ts",
+      "package": "neural-computer",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 233
     },
     {
       "file": "src/observer/index.ts",
@@ -230,14 +237,14 @@
       "package": "neural-computer",
       "area": "tests",
       "disposition": "test",
-      "loc": 48
+      "loc": 166
     },
     {
       "file": "src/orchestrator/anthropic-transport.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 146
+      "loc": 149
     },
     {
       "file": "src/orchestrator/buffer-isolation.test.ts",
@@ -265,14 +272,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 53
+      "loc": 50
     },
     {
       "file": "src/orchestrator/limits.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 24
+      "loc": 15
     },
     {
       "file": "src/orchestrator/llm-handler.test.ts",
@@ -296,6 +303,20 @@
       "loc": 95
     },
     {
+      "file": "src/orchestrator/models-file.test.ts",
+      "package": "neural-computer",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 388
+    },
+    {
+      "file": "src/orchestrator/models-file.ts",
+      "package": "neural-computer",
+      "area": "src",
+      "disposition": "reachable",
+      "loc": 395
+    },
+    {
       "file": "src/orchestrator/observation.test.ts",
       "package": "neural-computer",
       "area": "tests",
@@ -314,14 +335,14 @@
       "package": "neural-computer",
       "area": "tests",
       "disposition": "test",
-      "loc": 210
+      "loc": 339
     },
     {
       "file": "src/orchestrator/ollama-transport.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 153
+      "loc": 169
     },
     {
       "file": "src/react.ts",
@@ -450,11 +471,18 @@
       "loc": 4
     },
     {
+      "file": "src/test-fixtures/models-sandbox.ts",
+      "package": "neural-computer",
+      "area": "src",
+      "disposition": "test-only",
+      "loc": 56
+    },
+    {
       "file": "src/test-setup.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 8
+      "loc": 20
     },
     {
       "file": "src/types/index.ts",
@@ -489,7 +517,7 @@
       "package": "(root)",
       "area": "config",
       "disposition": "config",
-      "loc": 40
+      "loc": 44
     },
     {
       "file": "vitest.config.ts",

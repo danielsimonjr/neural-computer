@@ -8,11 +8,11 @@
 
 | Metric | Count |
 |--------|-------|
-| Total Source Files | 42 |
-| Total Test Files | 23 |
-| Source Files with Tests | 34 |
+| Total Source Files | 44 |
+| Total Test Files | 25 |
+| Source Files with Tests | 36 |
 | Source Files without Tests | 8 |
-| Coverage (raw, direct-import) | **81.0%** |
+| Coverage (raw, direct-import) | **81.8%** |
 ---
 
 ## Source Files Not Imported By A Test
@@ -65,9 +65,10 @@ The following 8 source files are not directly imported by any test file:
 | `orchestrator/anthropic-transport.ts` | `nc-app.test.tsx`, `anthropic-transport.test.ts` |
 | `orchestrator/handle-intent.ts` | `nc-app.test.tsx`, `handle-intent.test.ts` |
 | `orchestrator/index.ts` | `nc-app.test.tsx` |
-| `orchestrator/limits.ts` | `nc-app.test.tsx`, `anthropic-transport.test.ts`, `ollama-transport.test.ts` |
+| `orchestrator/limits.ts` | `nc-app.test.tsx` |
 | `orchestrator/llm-handler.ts` | `nc-app.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts` |
 | `orchestrator/llm-transport.ts` | `nc-app.test.tsx`, `llm-handler.test.ts` |
+| `orchestrator/models-file.ts` | `model-names.test.ts`, `models-file.test.ts` |
 | `orchestrator/observation.ts` | `nc-app.test.tsx`, `observation.test.ts` |
 | `orchestrator/ollama-transport.ts` | `nc-app.test.tsx`, `ollama-transport.test.ts` |
 | `renderer/error-boundary.tsx` | `path-c.test.tsx` |
@@ -80,6 +81,7 @@ The following 8 source files are not directly imported by any test file:
 | `runtime/context.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx`, `context.test.ts` |
 | `runtime/freeze.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx` |
 | `runtime/index.ts` | `nc-app.test.tsx`, `path-c.test.tsx`, `llm-handler.test.ts`, `ollama-transport.test.ts`, `nc-renderer.test.tsx` |
+| `test-fixtures/models-sandbox.ts` | `anthropic-transport.test.ts`, `models-file.test.ts`, `ollama-transport.test.ts` |
 | `types/index.ts` | `field-id.test.ts` |
 | `types/nc-types.ts` | `field-id.test.ts`, `nc-types.test.ts` |
 
@@ -97,12 +99,14 @@ The following 8 source files are not directly imported by any test file:
 | `compute/python-repl.test.ts` | 5 files |
 | `integration/path-c.test.tsx` | 14 files |
 | `memory/projection.test.ts` | 1 files |
+| `src/model-names.test.ts` | 1 files |
 | `observer/nc-headless-components.test.ts` | 1 files |
 | `observer/nc-observer.test.ts` | 7 files |
 | `orchestrator/anthropic-transport.test.ts` | 2 files |
 | `orchestrator/buffer-isolation.test.ts` | 0 files |
 | `orchestrator/handle-intent.test.ts` | 6 files |
 | `orchestrator/llm-handler.test.ts` | 15 files |
+| `orchestrator/models-file.test.ts` | 2 files |
 | `orchestrator/observation.test.ts` | 6 files |
 | `orchestrator/ollama-transport.test.ts` | 11 files |
 | `renderer/field-id-stability.test.ts` | 1 files |

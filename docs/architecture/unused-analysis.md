@@ -7,12 +7,12 @@
 ## Summary
 
 - **Files with no in-repo importer**: 0
-- **Dormant files**: 0
+- **Dormant files**: 1
   - **Orphaned (reachable from nothing)**: 0
-  - **Test-only (only a test reaches them)**: 0
-- **Potentially unused exports**: 3
+  - **Test-only (only a test reaches them)**: 1
+- **Potentially unused exports**: 13
   - **Unreferenced anywhere**: 0
-  - **Referenced in their own module**: 3
+  - **Referenced in their own module**: 13
   - **Not classified**: 0
 
 ## Caveats
@@ -33,7 +33,7 @@ _None._
 
 Source files that only a test reaches. They ship nothing, but a test uses them.
 
-_None._
+- `src/test-fixtures/models-sandbox.ts`
 
 ## Files with no in-repo importer
 
@@ -53,6 +53,8 @@ No other file imports these names, but their own module uses them.
 
 - `src/compute/python-repl.ts`: `PythonRepl`
 - `src/orchestrator/llm-transport.ts`: `NCLlmRole`, `NCLlmTextContent`
+- `src/orchestrator/models-file.ts`: `Host`, `MAX_NUM_CTX`, `ModelsFile`, `PROVIDERS`, `Provider`, `ResolvedRole`, `Role`, `RoleOverride`, `SCHEMA_VERSION`
+- `src/test-fixtures/models-sandbox.ts`: `TestModelsValues`
 
 ## Exports not classified
 

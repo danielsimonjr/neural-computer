@@ -273,9 +273,9 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                |
 | ------------------- | ----- | --------------------- |
-| totalFiles          | 68    | file-inventory.json   |
-| totalSourceFiles    | 68    | dependency-graph.json |
-| totalExports        | 381   | dependency-graph.json |
+| totalFiles          | 72    | file-inventory.json   |
+| totalSourceFiles    | 72    | dependency-graph.json |
+| totalExports        | 391   | dependency-graph.json |
 | totalModules        | 4     | dependency-graph.json |
 | runtimeCircularDeps | 0     | dependency-graph.json |
 
