@@ -68,7 +68,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 26
+      "loc": 31
     },
     {
       "file": "src/catalog/index.ts",
@@ -82,7 +82,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 35
+      "loc": 54
     },
     {
       "file": "src/catalog/nc-catalog.test.ts",
@@ -117,7 +117,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 38
+      "loc": 62
     },
     {
       "file": "src/compute/python-repl.test.ts",
@@ -215,7 +215,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 138
+      "loc": 144
     },
     {
       "file": "src/observer/nc-observer.test.ts",
@@ -278,7 +278,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 15
+      "loc": 20
     },
     {
       "file": "src/orchestrator/llm-handler.test.ts",
@@ -390,14 +390,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 230
+      "loc": 264
     },
     {
       "file": "src/renderer/intent-flight-context.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 15
+      "loc": 21
     },
     {
       "file": "src/renderer/nc-renderer.test.tsx",

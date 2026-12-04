@@ -147,7 +147,7 @@ Install with Bun (`bun install`) to match CI. Node 20+.
 | Claim               | Value | Source                                   |
 | ------------------- | ----- | ---------------------------------------- |
 | totalFiles          | 71    | `file-inventory.json`, repo-wide         |
-| totalLinesOfCode    | 9807  | `dependency-graph.json`, repo-wide       |
+| totalLinesOfCode    | 9906  | `dependency-graph.json`, repo-wide       |
 | totalExports        | 395   | `dependency-graph.json`, tests included  |
 | runtimeCircularDeps | 0     | `dependency-graph.json`, runtime imports |
 
@@ -213,7 +213,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | ------------------- | ----- | ---------------------- |
 | totalFiles          | 71    | file-inventory.json    |
 | totalSourceFiles    | 71    | dependency-graph.json  |
-| totalLinesOfCode    | 9807  | dependency-graph.json  |
+| totalLinesOfCode    | 9906  | dependency-graph.json  |
 | totalExports        | 395   | dependency-graph.json  |
 | totalModules        | 3     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |

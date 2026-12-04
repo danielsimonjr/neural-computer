@@ -128,6 +128,12 @@ const NCButtonHeadless: HeadlessComponent = (element) => {
   };
 };
 
+/**
+ * The built-in headless components of the observer.
+ * One component exists for each of the six catalog components.
+ * `createNCObserver` merges an extra registry under this one. An extra entry
+ * cannot replace a built-in key.
+ */
 export const ncHeadlessRegistry: HeadlessRegistry = {
   Container: NCContainerHeadless,
   Text: NCTextHeadless,

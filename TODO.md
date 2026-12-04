@@ -6,6 +6,11 @@ record what changed and why in `CHANGELOG.md`.
 
 ## In progress
 
+- [x] **The documentation gate does not count exported constants.** `repo-tools docs check` counted
+      functions, classes, interfaces and types, so 49 exported constants had no gate and 19 had no doc
+      comment. Fix: `@danielsimonjr/repo-tools` 2.11.0 (the pin in `package.json`), the key
+      `"constants": true` in `.code-docs.json`, and a doc comment on each of the 19 constants. The gate
+      now reads `PASS -- 139/139 exported symbols documented` (was 90/90).
 - [x] **The "Key Statistics" tables state counts that the generated reports contradict.** OVERVIEW and
       ARCHITECTURE stated 65 files and 22 test files; the reports state 71 and 25. `repo-tools check`
       reads only a three-column table under a "Verification" heading, so it never saw them. Fix: each

@@ -16,6 +16,11 @@ export function isSafeFieldId(id: string): boolean {
   return true;
 }
 
+/**
+ * Zod schema for the `id` prop of a staging field.
+ * The catalog applies it to TextField, Checkbox and Select. It accepts the
+ * same ids as `isSafeFieldId`.
+ */
 export const ncFieldIdSchema = z
   .string()
   .min(1)

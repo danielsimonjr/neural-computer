@@ -50,14 +50,14 @@ This report lists each source file that the map census finds, with a disposition
 | `src/catalog/durable-path.test.ts` | neural-computer | tests | test | 19 |
 | `src/catalog/durable-path.ts` | neural-computer | src | reachable | 24 |
 | `src/catalog/field-id.test.ts` | neural-computer | tests | test | 31 |
-| `src/catalog/field-id.ts` | neural-computer | src | reachable | 26 |
+| `src/catalog/field-id.ts` | neural-computer | src | reachable | 31 |
 | `src/catalog/index.ts` | neural-computer | src | reachable | 24 |
-| `src/catalog/limits.ts` | neural-computer | src | reachable | 35 |
+| `src/catalog/limits.ts` | neural-computer | src | reachable | 54 |
 | `src/catalog/nc-catalog.test.ts` | neural-computer | tests | test | 160 |
 | `src/catalog/nc-catalog.ts` | neural-computer | src | reachable | 151 |
 | `src/compute/index.ts` | neural-computer | src | reachable | 25 |
 | `src/compute/isolation.test.ts` | neural-computer | tests | test | 50 |
-| `src/compute/limits.ts` | neural-computer | src | reachable | 38 |
+| `src/compute/limits.ts` | neural-computer | src | reachable | 62 |
 | `src/compute/python-repl.test.ts` | neural-computer | tests | test | 356 |
 | `src/compute/python-repl.ts` | neural-computer | src | reachable | 654 |
 | `src/compute/types.ts` | neural-computer | src | reachable | 83 |
@@ -71,7 +71,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/model-names.test.ts` | neural-computer | tests | test | 233 |
 | `src/observer/index.ts` | neural-computer | src | reachable | 5 |
 | `src/observer/nc-headless-components.test.ts` | neural-computer | tests | test | 135 |
-| `src/observer/nc-headless-components.ts` | neural-computer | src | reachable | 138 |
+| `src/observer/nc-headless-components.ts` | neural-computer | src | reachable | 144 |
 | `src/observer/nc-observer.test.ts` | neural-computer | tests | test | 193 |
 | `src/observer/nc-observer.ts` | neural-computer | src | reachable | 134 |
 | `src/orchestrator/anthropic-transport.test.ts` | neural-computer | tests | test | 166 |
@@ -80,7 +80,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/orchestrator/handle-intent.test.ts` | neural-computer | tests | test | 144 |
 | `src/orchestrator/handle-intent.ts` | neural-computer | src | reachable | 75 |
 | `src/orchestrator/index.ts` | neural-computer | src | reachable | 50 |
-| `src/orchestrator/limits.ts` | neural-computer | src | reachable | 15 |
+| `src/orchestrator/limits.ts` | neural-computer | src | reachable | 20 |
 | `src/orchestrator/llm-handler.test.ts` | neural-computer | tests | test | 511 |
 | `src/orchestrator/llm-handler.ts` | neural-computer | src | reachable | 472 |
 | `src/orchestrator/llm-transport.ts` | neural-computer | src | reachable | 95 |
@@ -96,8 +96,8 @@ This report lists each source file that the map census finds, with a disposition
 | `src/renderer/field-id-stability.ts` | neural-computer | src | reachable | 67 |
 | `src/renderer/index.ts` | neural-computer | src | reachable | 25 |
 | `src/renderer/input-components.test.tsx` | neural-computer | tests | test | 214 |
-| `src/renderer/input-components.tsx` | neural-computer | src | reachable | 230 |
-| `src/renderer/intent-flight-context.ts` | neural-computer | src | reachable | 15 |
+| `src/renderer/input-components.tsx` | neural-computer | src | reachable | 264 |
+| `src/renderer/intent-flight-context.ts` | neural-computer | src | reachable | 21 |
 | `src/renderer/nc-renderer.test.tsx` | neural-computer | tests | test | 671 |
 | `src/renderer/nc-renderer.tsx` | neural-computer | src | reachable | 251 |
 | `src/renderer/read-only-store.test.ts` | neural-computer | tests | test | 16 |
