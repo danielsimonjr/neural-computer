@@ -10,6 +10,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### CI
 
+- **CI builds against memoryjs 5.2.0.** The workflow pinned the memoryjs checkout at 4.2.0, and the local `file:` link resolves to 5.2.0. The pin is now the 5.2.0 release commit.
 - **The tests also run on Windows.** The CI job has a `windows-latest` leg that builds the two sibling repositories and runs `bun run test`. The typecheck, lint, format and build steps stay on Linux. A new step runs `python3 --version` on each leg: the REPL tests skip when `python3` does not start, and the step makes that case a failure.
 
 ### Security
