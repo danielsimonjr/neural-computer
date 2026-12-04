@@ -37,7 +37,7 @@ npx vitest run -t "reconcile"
 
 ## Architecture in one paragraph
 
-NC is a **composer**. Sibling libraries: `@json-ui/core` + `@json-ui/react` + `@json-ui/headless`, `@danielsimonjr/memoryjs`. User input accumulates in a staging buffer; a named action flushes an `IntentEvent` to `NCIntentHandler`. Invalid trees never reach JSON-UI (last-good stays on screen). The observer shadows successful commits. `createPythonRepl` owns a persistent CPython worker. `createLlmIntentHandler` is the production intent handler (default transport: local Ollama; Anthropic adapter opt-in). Seven named state surfaces, thirteen testable invariants, backpressure that disables buttons.
+NC is a **composer**. Sibling libraries: `@json-ui/core` + `@json-ui/react` + `@json-ui/headless`, `@danielsimonjr/memoryjs`. User input accumulates in a staging buffer; a named action flushes an `IntentEvent` to `NCIntentHandler`. Invalid trees never reach JSON-UI (last-good stays on screen). The observer shadows successful commits. `createPythonRepl` owns a persistent CPython worker. `createLlmIntentHandler` is the production intent handler (default transport: Ollama; Anthropic adapter opt-in). Models and hosts come from `models.yaml`, never from the code. Seven named state surfaces, thirteen testable invariants, backpressure that disables buttons.
 
 Module map (`src/index.ts` / `src/core.ts` / `src/react.ts`):
 

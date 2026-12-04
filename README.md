@@ -43,6 +43,7 @@ neural-computer/
 │   └── integration/          # Path C end-to-end tests
 ├── docs/                     # Design specs, plans, architecture, audits
 ├── examples/
+├── models.yaml               # model names and hosts; read at run time
 ├── CHANGELOG.md
 ├── SECURITY.md
 ├── vitest.config.ts          # jsdom env + react dedup alias
@@ -93,6 +94,21 @@ Local development requires sibling checkouts at `../JSON-UI` and `../memoryjs` (
 `tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned to `4.4.3` to match JSON-UI.
 
 Starter catalog: Container is minimal flex (`direction` column or row), not a layout system. TextField supports `multiline` (textarea). Select is a native `<select>` of string options.
+
+## Configure the models file
+
+The file `models.yaml` at the package root names each model and each model host. The source code holds no model name and no host. The LLM intent handler reads the file, so configure it before the first intent.
+
+1. Open `models.yaml`. The shipped values are examples of one installation.
+2. In the role `intent-ollama`, set `model` to a model that your Ollama host holds. Run `ollama list` to see them. Set `num_ctx` to the context length that you want.
+3. In the host `local`, set `url` to the address of your Ollama host.
+4. If you use the Anthropic transport, set `model` in the role `intent-anthropic`. The API key stays in `ANTHROPIC_API_KEY`, never in the file.
+
+A model that the host does not hold is an error at the first request.
+
+To keep your edit when the package updates, copy the file out of the package folder. Set `NC_MODELS_FILE` to the path of the copy. The package reads the file at each request, so an edit takes effect without a restart. A missing, unreadable or invalid file is an error that names the path.
+
+Each value has this precedence: the option of the call, then the environment variable, then the file. The variables are `NC_OLLAMA_URL`, `NC_OLLAMA_MODEL` and `NC_OLLAMA_NUM_CTX`. A blank variable counts as absent.
 
 ## Quickstart
 

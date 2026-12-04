@@ -11,6 +11,7 @@
   "sideEffects": false,
   "files": [
     "dist",
+    "models.yaml",
     "LICENSE",
     "README.md"
   ],
@@ -49,6 +50,7 @@
     "@json-ui/core": "file:../JSON-UI/packages/core",
     "@json-ui/headless": "file:../JSON-UI/packages/headless",
     "@json-ui/react": "file:../JSON-UI/packages/react",
+    "yaml": "2.9.1",
     "zod": "4.6.6"
   },
   "peerDependencies": {

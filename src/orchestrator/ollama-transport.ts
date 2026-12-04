@@ -1,21 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
-import {
-  NC_DEFAULT_OLLAMA_MODEL,
-  NC_DEFAULT_OLLAMA_URL,
-  NC_LLM_DEFAULT_MAX_TOKENS,
-} from "./limits";
+import { NC_LLM_DEFAULT_MAX_TOKENS } from "./limits";
 import type {
   NCLlmCompleteRequest,
   NCLlmContent,
   NCLlmTransport,
 } from "./llm-transport";
+import { NC_ROLE_OLLAMA, loadRole } from "./models-file";
 
 /**
- * Options for {@link createOllamaTransport}. `baseUrl` falls back to
- * the `NC_OLLAMA_URL` environment variable, then to
- * `NC_DEFAULT_OLLAMA_URL`. `model` falls back to `NC_OLLAMA_MODEL`,
- * then to `NC_DEFAULT_OLLAMA_MODEL`.
+ * Options for {@link createOllamaTransport}. Each value that is not blank
+ * comes from the option, else from the environment variable, else from the
+ * `intent-ollama` role of the models file (`NC_MODELS_FILE`, or the
+ * `models.yaml` that ships with the package):
+ *
+ * - `baseUrl`: `NC_OLLAMA_URL`, then the URL of the host of the role.
+ * - `model`: `NC_OLLAMA_MODEL`, then the model of the role.
  */
 export interface CreateOllamaTransportOptions {
   baseUrl?: string;
@@ -23,7 +23,7 @@ export interface CreateOllamaTransportOptions {
   maxTokens?: number;
   /**
    * Context window sent as `options.num_ctx`. Falls back to
-   * `NC_OLLAMA_NUM_CTX`. When neither is set, the server default applies.
+   * `NC_OLLAMA_NUM_CTX`, then to the `num_ctx` of the role.
    */
   numCtx?: number;
   /** Inject a fetch function (tests). Production uses the global fetch. */
@@ -44,6 +44,32 @@ interface OllamaMessage {
 function env(name: string): string | undefined {
   const v = typeof process !== "undefined" ? process.env?.[name] : undefined;
   return v && v.trim() ? v.trim() : undefined;
+}
+
+/** `value` trimmed, or `undefined` when it is absent or blank. */
+function nonBlank(value: string | undefined): string | undefined {
+  return value?.trim() || undefined;
+}
+
+/**
+ * The server, the model and the context window of one request. This reads the
+ * models file now, so an edit of the file takes effect at the next request.
+ * The file check guarantees the URL and the `num_ctx` of an Ollama role.
+ */
+function resolveTarget(options: CreateOllamaTransportOptions) {
+  const role = loadRole(NC_ROLE_OLLAMA, "ollama", {
+    model: nonBlank(options.model) ?? env("NC_OLLAMA_MODEL"),
+    num_ctx:
+      options.numCtx !== undefined
+        ? String(options.numCtx)
+        : env("NC_OLLAMA_NUM_CTX"),
+  });
+  const baseUrl = (
+    nonBlank(options.baseUrl) ??
+    env("NC_OLLAMA_URL") ??
+    (role.host.url as string)
+  ).replace(/\/+$/, "");
+  return { baseUrl, model: role.model, numCtx: role.num_ctx as number };
 }
 
 function toOllamaMessages(request: NCLlmCompleteRequest): OllamaMessage[] {
@@ -104,22 +130,14 @@ function fromOllamaMessage(
 export function createOllamaTransport(
   options: CreateOllamaTransportOptions = {},
 ): NCLlmTransport {
-  const baseUrl = (
-    options.baseUrl ??
-    env("NC_OLLAMA_URL") ??
-    NC_DEFAULT_OLLAMA_URL
-  ).replace(/\/+$/, "");
-  const model =
-    options.model ?? env("NC_OLLAMA_MODEL") ?? NC_DEFAULT_OLLAMA_MODEL;
   const maxTokens = options.maxTokens ?? NC_LLM_DEFAULT_MAX_TOKENS;
-  const envCtx = Number(env("NC_OLLAMA_NUM_CTX"));
-  const numCtx = options.numCtx ?? (envCtx > 0 ? envCtx : undefined);
   const fetchFn =
     options.fetch ?? ((...a: Parameters<typeof fetch>) => fetch(...a));
   let round = 0;
 
   return {
     async complete(request) {
+      const { baseUrl, model, numCtx } = resolveTarget(options);
       const body = {
         model,
         stream: false,
@@ -132,9 +150,7 @@ export function createOllamaTransport(
             parameters: tool.input_schema,
           },
         })),
-        options: numCtx
-          ? { num_predict: maxTokens, num_ctx: numCtx }
-          : { num_predict: maxTokens },
+        options: { num_predict: maxTokens, num_ctx: numCtx },
       };
       const res = await fetchFn(`${baseUrl}/api/chat`, {
         method: "POST",

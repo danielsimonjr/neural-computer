@@ -116,15 +116,21 @@ Barrel.
 
 ### `src/orchestrator/ollama-transport.ts`
 
-`createOllamaTransport`: the default transport of `createLlmIntentHandler`. It calls a local Ollama server (`POST /api/chat`) and needs no API key. Inject `fetch` in tests. Defaults `NC_DEFAULT_OLLAMA_URL` and `NC_DEFAULT_OLLAMA_MODEL`; `NC_OLLAMA_URL` and `NC_OLLAMA_MODEL` override them. `numCtx` or `NC_OLLAMA_NUM_CTX` sets `options.num_ctx`.
+`createOllamaTransport`: the default transport of `createLlmIntentHandler`. It calls a local Ollama server (`POST /api/chat`) and needs no API key. Inject `fetch` in tests. The host, the model and the context length come from the `intent-ollama` role of the models file. The option (`baseUrl`, `model`, `numCtx`) wins over the variable (`NC_OLLAMA_URL`, `NC_OLLAMA_MODEL`, `NC_OLLAMA_NUM_CTX`), and the variable wins over the file. The code holds no default.
 
 **Tests**: `ollama-transport.test.ts`.
 
 ### `src/orchestrator/anthropic-transport.ts`
 
-`createAnthropicTransport` / `createAnthropicIntentHandler` (opt-in; uses the Anthropic API key). Inject `send` in tests. Default model `NC_DEFAULT_ANTHROPIC_MODEL`.
+`createAnthropicTransport` / `createAnthropicIntentHandler` (opt-in; uses the Anthropic API key). Inject `send` in tests. The `model` option wins over the `intent-anthropic` role of the models file. The code holds no default.
 
 **Tests**: `anthropic-transport.test.ts`.
+
+### `src/orchestrator/models-file.ts`
+
+The reader of the models file. `loadRole(role, provider, override, env)` reads the file at the path of `NC_MODELS_FILE` (default: the `models.yaml` at the package root), checks it, and returns the model, the context length and the host of one role. Each transport calls it at each request, so the file is never cached. The check refuses a YAML anchor, alias, tag, duplicate key and second document. Role and host lookups read own keys only. Every failure is a `ModelsFileError` that names the path of the file. The module is internal: the package exports no part of it.
+
+**Tests**: `models-file.test.ts`, and `../model-names.test.ts` (no source file holds a model name or a model host).
 
 **Meta-test**: `buffer-isolation.test.ts` — forbidden imports include React, `@json-ui/react`, `@json-ui/headless`, `../renderer`, `../app`, and **`../observer`**. The handler reads `runtime.observer`, never `../observer`.
 
