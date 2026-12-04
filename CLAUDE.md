@@ -29,7 +29,7 @@ bun run format:check
 repo-tools map
 ```
 
-`bun run test` runs vitest, as CI does. Do not run `bun test`: it starts the Bun test runner, which ignores the vitest configuration. `repo-tools map` regenerates the reports in `docs/architecture` (install it with `npm install -g @danielsimonjr/repo-tools`).
+`bun run test` runs vitest, as CI does. Do not run `bun test`: it starts the Bun test runner, which ignores the vitest configuration. `repo-tools map` regenerates the reports in `docs/architecture` (install version 2.10.0 with `npm install -g @danielsimonjr/repo-tools@2.10.0`).
 
 Single-test patterns:
 

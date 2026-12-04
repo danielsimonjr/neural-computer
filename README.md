@@ -79,7 +79,7 @@ The canonical architecture set lives in [`docs/architecture/`](./docs/architectu
 - [`duplicate-symbols.md`](./docs/architecture/duplicate-symbols.md) — names defined more than once
 - [`INVARIANTS.md`](./docs/architecture/INVARIANTS.md) — the 13 spec invariants and the compute rules
 
-Regenerate the generated reports with `repo-tools map` from the repository root. Install the tool once with `npm install -g @danielsimonjr/repo-tools`. Do not edit the generated reports by hand.
+Regenerate the generated reports with `repo-tools map` from the repository root. Install the version that wrote the reports once with `npm install -g @danielsimonjr/repo-tools@2.10.0`. Another version can change the wording of a report. Do not edit the generated reports by hand.
 
 ## Development
 
