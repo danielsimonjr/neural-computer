@@ -85,9 +85,11 @@ The CI job `docs` in `.github/workflows/ci.yml` runs three checks on each pull r
 
 ```bash
 bun x repo-tools check . --docs=docs/architecture   # the counts in the documents match the code
-bun x repo-tools docs check .                       # each exported symbol has a doc comment
+bun x repo-tools docs check .                       # each exported function, class, type and constant has a doc comment
 bun x repo-tools map                                # then `git status` must show no change
 ```
+
+The file `.code-docs.json` sets `"constants": true`, so `repo-tools docs check` counts each exported constant, as well as each exported function, class, interface and type. The second line of its output states the scope. A new exported constant needs a doc comment that states what the constant is for. A limit states its unit and what happens at the limit. `--no-constants` turns the option off for one run.
 
 The job reads the version from `package.json`, so the pin has one place. To raise the pin, change the exact version in `package.json`, run `bun install`, run `bun x repo-tools map`, and commit the changed reports. Dependabot does not update this directory (see `.github/dependabot.yml`), so a bump is a manual task.
 

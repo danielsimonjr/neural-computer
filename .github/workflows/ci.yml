@@ -132,7 +132,9 @@ jobs:
       - name: Claim check (architecture documents match the code)
         run: repo-tools check . --docs=docs/architecture
 
-      - name: Code-docs check (exported symbols have doc comments)
+      # `.code-docs.json` sets `constants: true`, so the check counts the exported
+      # constants too. The second line of its output states the scope.
+      - name: Code-docs check (exported functions, classes, types and constants have doc comments)
         if: ${{ !cancelled() }}
         run: repo-tools docs check .
 

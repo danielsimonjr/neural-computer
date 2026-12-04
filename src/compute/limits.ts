@@ -20,9 +20,28 @@ export const NC_REPL_DEFAULT_TIMEOUT_MS = 5_000;
  */
 export const NC_REPL_DEFAULT_START_TIMEOUT_MS = 10_000;
 
+/**
+ * Default of the `maxCodeBytes` option: max UTF-8 bytes of one `exec` snippet.
+ * A larger snippet makes `exec` throw an `NCReplError` of code `limit`.
+ * The worker also refuses a larger snippet.
+ */
 export const NC_REPL_MAX_CODE_BYTES = 64 * 1024;
+/**
+ * Default of the `maxStdoutBytes` option, in UTF-8 bytes.
+ * One `exec` keeps this many bytes of stdout and of stderr. The worker cuts
+ * longer output and sets `truncated` on the result.
+ */
 export const NC_REPL_MAX_STDOUT_BYTES = 64 * 1024;
+/**
+ * Default of the `maxValueBytes` option, in bytes of JSON text.
+ * A larger value makes `set` throw an `NCReplError` of code `limit`. A larger
+ * result makes `get` throw an `NCReplError` of code `python`.
+ */
 export const NC_REPL_MAX_VALUE_BYTES = 256 * 1024;
+/**
+ * Max characters of a REPL variable name.
+ * `set` and `get` throw an `NCReplError` of code `limit` for a longer name.
+ */
 export const NC_REPL_MAX_IDENT_LENGTH = 64;
 /** Host-side cap on `llm_query` prompts before they reach `llmQuery`. */
 export const NC_REPL_MAX_LLM_PROMPT_BYTES = 32 * 1024;
@@ -35,4 +54,9 @@ export const NC_REPL_PROTOCOL_VERSION = 1;
 /** RLM paper default: the prompt lives in this REPL variable. */
 export const NC_REPL_CONTEXT_NAME = "context";
 
+/**
+ * Default interpreter command of `createPythonRepl`.
+ * The `pythonPath` option replaces this command. The operating system finds
+ * the command through PATH.
+ */
 export const NC_REPL_DEFAULT_PYTHON = "python3";

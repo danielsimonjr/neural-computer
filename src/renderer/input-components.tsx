@@ -26,6 +26,12 @@ export interface NCComponentProps {
   children?: React.ReactNode;
 }
 
+/**
+ * React component for the catalog Container.
+ * It lays out its children in a column, or in a row when `props.direction` is
+ * `row`. It renders nothing when `props.visible` is false. It needs the
+ * `element` prop and the children.
+ */
 export const NCContainer = React.memo(function NCContainer({
   element,
   children,
@@ -48,6 +54,11 @@ export const NCContainer = React.memo(function NCContainer({
   );
 });
 
+/**
+ * React component for the catalog Text.
+ * It renders `props.content` as a paragraph, or nothing when `props.visible`
+ * is false. It needs the `element` prop.
+ */
 export const NCText = React.memo(function NCText({
   element,
 }: NCComponentProps) {
@@ -56,6 +67,12 @@ export const NCText = React.memo(function NCText({
   return <p data-key={element.key}>{props.content ?? ""}</p>;
 });
 
+/**
+ * React component for the catalog TextField.
+ * It renders a labelled input, or a textarea when `props.multiline` is true,
+ * bound to the staging field `props.id`. It needs the `element` prop and the
+ * JSON-UI provider that `NCRenderer` supplies.
+ */
 export const NCTextField = React.memo(function NCTextField({
   element,
 }: NCComponentProps) {
@@ -118,6 +135,11 @@ export const NCTextField = React.memo(function NCTextField({
   );
 });
 
+/**
+ * React component for the catalog Checkbox.
+ * It renders a labelled checkbox bound to the staging field `props.id`. It
+ * needs the `element` prop and the JSON-UI provider that `NCRenderer` supplies.
+ */
 export const NCCheckbox = React.memo(function NCCheckbox({
   element,
 }: NCComponentProps) {
@@ -145,6 +167,12 @@ export const NCCheckbox = React.memo(function NCCheckbox({
   );
 });
 
+/**
+ * React component for the catalog Select.
+ * It renders a labelled native select bound to the staging field `props.id`.
+ * Each entry of `props.options` becomes one option. It needs the `element`
+ * prop and the JSON-UI provider that `NCRenderer` supplies.
+ */
 export const NCSelect = React.memo(function NCSelect({
   element,
 }: NCComponentProps) {
@@ -192,6 +220,12 @@ export const NCSelect = React.memo(function NCSelect({
   );
 });
 
+/**
+ * React component for the catalog Button.
+ * It renders a button that runs `props.action` through the JSON-UI action
+ * provider. The button is disabled while an intent is in flight. It needs the
+ * `element` prop and the providers that `NCRenderer` supplies.
+ */
 export const NCButton = React.memo(function NCButton({
   element,
 }: NCComponentProps) {

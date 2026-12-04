@@ -1707,7 +1707,7 @@
         ]
       },
       "src/orchestrator/limits.ts": {
-        "description": "SPDX-License-Identifier: Apache-2.0",
+        "description": "Max output tokens of one model request, when no `maxTokens` option is set.",
         "externalDependencies": [],
         "nodeDependencies": [],
         "internalDependencies": [],

@@ -565,7 +565,7 @@ The codebase is organized into the following modules:
 
 ---
 
-### `src/orchestrator/limits.ts` - SPDX-License-Identifier: Apache-2.0
+### `src/orchestrator/limits.ts` - Max output tokens of one model request, when no `maxTokens` option is set.
 
 **Exports:**
 - Constants: `NC_OBSERVATION_MAX_BYTES`, `NC_LLM_DEFAULT_MAX_ROUNDS`, `NC_LLM_MAX_ROUNDS`, `NC_LLM_MAX_TOOLS_PER_ROUND`, `NC_LLM_MAX_TOOL_RESULT_BYTES`, `NC_LLM_DEFAULT_MAX_TOKENS`
@@ -1121,7 +1121,7 @@ graph TD
 |----------|-------|
 | Total Source Files | 71 |
 | Subsystems | 12 |
-| Total Lines of Code | 9807 |
+| Total Lines of Code | 9906 |
 | Total Exports | 395 |
 | Total Re-exports | 263 |
 | Total Classes | 6 |
