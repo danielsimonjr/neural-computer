@@ -4,14 +4,15 @@ Scans the Neural Computer codebase and generates comprehensive dependency docume
 
 Cloned from `memoryjs/tools/create-dependency-graph` with added `.tsx` file support for React components.
 
+## Status
+
+The reports in `docs/architecture` come from `repo-tools map`, not from this generator. A run of this generator overwrites the committed reports with a different layout. Run `repo-tools map` to restore them. There is no `package.json` script for this generator.
+
 ## Usage
 
 ```bash
 # From the neural-computer repo root (uses root `js-yaml` / `tsx`; do not
 # `npm install` inside this folder — there is no nested lockfile):
-npm run docs:deps
-
-# Or run directly with tsx:
 npx tsx tools/create-dependency-graph/create-dependency-graph.ts
 
 # Include test file coverage analysis:

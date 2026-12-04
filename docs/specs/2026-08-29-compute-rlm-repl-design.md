@@ -39,7 +39,8 @@ function createPythonRepl(
 
 interface CreatePythonReplOptions {
   pythonPath?: string; // default "python3"
-  timeoutMs?: number; // default 5000; per exec/set/get/reset
+  timeoutMs?: number; // default 5000; per exec/set/get/reset, from the moment the worker is ready
+  startTimeoutMs?: number; // default max(10000, timeoutMs); interpreter start and each respawn
   maxCodeBytes?: number;
   maxStdoutBytes?: number;
   maxValueBytes?: number;
@@ -83,7 +84,7 @@ JSON lines, UTF-8, one object per line, over the worker's stdin/stdout. The work
 
 `-u` is unbuffered stdio. `-I` is isolated mode (ignores user site and `PYTHON*` env). `-X utf8` forces UTF-8 even under `-I`, which otherwise ignores `PYTHONIOENCODING`.
 
-Handshake: the worker writes `{"op":"ready","version":1}` before reading. The host rejects the factory if that line does not arrive before `timeoutMs`.
+Handshake: the worker writes `{"op":"ready","version":1}` before reading. The host rejects the factory with `spawn` if that line does not arrive before `startTimeoutMs`. The start of the interpreter has its own budget. The operation clock (`timeoutMs`) starts when the worker is ready for the request, so a slow start, and the respawn after a timeout, do not use the budget of the next operation.
 
 Request: `{"id":"...","op":"exec"|"set"|"get"|"reset","..."}`.
 
@@ -99,7 +100,7 @@ Identifiers for `set`/`get` match `^[A-Za-z_][A-Za-z0-9_]*$`, length 1–64, no 
 
 ## Caps and backpressure
 
-Defaults: 5s timeout, 64 KiB code, 64 KiB stdout/stderr, 256 KiB JSON values. One in-flight operation at a time. A second `exec`/`set`/`get`/`reset` throws `busy` rather than queueing, matching the intent gate's "reject, don't queue" shape.
+Defaults: 5s timeout, 10s start budget, 64 KiB code, 64 KiB stdout/stderr, 256 KiB JSON values. One in-flight operation at a time. A second `exec`/`set`/`get`/`reset` throws `busy` rather than queueing, matching the intent gate's "reject, don't queue" shape.
 
 On timeout or unexpected worker exit, the host SIGKILLs the child (if still alive) and respawns an empty worker unless `destroy` has already been called. Namespace from before the kill is gone. That is documented, not a bug.
 

@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import {
   NC_REPL_CONTEXT_NAME,
   NC_REPL_DEFAULT_PYTHON,
+  NC_REPL_DEFAULT_START_TIMEOUT_MS,
   NC_REPL_DEFAULT_TIMEOUT_MS,
   NC_REPL_MAX_CODE_BYTES,
   NC_REPL_MAX_IDENT_LENGTH,
@@ -128,13 +129,16 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 /**
  * A persistent CPython worker driven over a newline-delimited JSON
  * protocol on stdin and stdout. The class owns the child process and
- * enforces the byte caps and the wall-clock timeout. A timeout kills
- * the worker and respawns it empty, so the namespace does not survive.
+ * enforces the byte caps, the start budget and the wall-clock timeout.
+ * A timeout kills the worker and respawns it empty, so the namespace
+ * does not survive. The start of the respawn has the start budget, not
+ * the budget of the next operation.
  * Prefer {@link createPythonRepl}, which awaits the handshake.
  */
 export class PythonRepl implements NCPythonRepl {
   private readonly pythonPath: string;
   private readonly timeoutMs: number;
+  private readonly startTimeoutMs: number;
   private readonly maxCodeBytes: number;
   private readonly maxStdoutBytes: number;
   private readonly maxValueBytes: number;
@@ -152,6 +156,9 @@ export class PythonRepl implements NCPythonRepl {
   constructor(options: CreatePythonReplOptions, workerPath: string) {
     this.pythonPath = options.pythonPath ?? NC_REPL_DEFAULT_PYTHON;
     this.timeoutMs = options.timeoutMs ?? NC_REPL_DEFAULT_TIMEOUT_MS;
+    this.startTimeoutMs =
+      options.startTimeoutMs ??
+      Math.max(NC_REPL_DEFAULT_START_TIMEOUT_MS, this.timeoutMs);
     this.maxCodeBytes = options.maxCodeBytes ?? NC_REPL_MAX_CODE_BYTES;
     this.maxStdoutBytes = options.maxStdoutBytes ?? NC_REPL_MAX_STDOUT_BYTES;
     this.maxValueBytes = options.maxValueBytes ?? NC_REPL_MAX_VALUE_BYTES;
@@ -277,12 +284,19 @@ export class PythonRepl implements NCPythonRepl {
     const result = new Promise<Record<string, unknown>>((resolve, reject) => {
       this.pending = { id, resolve, reject };
     });
-    const timer = setTimeout(() => {
-      void this.onTimeout(id);
-    }, this.timeoutMs);
+    // destroy() can reject `result` while the call still waits for the start
+    // of the interpreter. No await has reached `result` then, and an unhandled
+    // rejection would end the host process. The await below still throws.
+    result.catch(() => undefined);
+    let timer: NodeJS.Timeout | undefined;
     try {
+      // The start of the interpreter has its own budget (startTimeoutMs).
+      // The operation clock starts when the worker is ready for the request.
       await this.ensureWorker();
       this.assertNotDestroyed();
+      timer = setTimeout(() => {
+        void this.onTimeout(id);
+      }, this.timeoutMs);
       this.write({ id, ...payload });
       return await result;
     } finally {
@@ -359,11 +373,11 @@ export class PythonRepl implements NCPythonRepl {
         fail(
           new NCReplError(
             "spawn",
-            `Python worker did not send ready within ${this.timeoutMs}ms`,
+            `Python worker did not send ready within ${this.startTimeoutMs}ms`,
           ),
         );
         child.kill("SIGKILL");
-      }, this.timeoutMs);
+      }, this.startTimeoutMs);
 
       child.stdout?.on("data", (chunk: Buffer) => {
         if (this.child !== child) return;

@@ -193,7 +193,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./limits` | `NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION` | Re-export |
+| `./limits` | `NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION` | Re-export |
 | `./types` | `NCReplError, NCReplErrorCode` | Re-export |
 | `./types` | `CreatePythonReplOptions, NCPythonRepl, NCReplExecResult` | Re-export (type-only) |
 | `./python-repl` | `createPythonRepl, createWorkerSpawnOptions` | Re-export |
@@ -203,11 +203,12 @@ The codebase is organized into the following modules:
 - Re-exports:
 
   ```text
-  NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES,
-  NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES,
-  NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, NCReplError,
-  NCReplErrorCode, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, createPythonRepl,
-  createWorkerSpawnOptions, resolveWorkerPath
+  NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS,
+  NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH,
+  NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES,
+  NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, NCReplError, NCReplErrorCode,
+  CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, createPythonRepl, createWorkerSpawnOptions,
+  resolveWorkerPath
   ```
 
 
@@ -219,9 +220,10 @@ The codebase is organized into the following modules:
 - Constants:
 
   ```text
-  NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_STDOUT_BYTES,
-  NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_LLM_PROMPT_BYTES,
-  NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON
+  NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES,
+  NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_IDENT_LENGTH,
+  NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION,
+  NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON
   ```
 
 
@@ -239,7 +241,7 @@ The codebase is organized into the following modules:
 **Internal Dependencies:**
 | File | Imports | Type |
 |------|---------|------|
-| `./limits` | `NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_PROTOCOL_VERSION` | Import |
+| `./limits` | `NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_PROTOCOL_VERSION` | Import |
 | `./types` | `NCReplError, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult` | Import |
 | `./worker-path` | `resolveWorkerPath` | Import |
 
@@ -293,7 +295,7 @@ The codebase is organized into the following modules:
 | `./memory` | `defaultNCProjection, NCProjectedData, NCProjectedEntity, NCProjectedRelation` | Re-export |
 | `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createOllamaTransport, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions, NCLlmErrorCode` | Re-export |
 | `./observer` | `createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions` | Re-export |
-| `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
+| `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -311,8 +313,8 @@ The codebase is organized into the following modules:
   NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions,
   CreateOllamaTransportOptions, NCLlmErrorCode, createNCObserver, ncHeadlessRegistry,
   CreateNCObserverOptions, createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME,
-  NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES,
-  NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES,
+  NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_DEFAULT_TIMEOUT_MS,
+  NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES,
   NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION,
   CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode
   ```
@@ -373,7 +375,7 @@ The codebase is organized into the following modules:
 | `./orchestrator` | `createStubIntentHandler, submittedFieldsStillPresent, CreateStubIntentHandlerOptions, createLlmIntentHandler, composeNcObservation, createOllamaTransport, createAnthropicTransport, createAnthropicIntentHandler, NCLlmError, NC_OBSERVATION_MAX_BYTES, NC_LLM_DEFAULT_MAX_ROUNDS, NC_LLM_MAX_ROUNDS, NC_LLM_DEFAULT_MAX_TOKENS, CreateLlmIntentHandlerOptions, DurableWrite, NCLlmTransport, NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions, CreateOllamaTransportOptions, NCLlmErrorCode` | Re-export |
 | `./app` | `NCApp, NCAppProps` | Re-export |
 | `./observer` | `createNCObserver, ncHeadlessRegistry, CreateNCObserverOptions` | Re-export |
-| `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
+| `./compute` | `createPythonRepl, resolveWorkerPath, NCReplError, NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode` | Re-export |
 
 **Exports:**
 - Re-exports:
@@ -393,10 +395,11 @@ The codebase is organized into the following modules:
   NCLlmMessage, NCLlmContent, NCLlmTool, CreateAnthropicTransportOptions,
   CreateOllamaTransportOptions, NCLlmErrorCode, NCApp, NCAppProps, createNCObserver,
   ncHeadlessRegistry, CreateNCObserverOptions, createPythonRepl, resolveWorkerPath, NCReplError,
-  NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES,
-  NC_REPL_MAX_IDENT_LENGTH, NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES,
-  NC_REPL_MAX_LLM_PROMPT_BYTES, NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION,
-  CreatePythonReplOptions, NCPythonRepl, NCReplExecResult, NCReplErrorCode
+  NC_REPL_CONTEXT_NAME, NC_REPL_DEFAULT_PYTHON, NC_REPL_DEFAULT_START_TIMEOUT_MS,
+  NC_REPL_DEFAULT_TIMEOUT_MS, NC_REPL_MAX_CODE_BYTES, NC_REPL_MAX_IDENT_LENGTH,
+  NC_REPL_MAX_STDOUT_BYTES, NC_REPL_MAX_VALUE_BYTES, NC_REPL_MAX_LLM_PROMPT_BYTES,
+  NC_REPL_MAX_LLM_REPLY_BYTES, NC_REPL_PROTOCOL_VERSION, CreatePythonReplOptions, NCPythonRepl,
+  NCReplExecResult, NCReplErrorCode
   ```
 
 
@@ -1118,9 +1121,9 @@ graph TD
 |----------|-------|
 | Total Source Files | 72 |
 | Subsystems | 12 |
-| Total Lines of Code | 11454 |
-| Total Exports | 391 |
-| Total Re-exports | 260 |
+| Total Lines of Code | 11585 |
+| Total Exports | 395 |
+| Total Re-exports | 263 |
 | Total Classes | 6 |
 | Total Interfaces | 31 |
 | Total Functions | 33 |

@@ -6,6 +6,13 @@ record what changed and why in `CHANGELOG.md`.
 
 ## In progress
 
+- [x] **The REPL timeout test fails under CPU load.** `timeoutMs` also limited the start of the Python
+      interpreter, so a slow start made `createPythonRepl` or the first call after a timeout fail with
+      `spawn`. Fix: a separate `startTimeoutMs` budget, and the operation timer starts when the worker is
+      ready. A test with a slow-start worker shows the defect without CPU load.
+- [x] **Documents name commands that do the wrong job.** `bun run docs:deps` rewrote seven committed
+      reports because `repo-tools map` now makes them. `bun test` starts the Bun test runner, and CI runs
+      vitest through `bun run test`. Fix: remove the script and name the real commands.
 - [ ] **MemoryJS 4.2.0 verification** — PR #26 (`chore/verify-memoryjs-4.2.0`), open, build check green.
       This package is private and consumes MemoryJS through `file:../memoryjs`, so there is no version
       range to bump; the work is proving the code is correct against 4.x and clearing both doc gates.

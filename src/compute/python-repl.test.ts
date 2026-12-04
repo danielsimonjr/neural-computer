@@ -1,9 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { afterEach, describe, expect, it } from "vitest";
 import { tmpdir } from "node:os";
+import { join } from "node:path";
 import {
   createPythonRepl,
   createWorkerSpawnOptions,
@@ -13,6 +14,7 @@ import {
   resolveWorkerPath,
   type NCPythonRepl,
 } from "./index";
+import { PythonRepl } from "./python-repl";
 
 function pythonAvailable(): boolean {
   const result = spawnSync("python3", ["-c", "raise SystemExit(0)"], {
@@ -91,12 +93,46 @@ describe("createPythonRepl missing interpreter", () => {
 
 describeRepl("createPythonRepl", () => {
   let repl: NCPythonRepl | undefined;
+  const scratchDirs: string[] = [];
 
   afterEach(async () => {
     const current = repl;
     repl = undefined;
     await current?.destroy();
+    for (const dir of scratchDirs.splice(0)) {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
+
+  /**
+   * Make a worker script that waits `delayMs` before it starts the real worker.
+   * The interpreter start is then slow by a known time, and no CPU load is needed.
+   * The first `fastStarts` starts do not wait. A counter file counts the starts,
+   * because the worker env cannot carry the count.
+   */
+  function slowStartWorker(delayMs: number, fastStarts: number): string {
+    const dir = mkdtempSync(join(tmpdir(), "nc-repl-slow-"));
+    scratchDirs.push(dir);
+    const script = join(dir, "slow-worker.py");
+    const body = [
+      "import runpy",
+      "import time",
+      `counter = ${JSON.stringify(join(dir, "starts"))}`,
+      "try:",
+      "    with open(counter) as f:",
+      "        starts = int(f.read())",
+      "except (OSError, ValueError):",
+      "    starts = 0",
+      "with open(counter, 'w') as f:",
+      "    f.write(str(starts + 1))",
+      `if starts >= ${fastStarts}:`,
+      `    time.sleep(${delayMs / 1000})`,
+      `runpy.run_path(${JSON.stringify(resolveWorkerPath())}, run_name='__main__')`,
+      "",
+    ].join("\n");
+    writeFileSync(script, body, "utf8");
+    return script;
+  }
 
   async function boot(
     options?: Parameters<typeof createPythonRepl>[0],
@@ -157,6 +193,8 @@ describeRepl("createPythonRepl", () => {
     expect(result.error?.type).toBe("NameError");
   });
 
+  // The test needs two interpreter starts and the 800 ms loop. The start is
+  // not part of the 800 ms budget, so the Vitest limit holds the starts.
   it("timeout kills the worker and respawns with an empty namespace", async () => {
     const r = await boot({ timeoutMs: 800 });
     await r.set("payload", "keep-me");
@@ -166,7 +204,61 @@ describeRepl("createPythonRepl", () => {
     const result = await r.exec("print(1)");
     expect(result.ok).toBe(true);
     expect(result.stdout).toBe("1\n");
-  });
+  }, 30_000);
+
+  it("a slow interpreter start does not use the operation budget", async () => {
+    // The start takes 1500 ms. The operation budget is 600 ms.
+    const r = new PythonRepl(
+      { timeoutMs: 600, startTimeoutMs: 30_000 },
+      slowStartWorker(1500, 0),
+    );
+    repl = r;
+    await r.start();
+    await r.set("payload", "kept");
+    expect(await r.get("payload")).toBe("kept");
+  }, 30_000);
+
+  it("the respawn after a timeout does not use the next operation budget", async () => {
+    // The first start is fast. The respawn takes 1500 ms. The operation
+    // budget is 600 ms, so the call after the timeout needs its own start.
+    const r = new PythonRepl(
+      { timeoutMs: 600, startTimeoutMs: 30_000 },
+      slowStartWorker(1500, 1),
+    );
+    repl = r;
+    await r.start();
+    await r.set("payload", "keep-me");
+    await expectReplError(() => r.exec("while True:\n    pass\n"), "timeout");
+    await expectReplError(() => r.get("payload"), "python");
+    const result = await r.exec("print(1)");
+    expect(result.ok).toBe(true);
+    expect(result.stdout).toBe("1\n");
+  }, 30_000);
+
+  it("destroy during a slow start fails the waiting call", async () => {
+    const r = new PythonRepl(
+      { timeoutMs: 600, startTimeoutMs: 30_000 },
+      slowStartWorker(1500, 0),
+    );
+    repl = r;
+    const call = r.exec("print(1)").then(
+      () => undefined,
+      (err: unknown) => err,
+    );
+    await r.destroy();
+    const err = await call;
+    expect(err).toBeInstanceOf(NCReplError);
+  }, 30_000);
+
+  it("the start budget limits an interpreter that does not become ready", async () => {
+    const r = new PythonRepl(
+      { timeoutMs: 30_000, startTimeoutMs: 700 },
+      slowStartWorker(5000, 0),
+    );
+    repl = r;
+    const err = await expectReplError(() => r.start(), "spawn");
+    expect(err.message).toMatch(/within 700ms/);
+  }, 30_000);
 
   it("truncates oversized stdout", async () => {
     const r = await boot({ maxStdoutBytes: 32 });

@@ -30,8 +30,19 @@ export class NCReplError extends Error {
 export interface CreatePythonReplOptions {
   /** Interpreter binary. Default `python3`. */
   pythonPath?: string;
-  /** Wall clock per exec/set/get/reset. Default 5000ms. */
+  /**
+   * Wall clock per exec/set/get/reset. Default 5000ms. The clock starts when
+   * the worker is ready for the request, so it does not include the start of
+   * the interpreter. A timeout kills the worker and respawns it empty.
+   */
   timeoutMs?: number;
+  /**
+   * Wall clock for the start of the interpreter, from the spawn until the
+   * worker sends `ready`. It covers the first start and each respawn. Default:
+   * the larger of 10000ms and `timeoutMs`. A start that is not ready in time
+   * fails with `NCReplError("spawn")`.
+   */
+  startTimeoutMs?: number;
   maxCodeBytes?: number;
   maxStdoutBytes?: number;
   maxValueBytes?: number;

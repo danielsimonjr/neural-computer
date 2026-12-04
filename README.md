@@ -79,14 +79,14 @@ The canonical architecture set lives in [`docs/architecture/`](./docs/architectu
 - [`duplicate-symbols.md`](./docs/architecture/duplicate-symbols.md) — names defined more than once
 - [`INVARIANTS.md`](./docs/architecture/INVARIANTS.md) — the 13 spec invariants and the compute rules
 
-Regenerate the generated reports with `bun run docs:deps`. Do not edit them by hand.
+Regenerate the generated reports with `repo-tools map` from the repository root. Install the version that wrote the reports once with `npm install -g @danielsimonjr/repo-tools@2.10.0`. Another version can change the wording of a report. Do not edit the generated reports by hand.
 
 ## Development
 
 ```bash
 bun install
 bun run typecheck
-bun test
+bun run test
 ```
 
 Local development requires sibling checkouts at `../JSON-UI` and `../memoryjs` (`file:` dependencies in `package.json`). Node 20+. Python 3.10+ (`python3`) for `createPythonRepl`. React 19 is a **peer dependency**. This package's npm `overrides` do not protect a host application: consumers must dedupe `react` and `react-dom` so NC and `@json-ui/react` share one dispatcher (NC-086). Import `neural-computer/react` from Client Components; import `neural-computer/core` from Node.

@@ -11,7 +11,7 @@ Instructions for AI coding agents working with this repository.
 ## Workflow
 
 - Run `bun run typecheck` after each turn to ensure type safety.
-- Run `bun test` after changes that touch logic or tests.
+- Run `bun run test` after changes that touch logic or tests. It runs vitest, as CI does. Do not run `bun test`: that starts the Bun test runner, which ignores the vitest configuration, and many tests fail.
 - Local development requires sibling repos at `../JSON-UI` and `../memoryjs` (see README). Use Bun.
 
 ## Architecture References

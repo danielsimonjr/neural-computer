@@ -104,7 +104,7 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 24
+      "loc": 25
     },
     {
       "file": "src/compute/isolation.test.ts",
@@ -118,28 +118,28 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 27
+      "loc": 38
     },
     {
       "file": "src/compute/python-repl.test.ts",
       "package": "neural-computer",
       "area": "tests",
       "disposition": "test",
-      "loc": 264
+      "loc": 356
     },
     {
       "file": "src/compute/python-repl.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 640
+      "loc": 654
     },
     {
       "file": "src/compute/types.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "reachable",
-      "loc": 72
+      "loc": 83
     },
     {
       "file": "src/compute/worker-path.ts",
@@ -153,14 +153,14 @@
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 91
+      "loc": 92
     },
     {
       "file": "src/index.ts",
       "package": "neural-computer",
       "area": "src",
       "disposition": "build-entry",
-      "loc": 112
+      "loc": 113
     },
     {
       "file": "src/integration/path-c.test.tsx",

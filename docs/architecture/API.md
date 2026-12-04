@@ -244,7 +244,7 @@ interface NCPythonRepl {
 }
 ```
 
-**Async** (spawn + handshake). Default interpreter `python3`. One operation at a time; a second call throws `NCReplError("busy")`. `exec` fulfills with `{ok, stdout, stderr, truncated, error?}` for user-code failures. Infrastructure failures (timeout, spawn, destroyed, limit) throw `NCReplError`. Timeout kills the worker and respawns empty. `loadContext` is `set("context", text)`. Optional `llmQuery` implements in-REPL `llm_query`. Spec: `docs/specs/2026-08-29-compute-rlm-repl-design.md`. Not a field on `NCRuntime`.
+**Async** (spawn + handshake). Default interpreter `python3`. One operation at a time; a second call throws `NCReplError("busy")`. `exec` fulfills with `{ok, stdout, stderr, truncated, error?}` for user-code failures. Infrastructure failures (timeout, spawn, destroyed, limit) throw `NCReplError`. Timeout kills the worker and respawns empty. The interpreter start has its own `startTimeoutMs` budget, and the `timeoutMs` clock starts when the worker is ready. `loadContext` is `set("context", text)`. Optional `llmQuery` implements in-REPL `llm_query`. Spec: `docs/specs/2026-08-29-compute-rlm-repl-design.md`. Not a field on `NCRuntime`.
 
 ---
 
@@ -275,7 +275,7 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | ------------------- | ----- | --------------------- |
 | totalFiles          | 72    | file-inventory.json   |
 | totalSourceFiles    | 72    | dependency-graph.json |
-| totalExports        | 391   | dependency-graph.json |
+| totalExports        | 395   | dependency-graph.json |
 | totalModules        | 4     | dependency-graph.json |
 | runtimeCircularDeps | 0     | dependency-graph.json |
 

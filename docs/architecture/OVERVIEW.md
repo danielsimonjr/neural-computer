@@ -171,7 +171,7 @@ Container is a minimal flex wrapper (`direction` column or row, optional `visibl
 # Requires sibling repos: ../JSON-UI and ../memoryjs
 bun install
 bun run typecheck
-bun test
+bun run test
 ```
 
 ```tsx
@@ -210,11 +210,11 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 | ------------------- | ----- | ---------------------- |
 | totalFiles          | 72    | file-inventory.json    |
 | totalSourceFiles    | 72    | dependency-graph.json  |
-| totalLinesOfCode    | 11454 | dependency-graph.json  |
-| totalExports        | 391   | dependency-graph.json  |
+| totalLinesOfCode    | 11585 | dependency-graph.json  |
+| totalExports        | 395   | dependency-graph.json  |
 | totalModules        | 4     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |
-| unusedExportCount   | 13    | unused-analysis.json   |
+| unusedExportCount   | 12    | unused-analysis.json   |
 | noImporterFileCount | 0     | unused-analysis.json   |
 | duplicateCount      | 0     | duplicate-symbols.json |
 
