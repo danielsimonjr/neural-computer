@@ -35,6 +35,6 @@
 
 ## Done criteria
 
-- `bun run typecheck`, `bun test`, `bun run lint`, `bun run format:check`, `bun run build`
+- `bun run typecheck`, `bun run test`, `bun run lint`, `bun run format:check`, `bun run build`
 - No network in unit tests
 - Orchestrator isolation test still passes

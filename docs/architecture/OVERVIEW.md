@@ -171,7 +171,7 @@ Container is a minimal flex wrapper (`direction` column or row, optional `visibl
 # Requires sibling repos: ../JSON-UI and ../memoryjs
 bun install
 bun run typecheck
-bun test
+bun run test
 ```
 
 ```tsx

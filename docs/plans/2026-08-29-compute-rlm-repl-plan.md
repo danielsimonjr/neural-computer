@@ -40,5 +40,5 @@
 
 ## Done criteria
 
-- `bun run typecheck`, `bun test`, `bun run lint`, `bun run format:check`, `bun run build` clean.
+- `bun run typecheck`, `bun run test`, `bun run lint`, `bun run format:check`, `bun run build` clean.
 - `dist/worker.py` exists after build and `createPythonRepl` can spawn it from the bundled entry (tested via source-path resolution in unit tests; copy verified after `bun run build`).
