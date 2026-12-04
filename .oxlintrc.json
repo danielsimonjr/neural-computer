@@ -2,7 +2,7 @@
   "plugins": ["typescript", "oxc"],
   "env": { "node": true, "es2022": true },
   "categories": { "correctness": "error" },
-  "ignorePatterns": ["dist/", "node_modules/", "coverage/", "docs/", "tools/"],
+  "ignorePatterns": ["dist/", "node_modules/", "coverage/", "docs/"],
   "rules": {
     "typescript/no-explicit-any": "off"
   },

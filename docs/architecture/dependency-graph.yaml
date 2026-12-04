@@ -2,8 +2,8 @@ metadata:
   name: neural-computer
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 72
-  totalModules: 4
+  totalFiles: 71
+  totalModules: 3
   totalExports: 395
 modules:
   src:
@@ -1752,15 +1752,6 @@ modules:
             - NCObserver
           typeOnly: true
       exports: []
-  tools:
-    tools/create-dependency-graph/create-dependency-graph.ts:
-      externalDependencies:
-        - js-yaml
-      nodeDependencies:
-        - fs
-        - path
-      internalDependencies: []
-      exports: []
   config:
     tsup.config.ts:
       externalDependencies:
@@ -1778,10 +1769,10 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 72
-  totalSourceFiles: 72
-  totalModules: 4
-  totalLinesOfCode: 11585
+  totalTypeScriptFiles: 71
+  totalSourceFiles: 71
+  totalModules: 3
+  totalLinesOfCode: 9807
   totalExports: 395
   entryRoots: 4
   reachableFiles: 43

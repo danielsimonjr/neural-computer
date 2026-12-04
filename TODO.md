@@ -13,6 +13,9 @@ record what changed and why in `CHANGELOG.md`.
 - [x] **Documents name commands that do the wrong job.** `bun run docs:deps` rewrote seven committed
       reports because `repo-tools map` now makes them. `bun test` starts the Bun test runner, and CI runs
       vitest through `bun run test`. Fix: remove the script and name the real commands.
+- [x] **The old dependency-graph generator is dead code.** `repo-tools map` makes the reports, and the
+      script `docs:deps` is gone. Fix: remove `tools/create-dependency-graph`, the three devDependencies
+      that only it used (`js-yaml`, `@types/js-yaml`, `tsx`) and the two ignore-list entries for `tools/`.
 - [ ] **MemoryJS 4.2.0 verification** — PR #26 (`chore/verify-memoryjs-4.2.0`), open, build check green.
       This package is private and consumes MemoryJS through `file:../memoryjs`, so there is no version
       range to bump; the work is proving the code is correct against 4.x and clearing both doc gates.

@@ -277,9 +277,9 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim            | Value | Source                 |
 | ---------------- | ----- | ---------------------- |
-| totalFiles       | 72    | file-inventory.json    |
-| totalSourceFiles | 72    | dependency-graph.json  |
-| totalLinesOfCode | 11585 | dependency-graph.json  |
-| totalModules     | 4     | dependency-graph.json  |
+| totalFiles       | 71    | file-inventory.json    |
+| totalSourceFiles | 71    | dependency-graph.json  |
+| totalLinesOfCode | 9807  | dependency-graph.json  |
+| totalModules     | 3     | dependency-graph.json  |
 | totalSymbols     | 132   | duplicate-symbols.json |
 | duplicateCount   | 0     | duplicate-symbols.json |

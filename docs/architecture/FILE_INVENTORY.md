@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 72
+**Total files**: 71
 
 ## Disposition counts
 
@@ -19,11 +19,11 @@ This report lists each source file that the map census finds, with a disposition
 | `test-only` | 1 | A `src`-area file that only a test reaches. |
 | `orphan` | 0 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
 | `test` | 25 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 1 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `tool` | 0 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 2 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **72** | |
+| **Total** | **71** | |
 
 ## Per-area counts
 
@@ -32,13 +32,12 @@ This report lists each source file that the map census finds, with a disposition
 | `config` | 2 |
 | `src` | 44 |
 | `tests` | 25 |
-| `tools` | 1 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 3 |
+| `(root)` | 2 |
 | `neural-computer` | 69 |
 
 ## All files
@@ -114,7 +113,6 @@ This report lists each source file that the map census finds, with a disposition
 | `src/types/index.ts` | neural-computer | src | reachable | 11 |
 | `src/types/nc-types.test.ts` | neural-computer | tests | test | 61 |
 | `src/types/nc-types.ts` | neural-computer | src | reachable | 189 |
-| `tools/create-dependency-graph/create-dependency-graph.ts` | (root) | tools | tool | 1778 |
 | `tsup.config.ts` | (root) | config | config | 44 |
 | `vitest.config.ts` | (root) | config | config | 26 |
 

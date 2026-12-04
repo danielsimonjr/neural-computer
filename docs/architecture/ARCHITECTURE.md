@@ -27,9 +27,9 @@ Key properties: every tree is validated against a Zod-typed catalog before JSON-
 
 | Metric                | Value                                         | Scope             | Source                                                    |
 | --------------------- | --------------------------------------------- | ----------------- | --------------------------------------------------------- |
-| Files, whole repo     | 66                                            | repo-wide         | `file-inventory.json` (`totalFiles`)                      |
+| Files, whole repo     | 65                                            | repo-wide         | `file-inventory.json` (`totalFiles`)                      |
 | Test files            | 22                                            | `src/**/*.test.*` | `git ls-files`; vitest runs the same 22                   |
-| Modules               | 4                                             | repo-wide         | `dependency-graph.json` (`totalModules`)                  |
+| Modules               | 3                                             | repo-wide         | `dependency-graph.json` (`totalModules`)                  |
 | Catalog version       | `nc-starter-0.3`                              | —                 | a direct read of `src/catalog`, not a `repo-tools` metric |
 | Named state surfaces  | 7 (compute is a tool, not a surface)          | —                 | the spec, not a `repo-tools` metric                       |
 | Spec invariants       | 13 UI-runtime, all tested, plus compute rules | —                 | `INVARIANTS.md`, not a `repo-tools` metric                |
@@ -258,9 +258,9 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim                | Value | Source                |
 | -------------------- | ----- | --------------------- |
-| totalFiles           | 72    | file-inventory.json   |
-| totalModules         | 4     | dependency-graph.json |
-| totalLinesOfCode     | 11585 | dependency-graph.json |
+| totalFiles           | 71    | file-inventory.json   |
+| totalModules         | 3     | dependency-graph.json |
+| totalLinesOfCode     | 9807  | dependency-graph.json |
 | runtimeCircularDeps  | 0     | dependency-graph.json |
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
 | entryRoots           | 4     | dependency-graph.json |
