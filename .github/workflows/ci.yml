@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  test:
     # The Windows leg runs the tests only. The Python worker starts through a
     # launcher there, and a Linux run does not exercise that path.
     strategy:
@@ -90,3 +90,13 @@ jobs:
         run: |
           bun run build
           test -f dist/worker.py
+
+  # The branch rule requires one check named "build". It passes only when
+  # every leg of the matrix passes.
+  build:
+    needs: [test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every leg
+        run: test "${{ needs.test.result }}" = "success"
