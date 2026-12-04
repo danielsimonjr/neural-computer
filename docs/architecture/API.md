@@ -273,10 +273,10 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                |
 | ------------------- | ----- | --------------------- |
-| totalFiles          | 72    | file-inventory.json   |
-| totalSourceFiles    | 72    | dependency-graph.json |
+| totalFiles          | 71    | file-inventory.json   |
+| totalSourceFiles    | 71    | dependency-graph.json |
 | totalExports        | 395   | dependency-graph.json |
-| totalModules        | 4     | dependency-graph.json |
+| totalModules        | 3     | dependency-graph.json |
 | runtimeCircularDeps | 0     | dependency-graph.json |
 
 `totalExports` counts every export in the repository, tests included. It is not the size of the public surface. The public surface is the three entry points that this document lists, and a direct read of `src/index.ts`, `src/core.ts` and `src/react.ts` confirms them. That is a hand check, not a `repo-tools` metric.

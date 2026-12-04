@@ -120,7 +120,6 @@ neural-computer/
 │   └── architecture/
 │
 ├── examples/
-├── tools/create-dependency-graph/
 ├── vitest.config.ts
 ├── tsup.config.ts
 ├── tsconfig.json             # skipLibCheck is false
@@ -137,10 +136,9 @@ Access discipline: the LLM orchestrator sees exactly durable state plus intent p
 
 | Metric                | Value                                | Scope                     | Source                                                                |
 | --------------------- | ------------------------------------ | ------------------------- | --------------------------------------------------------------------- |
-| Files, whole repo     | 66                                   | repo-wide                 | `file-inventory.json` (`totalFiles`)                                  |
+| Files, whole repo     | 65                                   | repo-wide                 | `file-inventory.json` (`totalFiles`)                                  |
 | Non-test source files | 41                                   | `src/`, tests excluded    | `file-inventory.json` (area `src`, 46, minus the 5 `.tsx` test files) |
 | Test files            | 22                                   | `src/**/*.test.*`         | `git ls-files`; vitest runs the same 22                               |
-| Tool files            | 1                                    | `tools/`                  | `file-inventory.json` (area `tools`)                                  |
 | Config files          | 2                                    | repo-wide                 | `file-inventory.json` (area `config`)                                 |
 | Lines of code         | 9694                                 | repo-wide                 | `dependency-graph.json` (`totalLinesOfCode`)                          |
 | Exports               | 365                                  | repo-wide, tests included | `dependency-graph.json` (`totalExports`)                              |
@@ -152,8 +150,8 @@ Access discipline: the LLM orchestrator sees exactly durable state plus intent p
 The area counts and the test-file count use different rules, so read the
 scope before comparing them. `file-inventory.json` files a `.tsx` test under
 the `src` area, not under `tests`: area `tests` is 17 and counts only
-`.test.ts`. The five `.tsx` test files make up the difference. The four areas
-still sum to the whole: 41 non-test source + 22 test + 1 tool + 2 config = 66.
+`.test.ts`. The five `.tsx` test files make up the difference. The three areas
+still sum to the whole: 41 non-test source + 22 test + 2 config = 65.
 
 `tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned to `4.4.3` so sibling `.d.ts` drift surfaces (NC-042 / NC-066).
 
@@ -208,11 +206,11 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                 |
 | ------------------- | ----- | ---------------------- |
-| totalFiles          | 72    | file-inventory.json    |
-| totalSourceFiles    | 72    | dependency-graph.json  |
-| totalLinesOfCode    | 11585 | dependency-graph.json  |
+| totalFiles          | 71    | file-inventory.json    |
+| totalSourceFiles    | 71    | dependency-graph.json  |
+| totalLinesOfCode    | 9807  | dependency-graph.json  |
 | totalExports        | 395   | dependency-graph.json  |
-| totalModules        | 4     | dependency-graph.json  |
+| totalModules        | 3     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |
 | unusedExportCount   | 12    | unused-analysis.json   |
 | noImporterFileCount | 0     | unused-analysis.json   |

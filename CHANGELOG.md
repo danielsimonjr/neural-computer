@@ -8,6 +8,10 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+### Removed
+
+- **The old dependency-graph generator is removed.** The folder `tools/create-dependency-graph` is deleted. `repo-tools map` makes the reports in `docs/architecture`, and the script `docs:deps` that ran the generator is already gone. The generator wrote the same reports in a different layout. Three devDependencies served only the generator and are removed with it: `js-yaml`, `@types/js-yaml` and `tsx`. The dead entries for `tools/` leave `.oxlintrc.json` and `.prettierignore`. The reports and the counts in `docs/architecture` no longer list the generator. The entries of earlier releases and the audit documents keep the old names, because they record the state at that time.
+
 ### Fixed
 
 - **Behaviour change: the start of the Python interpreter has its own time budget.** `timeoutMs` limited the start of the interpreter (the `ready` handshake) and each operation, and the operation timer started before the interpreter was ready. A slow start, for example under CPU load, made `createPythonRepl` fail with `spawn`. The call after a timeout kill also failed with `spawn` instead of the Python error, because the respawn used the budget of that call. Two timers then raced, and the losing timer left an unhandled promise rejection. The new option `startTimeoutMs` limits the start and each respawn. Its default is the larger of `NC_REPL_DEFAULT_START_TIMEOUT_MS` (10000 ms, exported from `neural-computer` and `neural-computer/core`) and `timeoutMs`. The `timeoutMs` clock starts when the worker is ready for the request. A call to `destroy()` during a start no longer leaves an unhandled rejection. The test "timeout kills the worker and respawns with an empty namespace" (`timeoutMs: 800`) failed under CPU load: the interpreter start took 420 to 773 ms on an idle machine and 1016 to 1385 ms under full load. Four new tests use a worker script that starts slowly, so they need no CPU load.

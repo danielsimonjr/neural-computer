@@ -1,12 +1,12 @@
 {
-  "totalFiles": 72,
+  "totalFiles": 71,
   "byDisposition": {
     "reachable": 39,
     "build-entry": 4,
     "test-only": 1,
     "orphan": 0,
     "test": 25,
-    "tool": 1,
+    "tool": 0,
     "config": 2,
     "bench": 0,
     "example": 0
@@ -14,12 +14,11 @@
   "byArea": {
     "src": 44,
     "tests": 25,
-    "tools": 1,
     "config": 2
   },
   "byPackage": {
     "neural-computer": 69,
-    "(root)": 3
+    "(root)": 2
   },
   "files": [
     {
@@ -504,13 +503,6 @@
       "area": "src",
       "disposition": "reachable",
       "loc": 189
-    },
-    {
-      "file": "tools/create-dependency-graph/create-dependency-graph.ts",
-      "package": "(root)",
-      "area": "tools",
-      "disposition": "tool",
-      "loc": 1778
     },
     {
       "file": "tsup.config.ts",
