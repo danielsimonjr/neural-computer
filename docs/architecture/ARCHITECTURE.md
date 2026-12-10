@@ -34,8 +34,8 @@ fresh graph of the repository. `repo-tools map` rewrites a stale value.
 
 | Claim               | Value | Source                                   |
 | ------------------- | ----- | ---------------------------------------- |
-| totalFiles          | 71    | `file-inventory.json`, repo-wide         |
-| totalModules        | 3     | `dependency-graph.json`, repo-wide       |
+| totalFiles          | 73    | `file-inventory.json`, repo-wide         |
+| totalModules        | 4     | `dependency-graph.json`, repo-wide       |
 | runtimeCircularDeps | 0     | `dependency-graph.json`, runtime imports |
 
 `repo-tools` has no claim for the area counts, the test files or the test
@@ -267,9 +267,9 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim                | Value | Source                |
 | -------------------- | ----- | --------------------- |
-| totalFiles           | 71    | file-inventory.json   |
-| totalModules         | 3     | dependency-graph.json |
-| totalLinesOfCode     | 9906  | dependency-graph.json |
+| totalFiles           | 73    | file-inventory.json   |
+| totalModules         | 4     | dependency-graph.json |
+| totalLinesOfCode     | 10199 | dependency-graph.json |
 | runtimeCircularDeps  | 0     | dependency-graph.json |
 | typeOnlyCircularDeps | 0     | dependency-graph.json |
 | entryRoots           | 4     | dependency-graph.json |

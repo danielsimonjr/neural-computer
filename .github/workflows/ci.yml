@@ -1,6 +1,6 @@
 name: CI
 
-# neural-computer depends on sibling repos via local file: paths.
+# neural-computer depends on sibling repos via local file: and link: paths.
 # Sibling SHAs are pinned so CI does not float on those defaults.
 on:
   push:
@@ -52,7 +52,7 @@ jobs:
       - name: Setup Bun
         uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
-          bun-version: '1.4.2'
+          bun-version: '1.4.5'
       - name: Build memoryjs
         working-directory: memoryjs
         run: bun install --frozen-lockfile && bun run build
@@ -69,6 +69,13 @@ jobs:
       - name: Install
         working-directory: neural-computer
         run: bun install --frozen-lockfile
+
+      # memoryjs is a `link:` dependency, so the install copies nothing of it. This
+      # step fails when a package folder below node_modules holds a .git entry,
+      # for example after someone changes `link:` back to `file:`.
+      - name: Check that node_modules holds no .git folder
+        working-directory: neural-computer
+        run: bun run check:node-modules
 
       - name: Typecheck / lint / format
         if: runner.os == 'Linux'

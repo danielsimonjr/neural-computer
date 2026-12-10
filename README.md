@@ -2,7 +2,7 @@
 
 A catalog-constrained React UI runtime: staging buffer, one-at-a-time intent gate, stub or LLM intent handler, headless observer cache, and a Python REPL compute arm (RLM pattern). Inspired by Zhuge et al., _Neural Computers_ (arXiv:2604.04625). The LLM handler is transport-injected; unit tests never hit the network. The REPL is a subprocess the orchestrator can drive; it is not attached to `NCRuntime`.
 
-**Status:** v1 + Path C shipped. Private unpublished package (`file:` siblings). React 19 is a **peer dependency**. Use Bun (`bun install`) to match CI. See [`CHANGELOG.md`](./CHANGELOG.md) and [`examples/README.md`](./examples/README.md).
+**Status:** v1 + Path C shipped. Private unpublished package (`file:` and `link:` siblings). React 19 is a **peer dependency**. Use Bun (`bun install`) to match CI. See [`CHANGELOG.md`](./CHANGELOG.md) and [`examples/README.md`](./examples/README.md).
 
 ## Architecture
 
@@ -101,7 +101,7 @@ bun run typecheck
 bun run test
 ```
 
-Local development requires sibling checkouts at `../JSON-UI` and `../memoryjs` (`file:` dependencies in `package.json`). Node 20+. Python 3.10+ (`python3`) for `createPythonRepl`. React 19 is a **peer dependency**. This package's npm `overrides` do not protect a host application: consumers must dedupe `react` and `react-dom` so NC and `@json-ui/react` share one dispatcher (NC-086). Import `neural-computer/react` from Client Components; import `neural-computer/core` from Node.
+Local development requires sibling checkouts at `../JSON-UI` and `../memoryjs` (`file:` dependencies for JSON-UI and a `link:` dependency for memoryjs in `package.json`). Build both siblings before you run `bun install`. The `link:` dependency is a symbolic link to `../memoryjs`, so `node_modules` holds no copy of that repository; on Windows, a symbolic link needs Developer Mode or an elevated shell. Node 20+. Python 3.10+ (`python3`) for `createPythonRepl`. React 19 is a **peer dependency**. This package's npm `overrides` do not protect a host application: consumers must dedupe `react` and `react-dom` so NC and `@json-ui/react` share one dispatcher (NC-086). Import `neural-computer/react` from Client Components; import `neural-computer/core` from Node.
 
 `tsconfig.json` sets `"skipLibCheck": false`. Zod is pinned in `package.json` to match JSON-UI.
 

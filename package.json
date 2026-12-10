@@ -35,7 +35,8 @@
   "scripts": {
     "dev": "vitest",
     "build": "tsup && tsc --emitDeclarationOnly",
-    "test": "vitest run",
+    "check:node-modules": "node scripts/check-node-modules-clean.mjs",
+    "test": "bun run check:node-modules && vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "typecheck": "tsc --noEmit",
@@ -45,7 +46,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.122.0",
-    "@danielsimonjr/memoryjs": "file:../memoryjs",
+    "@danielsimonjr/memoryjs": "link:../memoryjs",
     "@json-ui/core": "file:../JSON-UI/packages/core",
     "@json-ui/headless": "file:../JSON-UI/packages/headless",
     "@json-ui/react": "file:../JSON-UI/packages/react",
@@ -80,7 +81,7 @@
   },
   "engines": {
     "node": ">=20",
-    "bun": ">=1.4.2"
+    "bun": ">=1.4.5"
   },
-  "packageManager": "bun@1.4.2"
+  "packageManager": "bun@1.4.5"
 }

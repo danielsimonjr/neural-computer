@@ -30,6 +30,13 @@ record what changed and why in `CHANGELOG.md`.
 - [ ] **MemoryJS 4.2.0 verification** — PR #26 (`chore/verify-memoryjs-4.2.0`), open, build check green.
       This package is private and consumes MemoryJS through `file:../memoryjs`, so there is no version
       range to bump; the work is proving the code is correct against 4.x and clearing both doc gates.
+- [x] **`bun install` copies the whole `../memoryjs` folder, `.git` included, into `node_modules`.** The
+      dependency `file:../memoryjs` makes bun copy the sibling folder by hard link: about 5,500 files,
+      with the 2,353 files of its `.git`, `coverage`, `docs` and `benchmarks`. A write through one path
+      shows in the other repository, and a tool refused to make git worktrees of memoryjs. Fix: find the
+      mechanism by experiment, then add a guard that fails when a package folder below `node_modules`
+      holds a `.git` entry, and run it in `bun run test` and in CI after the install step. Done: the
+      dependency is `link:../memoryjs`, and the guard is `scripts/check-node-modules-clean.mjs`.
 
 ## Landed in PR #26 (awaiting merge)
 

@@ -2,10 +2,466 @@ metadata:
   name: neural-computer
   schemaVersion: 2.0.0
   language: typescript
-  totalFiles: 71
-  totalModules: 3
-  totalExports: 395
+  totalFiles: 73
+  totalModules: 4
+  totalExports: 399
 modules:
+  tools:
+    scripts/check-node-modules-clean.mjs:
+      externalDependencies: []
+      nodeDependencies:
+        - node:fs
+        - node:path
+        - node:url
+      internalDependencies: []
+      exports:
+        - DEFAULT_MODULES_DIR
+        - DEFAULT_FORBIDDEN
+        - findForbiddenEntries
+        - main
+  tests:
+    scripts/check-node-modules-clean.test.mjs:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: scripts/check-node-modules-clean.mjs
+          imports:
+            - findForbiddenEntries
+          typeOnly: false
+      exports: []
+    src/app/nc-app.test.tsx:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@testing-library/react'
+        - react
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/app/nc-app.tsx
+          imports:
+            - NCApp
+          typeOnly: false
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/orchestrator/index.ts
+          imports:
+            - createStubIntentHandler
+          typeOnly: false
+      exports: []
+    src/catalog/durable-path.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/catalog/durable-path.ts
+          imports:
+            - isSafeDurablePath
+          typeOnly: false
+      exports: []
+    src/catalog/field-id.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/catalog/field-id.ts
+          imports:
+            - isSafeFieldId
+          typeOnly: false
+        - file: src/types/index.ts
+          imports:
+            - asNCCatalogVersion
+            - isNCCatalogVersion
+          typeOnly: false
+      exports: []
+    src/catalog/nc-catalog.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/catalog/nc-catalog.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+      exports: []
+    src/compute/isolation.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:fs
+        - node:path
+      internalDependencies: []
+      exports: []
+    src/compute/python-repl.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:child_process
+        - node:fs
+        - node:os
+        - node:path
+      internalDependencies:
+        - file: src/compute/index.ts
+          imports:
+            - createPythonRepl
+            - createWorkerSpawnOptions
+            - NC_REPL_CONTEXT_NAME
+            - NC_REPL_MAX_LLM_PROMPT_BYTES
+            - NCReplError
+            - resolveWorkerPath
+            - NCPythonRepl
+          typeOnly: false
+        - file: src/compute/python-repl.ts
+          imports:
+            - PythonRepl
+          typeOnly: false
+      exports: []
+    src/integration/path-c.test.tsx:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@testing-library/react'
+        - react
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/renderer/index.ts
+          imports:
+            - NCRenderer
+          typeOnly: false
+      exports: []
+    src/memory/projection.test.ts:
+      externalDependencies:
+        - '@danielsimonjr/memoryjs'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/memory/projection.ts
+          imports:
+            - defaultNCProjection
+          typeOnly: false
+      exports: []
+    src/model-names.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:fs
+        - node:os
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - readModelsFile
+            - shippedModelsPath
+          typeOnly: false
+      exports: []
+    src/observer/nc-headless-components.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@json-ui/headless'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/observer/nc-headless-components.ts
+          imports:
+            - ncHeadlessRegistry
+          typeOnly: false
+      exports: []
+    src/observer/nc-observer.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@json-ui/headless'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/observer/nc-observer.ts
+          imports:
+            - createNCObserver
+          typeOnly: false
+        - file: src/observer/nc-headless-components.ts
+          imports:
+            - ncHeadlessRegistry
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+          typeOnly: false
+      exports: []
+    src/orchestrator/anthropic-transport.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/orchestrator/anthropic-transport.ts
+          imports:
+            - createAnthropicTransport
+          typeOnly: false
+        - file: src/test-fixtures/models-sandbox.ts
+          imports:
+            - modelsSandbox
+            - testModelsText
+          typeOnly: false
+      exports: []
+    src/orchestrator/buffer-isolation.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - fs
+        - path
+      internalDependencies: []
+      exports: []
+    src/orchestrator/handle-intent.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/orchestrator/handle-intent.ts
+          imports:
+            - createStubIntentHandler
+            - submittedFieldsStillPresent
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+          typeOnly: false
+      exports: []
+    src/orchestrator/llm-handler.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/orchestrator/llm-handler.ts
+          imports:
+            - createLlmIntentHandler
+          typeOnly: false
+        - file: src/orchestrator/llm-transport.ts
+          imports:
+            - NCLlmError
+            - NCLlmContent
+            - NCLlmTransport
+          typeOnly: false
+        - file: src/compute/index.ts
+          imports:
+            - NCPythonRepl
+          typeOnly: true
+      exports: []
+    src/orchestrator/models-file.test.ts:
+      externalDependencies:
+        - vitest
+      nodeDependencies:
+        - node:path
+        - node:url
+      internalDependencies:
+        - file: src/orchestrator/models-file.ts
+          imports:
+            - MODELS_FILE_ENV
+            - ModelsFileError
+            - loadRole
+            - modelsPath
+            - parseModelsFile
+            - readModelsFile
+            - resolveRole
+            - shippedModelsPath
+          typeOnly: false
+        - file: src/test-fixtures/models-sandbox.ts
+          imports:
+            - modelsSandbox
+            - testModelsText
+          typeOnly: false
+      exports: []
+    src/orchestrator/observation.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/catalog/index.ts
+          imports:
+            - NC_CATALOG_VERSION
+            - NC_LLM_ACCEPTANCE_CONTRACT
+            - ncStarterCatalog
+          typeOnly: false
+        - file: src/orchestrator/observation.ts
+          imports:
+            - composeNcObservation
+          typeOnly: false
+      exports: []
+    src/orchestrator/ollama-transport.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/orchestrator/ollama-transport.ts
+          imports:
+            - createOllamaTransport
+          typeOnly: false
+        - file: src/orchestrator/llm-handler.ts
+          imports:
+            - createLlmIntentHandler
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/test-fixtures/models-sandbox.ts
+          imports:
+            - modelsSandbox
+            - testModelsText
+          typeOnly: false
+      exports: []
+    src/renderer/field-id-stability.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/renderer/field-id-stability.ts
+          imports:
+            - collectFieldIdTypes
+            - detectFieldIdTypeChanges
+            - commitFieldIdTypes
+          typeOnly: false
+      exports: []
+    src/renderer/input-components.test.tsx:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@json-ui/react'
+        - '@testing-library/react'
+        - react
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/renderer/input-components.tsx
+          imports:
+            - NCTextField
+            - NCCheckbox
+            - NCButton
+            - NCContainer
+            - NCText
+            - NCSelect
+          typeOnly: false
+      exports: []
+    src/renderer/nc-renderer.test.tsx:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@testing-library/react'
+        - react
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/renderer/nc-renderer.tsx
+          imports:
+            - NCRenderer
+          typeOnly: false
+        - file: src/runtime/index.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+      exports: []
+    src/renderer/read-only-store.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/renderer/read-only-store.ts
+          imports:
+            - readOnlyDurableStore
+          typeOnly: false
+      exports: []
+    src/renderer/use-committed-tree.test.tsx:
+      externalDependencies:
+        - '@json-ui/core'
+        - '@testing-library/react'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/renderer/use-committed-tree.ts
+          imports:
+            - useCommittedTree
+          typeOnly: false
+      exports: []
+    src/runtime/context.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/runtime/context.ts
+          imports:
+            - createNCRuntime
+          typeOnly: false
+        - file: src/catalog/index.ts
+          imports:
+            - ncStarterCatalog
+            - NC_CATALOG_VERSION
+          typeOnly: false
+        - file: src/catalog/limits.ts
+          imports:
+            - NC_STAGING_MAX_FIELDS
+          typeOnly: false
+      exports: []
+    src/types/nc-types.test.ts:
+      externalDependencies:
+        - '@json-ui/core'
+        - vitest
+      nodeDependencies: []
+      internalDependencies:
+        - file: src/types/nc-types.ts
+          imports:
+            - asNCCatalogVersion
+          typeOnly: false
+        - file: src/types/nc-types.ts
+          imports:
+            - NCIntentHandler
+            - NCRuntime
+            - NCObserver
+          typeOnly: true
+      exports: []
   src:
     src/app/index.ts:
       externalDependencies: []
@@ -1324,434 +1780,6 @@ modules:
         - asNCCatalogVersion
         - NCObserver
         - NCRuntime
-  tests:
-    src/app/nc-app.test.tsx:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@testing-library/react'
-        - react
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/app/nc-app.tsx
-          imports:
-            - NCApp
-          typeOnly: false
-        - file: src/runtime/index.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-        - file: src/orchestrator/index.ts
-          imports:
-            - createStubIntentHandler
-          typeOnly: false
-      exports: []
-    src/catalog/durable-path.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/catalog/durable-path.ts
-          imports:
-            - isSafeDurablePath
-          typeOnly: false
-      exports: []
-    src/catalog/field-id.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/catalog/field-id.ts
-          imports:
-            - isSafeFieldId
-          typeOnly: false
-        - file: src/types/index.ts
-          imports:
-            - asNCCatalogVersion
-            - isNCCatalogVersion
-          typeOnly: false
-      exports: []
-    src/catalog/nc-catalog.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/catalog/nc-catalog.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-      exports: []
-    src/compute/isolation.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies:
-        - node:fs
-        - node:path
-      internalDependencies: []
-      exports: []
-    src/compute/python-repl.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies:
-        - node:child_process
-        - node:fs
-        - node:os
-        - node:path
-      internalDependencies:
-        - file: src/compute/index.ts
-          imports:
-            - createPythonRepl
-            - createWorkerSpawnOptions
-            - NC_REPL_CONTEXT_NAME
-            - NC_REPL_MAX_LLM_PROMPT_BYTES
-            - NCReplError
-            - resolveWorkerPath
-            - NCPythonRepl
-          typeOnly: false
-        - file: src/compute/python-repl.ts
-          imports:
-            - PythonRepl
-          typeOnly: false
-      exports: []
-    src/integration/path-c.test.tsx:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@testing-library/react'
-        - react
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/runtime/index.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-        - file: src/renderer/index.ts
-          imports:
-            - NCRenderer
-          typeOnly: false
-      exports: []
-    src/memory/projection.test.ts:
-      externalDependencies:
-        - '@danielsimonjr/memoryjs'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/memory/projection.ts
-          imports:
-            - defaultNCProjection
-          typeOnly: false
-      exports: []
-    src/model-names.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies:
-        - node:fs
-        - node:os
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: src/orchestrator/models-file.ts
-          imports:
-            - readModelsFile
-            - shippedModelsPath
-          typeOnly: false
-      exports: []
-    src/observer/nc-headless-components.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@json-ui/headless'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/observer/nc-headless-components.ts
-          imports:
-            - ncHeadlessRegistry
-          typeOnly: false
-      exports: []
-    src/observer/nc-observer.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@json-ui/headless'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/observer/nc-observer.ts
-          imports:
-            - createNCObserver
-          typeOnly: false
-        - file: src/observer/nc-headless-components.ts
-          imports:
-            - ncHeadlessRegistry
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-          typeOnly: false
-      exports: []
-    src/orchestrator/anthropic-transport.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/orchestrator/anthropic-transport.ts
-          imports:
-            - createAnthropicTransport
-          typeOnly: false
-        - file: src/test-fixtures/models-sandbox.ts
-          imports:
-            - modelsSandbox
-            - testModelsText
-          typeOnly: false
-      exports: []
-    src/orchestrator/buffer-isolation.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies:
-        - fs
-        - path
-      internalDependencies: []
-      exports: []
-    src/orchestrator/handle-intent.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/orchestrator/handle-intent.ts
-          imports:
-            - createStubIntentHandler
-            - submittedFieldsStillPresent
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-          typeOnly: false
-      exports: []
-    src/orchestrator/llm-handler.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-        - file: src/runtime/index.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/orchestrator/llm-handler.ts
-          imports:
-            - createLlmIntentHandler
-          typeOnly: false
-        - file: src/orchestrator/llm-transport.ts
-          imports:
-            - NCLlmError
-            - NCLlmContent
-            - NCLlmTransport
-          typeOnly: false
-        - file: src/compute/index.ts
-          imports:
-            - NCPythonRepl
-          typeOnly: true
-      exports: []
-    src/orchestrator/models-file.test.ts:
-      externalDependencies:
-        - vitest
-      nodeDependencies:
-        - node:path
-        - node:url
-      internalDependencies:
-        - file: src/orchestrator/models-file.ts
-          imports:
-            - MODELS_FILE_ENV
-            - ModelsFileError
-            - loadRole
-            - modelsPath
-            - parseModelsFile
-            - readModelsFile
-            - resolveRole
-            - shippedModelsPath
-          typeOnly: false
-        - file: src/test-fixtures/models-sandbox.ts
-          imports:
-            - modelsSandbox
-            - testModelsText
-          typeOnly: false
-      exports: []
-    src/orchestrator/observation.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/catalog/index.ts
-          imports:
-            - NC_CATALOG_VERSION
-            - NC_LLM_ACCEPTANCE_CONTRACT
-            - ncStarterCatalog
-          typeOnly: false
-        - file: src/orchestrator/observation.ts
-          imports:
-            - composeNcObservation
-          typeOnly: false
-      exports: []
-    src/orchestrator/ollama-transport.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/orchestrator/ollama-transport.ts
-          imports:
-            - createOllamaTransport
-          typeOnly: false
-        - file: src/orchestrator/llm-handler.ts
-          imports:
-            - createLlmIntentHandler
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-        - file: src/runtime/index.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/test-fixtures/models-sandbox.ts
-          imports:
-            - modelsSandbox
-            - testModelsText
-          typeOnly: false
-      exports: []
-    src/renderer/field-id-stability.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/renderer/field-id-stability.ts
-          imports:
-            - collectFieldIdTypes
-            - detectFieldIdTypeChanges
-            - commitFieldIdTypes
-          typeOnly: false
-      exports: []
-    src/renderer/input-components.test.tsx:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@json-ui/react'
-        - '@testing-library/react'
-        - react
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/renderer/input-components.tsx
-          imports:
-            - NCTextField
-            - NCCheckbox
-            - NCButton
-            - NCContainer
-            - NCText
-            - NCSelect
-          typeOnly: false
-      exports: []
-    src/renderer/nc-renderer.test.tsx:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@testing-library/react'
-        - react
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/renderer/nc-renderer.tsx
-          imports:
-            - NCRenderer
-          typeOnly: false
-        - file: src/runtime/index.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-      exports: []
-    src/renderer/read-only-store.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/renderer/read-only-store.ts
-          imports:
-            - readOnlyDurableStore
-          typeOnly: false
-      exports: []
-    src/renderer/use-committed-tree.test.tsx:
-      externalDependencies:
-        - '@json-ui/core'
-        - '@testing-library/react'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/renderer/use-committed-tree.ts
-          imports:
-            - useCommittedTree
-          typeOnly: false
-      exports: []
-    src/runtime/context.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/runtime/context.ts
-          imports:
-            - createNCRuntime
-          typeOnly: false
-        - file: src/catalog/index.ts
-          imports:
-            - ncStarterCatalog
-            - NC_CATALOG_VERSION
-          typeOnly: false
-        - file: src/catalog/limits.ts
-          imports:
-            - NC_STAGING_MAX_FIELDS
-          typeOnly: false
-      exports: []
-    src/types/nc-types.test.ts:
-      externalDependencies:
-        - '@json-ui/core'
-        - vitest
-      nodeDependencies: []
-      internalDependencies:
-        - file: src/types/nc-types.ts
-          imports:
-            - asNCCatalogVersion
-          typeOnly: false
-        - file: src/types/nc-types.ts
-          imports:
-            - NCIntentHandler
-            - NCRuntime
-            - NCObserver
-          typeOnly: true
-      exports: []
   config:
     tsup.config.ts:
       externalDependencies:
@@ -1769,11 +1797,11 @@ modules:
       internalDependencies: []
       exports: []
 statistics:
-  totalTypeScriptFiles: 71
-  totalSourceFiles: 71
-  totalModules: 3
-  totalLinesOfCode: 9906
-  totalExports: 395
+  totalTypeScriptFiles: 73
+  totalSourceFiles: 73
+  totalModules: 4
+  totalLinesOfCode: 10199
+  totalExports: 399
   entryRoots: 4
   reachableFiles: 43
   dormantFiles: 1
@@ -1791,10 +1819,10 @@ statistics:
   typeOnlyFilesInCycles: 0
   totalClasses: 6
   totalInterfaces: 31
-  totalFunctions: 33
+  totalFunctions: 35
   totalTypeGuards: 3
   totalEnums: 0
-  totalConstants: 49
+  totalConstants: 51
   totalReExports: 263
 reachability:
   roots:
