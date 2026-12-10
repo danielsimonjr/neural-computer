@@ -42,6 +42,7 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ### Security
 
+- **`zod` moves from 4.4.3 to 4.6.6 (dependency and override).** A high advisory covers versions below 4.6.6.
 - **`ws` moves from 8.21.3 to 8.23.1 (high advisory GHSA-37g9-w4hg-h9qr).** `ws` is a transitive dependency of `jsdom`; the update stays inside the range `jsdom` allows. Only the one lockfile entry changes.
 
 ### Added
