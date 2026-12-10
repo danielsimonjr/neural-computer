@@ -146,9 +146,9 @@ Install with Bun (`bun install`) to match CI. Node 20+.
 
 | Claim               | Value | Source                                   |
 | ------------------- | ----- | ---------------------------------------- |
-| totalFiles          | 71    | `file-inventory.json`, repo-wide         |
-| totalLinesOfCode    | 9906  | `dependency-graph.json`, repo-wide       |
-| totalExports        | 395   | `dependency-graph.json`, tests included  |
+| totalFiles          | 73    | `file-inventory.json`, repo-wide         |
+| totalLinesOfCode    | 10199  | `dependency-graph.json`, repo-wide       |
+| totalExports        | 399   | `dependency-graph.json`, tests included  |
 | runtimeCircularDeps | 0     | `dependency-graph.json`, runtime imports |
 
 `repo-tools` has no claim for the area counts, the test files or the test
@@ -211,11 +211,11 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                 |
 | ------------------- | ----- | ---------------------- |
-| totalFiles          | 71    | file-inventory.json    |
-| totalSourceFiles    | 71    | dependency-graph.json  |
-| totalLinesOfCode    | 9906  | dependency-graph.json  |
-| totalExports        | 395   | dependency-graph.json  |
-| totalModules        | 3     | dependency-graph.json  |
+| totalFiles          | 73    | file-inventory.json    |
+| totalSourceFiles    | 73    | dependency-graph.json  |
+| totalLinesOfCode    | 10199  | dependency-graph.json  |
+| totalExports        | 399   | dependency-graph.json  |
+| totalModules        | 4     | dependency-graph.json  |
 | runtimeCircularDeps | 0     | dependency-graph.json  |
 | unusedExportCount   | 12    | unused-analysis.json   |
 | noImporterFileCount | 0     | unused-analysis.json   |

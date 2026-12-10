@@ -31,7 +31,7 @@ All design decisions live in `docs/`. Read the relevant spec before implementing
 
 ## Dependency Notes
 
-- `@json-ui/core`, `@json-ui/react`, `@json-ui/headless`, and `@danielsimonjr/memoryjs` are `file:` siblings. React 19 is a **peerDependency**.
+- `@json-ui/core`, `@json-ui/react` and `@json-ui/headless` are `file:` siblings. `@danielsimonjr/memoryjs` is a `link:` sibling: the install makes a link to `../memoryjs` and copies nothing. Do not change it to `file:`. Bun then copies the whole folder, `.git` included, by hard link, and a write below `node_modules` changes the sibling repository. `bun run check:node-modules` fails when a package folder below `node_modules` holds a `.git` entry. `bun run test` and CI run it. A rebuild in `../memoryjs` shows at once, with no new `bun install`. React 19 is a **peerDependency**.
 - JSON-UI ships no built-in input components; NC implements them in `src/renderer/input-components.tsx`.
 - **React dedup:** `vitest.config.ts` aliases `react` / `react-dom` / jsx runtimes to NC's `node_modules`.
 

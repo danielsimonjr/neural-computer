@@ -179,8 +179,8 @@ Regenerate: `repo-tools map <repo> --out=<dir>` · Check: `repo-tools check <rep
 
 | Claim               | Value | Source                |
 | ------------------- | ----- | --------------------- |
-| totalFiles          | 71    | file-inventory.json   |
-| totalSourceFiles    | 71    | dependency-graph.json |
+| totalFiles          | 73    | file-inventory.json   |
+| totalSourceFiles    | 73    | dependency-graph.json |
 | runtimeCircularDeps | 0     | dependency-graph.json |
 
 Invariant 7 (buffer isolation) is a layering rule, so the import graph is the

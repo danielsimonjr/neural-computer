@@ -59,7 +59,7 @@ Module map (`src/index.ts` / `src/core.ts` / `src/react.ts`):
 
 ## Local-dev requirements
 
-`file:` deps: `@json-ui/core`, `@json-ui/react`, `@json-ui/headless`, `@danielsimonjr/memoryjs`. React 19 is a peerDependency (also in devDependencies for tests).
+`file:` deps: `@json-ui/core`, `@json-ui/react`, `@json-ui/headless`. `link:` dep: `@danielsimonjr/memoryjs` (a link to `../memoryjs`, no copy; see AGENTS.md "Dependency Notes"). React 19 is a peerDependency (also in devDependencies for tests).
 
 ### The React dedup alias is load-bearing
 

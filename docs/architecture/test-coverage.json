@@ -1,7 +1,7 @@
 {
   "metadata": {
     "totalSourceFiles": 44,
-    "totalTestFiles": 25,
+    "totalTestFiles": 26,
     "testedCount": 36,
     "untestedCount": 8,
     "coveragePercent": "81.8",
@@ -261,6 +261,7 @@
     ]
   },
   "testToSourceMap": {
+    "scripts/check-node-modules-clean.test.mjs": [],
     "src/app/nc-app.test.tsx": [
       "src/app/nc-app.tsx",
       "src/runtime/index.ts",

@@ -1,26 +1,41 @@
 {
-  "totalFiles": 71,
+  "totalFiles": 73,
   "byDisposition": {
     "reachable": 39,
     "build-entry": 4,
     "test-only": 1,
     "orphan": 0,
-    "test": 25,
-    "tool": 0,
+    "test": 26,
+    "tool": 1,
     "config": 2,
     "bench": 0,
     "example": 0
   },
   "byArea": {
+    "tools": 1,
+    "tests": 26,
     "src": 44,
-    "tests": 25,
     "config": 2
   },
   "byPackage": {
-    "neural-computer": 69,
-    "(root)": 2
+    "(root)": 4,
+    "neural-computer": 69
   },
   "files": [
+    {
+      "file": "scripts/check-node-modules-clean.mjs",
+      "package": "(root)",
+      "area": "tools",
+      "disposition": "tool",
+      "loc": 157
+    },
+    {
+      "file": "scripts/check-node-modules-clean.test.mjs",
+      "package": "(root)",
+      "area": "tests",
+      "disposition": "test",
+      "loc": 132
+    },
     {
       "file": "src/app/index.ts",
       "package": "neural-computer",
@@ -516,7 +531,7 @@
       "package": "(root)",
       "area": "config",
       "disposition": "config",
-      "loc": 26
+      "loc": 30
     }
   ],
   "skippedLinks": [],

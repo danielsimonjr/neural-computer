@@ -9,7 +9,7 @@
 | Metric | Count |
 |--------|-------|
 | Total Source Files | 44 |
-| Total Test Files | 25 |
+| Total Test Files | 26 |
 | Source Files with Tests | 36 |
 | Source Files without Tests | 8 |
 | Coverage (raw, direct-import) | **81.8%** |
@@ -91,6 +91,7 @@ The following 8 source files are not directly imported by any test file:
 
 | Test File | Imports from Source |
 |-----------|---------------------|
+| `scripts/check-node-modules-clean.test.mjs` | 0 files |
 | `app/nc-app.test.tsx` | 17 files |
 | `catalog/durable-path.test.ts` | 1 files |
 | `catalog/field-id.test.ts` | 3 files |

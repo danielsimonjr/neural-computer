@@ -8,7 +8,7 @@ This report lists each source file that the map census finds, with a disposition
 
 **Language**: typescript
 
-**Total files**: 71
+**Total files**: 73
 
 ## Disposition counts
 
@@ -18,12 +18,12 @@ This report lists each source file that the map census finds, with a disposition
 | `build-entry` | 4 | A `src`-area file that is an entry root, or an ambient `.d.ts` file that the compiler reads. |
 | `test-only` | 1 | A `src`-area file that only a test reaches. |
 | `orphan` | 0 | A `src`-area file that nothing reaches. Delete it, or wire it to a root. |
-| `test` | 25 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
-| `tool` | 0 | A file in a `tools/` or `scripts/` folder outside `src/`. |
+| `test` | 26 | A file in a `test/` or `tests/` folder, or a `*.test.ts` or `*.spec.ts` file. |
+| `tool` | 1 | A file in a `tools/` or `scripts/` folder outside `src/`. |
 | `config` | 2 | A `*.config.*` file of TypeScript or JavaScript. |
 | `example` | 0 | A file in `examples/` or `docs/`. |
 | `bench` | 0 | A file in `bench/` or `benchmarks/`, or a `*.bench.*` file. |
-| **Total** | **71** | |
+| **Total** | **73** | |
 
 ## Per-area counts
 
@@ -31,19 +31,22 @@ This report lists each source file that the map census finds, with a disposition
 | --- | --: |
 | `config` | 2 |
 | `src` | 44 |
-| `tests` | 25 |
+| `tests` | 26 |
+| `tools` | 1 |
 
 ## Per-package counts
 
 | Package | Files |
 | --- | --: |
-| `(root)` | 2 |
+| `(root)` | 4 |
 | `neural-computer` | 69 |
 
 ## All files
 
 | File | Package | Area | Disposition | Lines |
 | --- | --- | --- | --- | --: |
+| `scripts/check-node-modules-clean.mjs` | (root) | tools | tool | 157 |
+| `scripts/check-node-modules-clean.test.mjs` | (root) | tests | test | 132 |
 | `src/app/index.ts` | neural-computer | src | reachable | 3 |
 | `src/app/nc-app.test.tsx` | neural-computer | tests | test | 226 |
 | `src/app/nc-app.tsx` | neural-computer | src | reachable | 96 |
@@ -114,7 +117,7 @@ This report lists each source file that the map census finds, with a disposition
 | `src/types/nc-types.test.ts` | neural-computer | tests | test | 61 |
 | `src/types/nc-types.ts` | neural-computer | src | reachable | 189 |
 | `tsup.config.ts` | (root) | config | config | 44 |
-| `vitest.config.ts` | (root) | config | config | 26 |
+| `vitest.config.ts` | (root) | config | config | 30 |
 
 ## Skipped links
 

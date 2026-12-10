@@ -1,6 +1,6 @@
 name: CI
 
-# neural-computer depends on sibling repos via local file: paths.
+# neural-computer depends on sibling repos via local file: and link: paths.
 # Sibling SHAs are pinned so CI does not float on those defaults.
 on:
   push:
@@ -69,6 +69,13 @@ jobs:
       - name: Install
         working-directory: neural-computer
         run: bun install --frozen-lockfile
+
+      # memoryjs is a `link:` dependency, so the install copies nothing of it. This
+      # step fails when a package folder below node_modules holds a .git entry,
+      # for example after someone changes `link:` back to `file:`.
+      - name: Check that node_modules holds no .git folder
+        working-directory: neural-computer
+        run: bun run check:node-modules
 
       - name: Typecheck / lint / format
         if: runner.os == 'Linux'
