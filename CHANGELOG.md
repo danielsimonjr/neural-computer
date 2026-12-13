@@ -8,6 +8,8 @@ The format follows [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/
 
 ## [Unreleased]
 
+- **repo-tools 2.15.0.** The exact devDependency moves from 2.11.0. `DEPENDENCY_GRAPH.md` is regenerated: its table of contents loses one empty section. No count changes.
+
 ### Removed
 
 - **The old dependency-graph generator is removed.** The folder `tools/create-dependency-graph` is deleted. `repo-tools map` makes the reports in `docs/architecture`, and the script `docs:deps` that ran the generator is already gone. The generator wrote the same reports in a different layout. Three devDependencies served only the generator and are removed with it: `js-yaml`, `@types/js-yaml` and `tsx`. The dead entries for `tools/` leave `.oxlintrc.json` and `.prettierignore`. The reports and the counts in `docs/architecture` no longer list the generator. The entries of earlier releases and the audit documents keep the old names, because they record the state at that time.
