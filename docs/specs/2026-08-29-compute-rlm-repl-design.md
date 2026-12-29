@@ -3,7 +3,7 @@
 **Status:** Active (implementation 2026-08-29).
 **Date:** 2026-08-29
 **Scope:** A persistent Python subprocess the orchestrator can drive. The Recursive Language Model _loop_ (model writes code until a final answer) belongs with the LLM intent handler (`createLlmIntentHandler`), not this module.
-**Supersedes:** Deferred item "Python REPL subprocess dispatch" on the README roadmap and in `docs/plans/2026-04-15-neural-computer-v2-plan.md`.
+**Supersedes:** Deferred item "Python REPL subprocess dispatch" on the README roadmap and in `docs/archive/2026-04-15-neural-computer-v2-plan.md`.
 
 ## Context
 

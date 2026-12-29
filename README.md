@@ -41,7 +41,7 @@ neural-computer/
 │   ├── observer/             # createNCObserver + ncHeadlessRegistry (Path C)
 │   ├── compute/              # createPythonRepl (Python subprocess, RLM pattern)
 │   └── integration/          # Path C end-to-end tests
-├── docs/                     # Design specs, plans, architecture, audits
+├── docs/                     # Design specs, archived plans, architecture, audits
 ├── examples/
 ├── models.yaml               # model names and hosts; read at run time
 ├── CHANGELOG.md
@@ -61,7 +61,7 @@ Shipped: `src/compute/` — Python subprocess dispatch via the RLM pattern (`cre
 - [`docs/specs/2026-08-29-compute-rlm-repl-design.md`](./docs/specs/2026-08-29-compute-rlm-repl-design.md) — Python REPL compute arm. Independent of `NCRuntime`; exported from `neural-computer/core`.
 - [`docs/specs/2026-08-29-llm-intent-handler-design.md`](./docs/specs/2026-08-29-llm-intent-handler-design.md) — tool-loop intent handler; Anthropic is one transport.
 - [`docs/specs/2026-08-29-sibling-api-surface.md`](./docs/specs/2026-08-29-sibling-api-surface.md) — JSON-UI / memoryjs seams (`AnyCatalog`, `store.write`, registry context, memoryjs `onWrite`).
-- [`docs/plans/2026-04-15-neural-computer-v2-plan.md`](./docs/plans/2026-04-15-neural-computer-v2-plan.md) — the v1 implementation plan, 13 tasks, shipped 2026-04-15.
+- [`docs/archive/2026-04-15-neural-computer-v2-plan.md`](./docs/archive/2026-04-15-neural-computer-v2-plan.md) — the v1 implementation plan, 13 tasks, shipped 2026-04-15. Every completed plan is archived under [`docs/archive/`](./docs/archive/); [`docs/README.md`](./docs/README.md) is the index.
 
 ## Documentation
 

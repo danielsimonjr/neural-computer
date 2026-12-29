@@ -1,6 +1,6 @@
 # Sibling API surface for Neural Computer
 
-**Status:** Landed (2026-08-29). JSON-UI #3 is on `main` (`6fa0f69`, v0.2.0). MemoryJS #114 is on `master` (`af11456`, v3.4.0). NC CI pins those SHAs.
+**Status:** Landed (2026-08-29). JSON-UI #3 is on `main` (JSON-UI v0.2.0). MemoryJS #114 is on `master`. NC CI pins the current SHAs in `.github/workflows/ci.yml`: JSON-UI v0.2.0 + #3 + #5, MemoryJS v5.2.0 (as of 2026-12-28).
 **Date:** 2026-08-29
 
 ## What was actually wrong

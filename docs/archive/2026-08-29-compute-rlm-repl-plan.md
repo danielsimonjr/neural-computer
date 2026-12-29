@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: PR #23, de60ca7; `src/compute/` shipped 2026-08-29).
+
 # Compute Layer: RLM-Pattern Python REPL Implementation Plan
 
 **Goal:** Add `src/compute/` so the orchestrator can drive a persistent CPython REPL (RLM pattern) without attaching Python to `NCRuntime` or to React.

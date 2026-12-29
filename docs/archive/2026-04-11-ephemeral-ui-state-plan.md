@@ -1,6 +1,8 @@
+> Archived 2026-12-28: superseded by 2026-04-15-neural-computer-v2-plan.md; never implemented as written (evidence: SUPERSEDED banner; v1 shipped 2026-04-15, commits dbcd3d4, 5f16038).
+
 # Ephemeral UI State Implementation Plan
 
-**SUPERSEDED** by `docs/plans/2026-04-15-neural-computer-v2-plan.md`. Do not implement from this file. Staging-buffer primitives live in `@json-ui/core`; this plan hand-rolled them before those primitives shipped.
+**SUPERSEDED** by `docs/archive/2026-04-15-neural-computer-v2-plan.md`. Do not implement from this file. Staging-buffer primitives live in `@json-ui/core`; this plan hand-rolled them before those primitives shipped.
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
