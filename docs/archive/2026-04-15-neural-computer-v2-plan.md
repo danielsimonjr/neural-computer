@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: v1 shipped 2026-04-15 — CHANGELOG "v1 scaffold" entry, commits dbcd3d4, 5f16038).
+
 # Neural Computer v2 Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking. Each task lists its recommended model (Sonnet or Opus — no Haiku). The two-stage review step that subagent-driven-development provides runs after every task.
@@ -8,7 +10,7 @@
 
 **Tech Stack:** TypeScript (strict, `noUncheckedIndexedAccess`), React 19, `@json-ui/core` ^0.1.0, `@json-ui/react` ^0.1.0, `@danielsimonjr/memoryjs` ^1.10.0, `@anthropic-ai/sdk` ^0.65.0, Zod 4, Vitest 4 (jsdom env), tsup.
 
-**Supersedes:** `docs/plans/2026-04-11-ephemeral-ui-state-plan.md` (stale — written before JSON-UI Plans 1/2/3 and memoryjs 1.10.0 shipped the primitives that plan hand-rolled).
+**Supersedes:** `docs/archive/2026-04-11-ephemeral-ui-state-plan.md` (stale — written before JSON-UI Plans 1/2/3 and memoryjs 1.10.0 shipped the primitives that plan hand-rolled).
 
 **Prerequisites verified (2026-04-15):**
 

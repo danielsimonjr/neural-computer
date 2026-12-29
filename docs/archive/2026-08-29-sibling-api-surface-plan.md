@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: PR #24, 0dec403).
+
 # Sibling API surface — plan
 
 **Goal:** Name the JSON-UI / memoryjs seams that blocked a clean NC handler, land the sibling APIs, and consume them in NC without local shims.

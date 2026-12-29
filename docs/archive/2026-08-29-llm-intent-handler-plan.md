@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: commit bb9b938; default Ollama transport added in PR #32).
+
 # LLM Intent Handler Implementation Plan
 
 **Goal:** Add `createLlmIntentHandler` / `createAnthropicIntentHandler` so an intent can compose an observation, call a model (injected transport), optionally use the Python REPL and durable writes, and commit one catalog-valid tree.

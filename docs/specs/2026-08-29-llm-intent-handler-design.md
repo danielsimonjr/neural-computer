@@ -3,7 +3,7 @@
 **Status:** Active (implementation 2026-08-29).
 **Date:** 2026-08-29
 **Scope:** Replace the stub as the production `NCIntentHandler`: compose an observation, call a model, optionally drive the Python REPL and durable writes, commit one catalog-valid `UITree`.
-**Supersedes:** Deferred item "Real Anthropic-backed intent handler" on the README roadmap and in `docs/plans/2026-04-15-neural-computer-v2-plan.md`.
+**Supersedes:** Deferred item "Real Anthropic-backed intent handler" on the README roadmap and in `docs/archive/2026-04-15-neural-computer-v2-plan.md`.
 **Depends on:** staging-buffer spec (shipped), Path C observer (shipped), compute REPL (shipped).
 
 ## Context

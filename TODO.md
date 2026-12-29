@@ -4,7 +4,7 @@ Work tracker for this repo. Per-repo tasks live here; workspace-level initiative
 `~/Github/TODO.md`. File a task as `- [ ]` BEFORE starting it, tick `- [x]` when it lands, and
 record what changed and why in `CHANGELOG.md`.
 
-## In progress
+## Landed
 
 - [x] **The documentation gate does not count exported constants.** `repo-tools docs check` counted
       functions, classes, interfaces and types, so 49 exported constants had no gate and 19 had no doc
@@ -27,9 +27,11 @@ record what changed and why in `CHANGELOG.md`.
 - [x] **The old dependency-graph generator is dead code.** `repo-tools map` makes the reports, and the
       script `docs:deps` is gone. Fix: remove `tools/create-dependency-graph`, the three devDependencies
       that only it used (`js-yaml`, `@types/js-yaml`, `tsx`) and the two ignore-list entries for `tools/`.
-- [ ] **MemoryJS 4.2.0 verification** — PR #26 (`chore/verify-memoryjs-4.2.0`), open, build check green.
-      This package is private and consumes MemoryJS through `file:../memoryjs`, so there is no version
-      range to bump; the work is proving the code is correct against 4.x and clearing both doc gates.
+- [x] **MemoryJS 4.2.0 verification** — PR #26 (`chore/verify-memoryjs-4.2.0`), merged as `0ed7d6c`
+      on 2026-09-15. This package is private and consumes MemoryJS through a sibling dependency
+      (`link:../memoryjs` since PR #47), so there is no version range to bump; the work was proving
+      the code is correct against 4.x and clearing both doc gates. CI has since pinned MemoryJS
+      v5.2.0 (`7f87b53`, PR #39). (done, PR #26 `0ed7d6c`)
 - [x] **`bun install` copies the whole `../memoryjs` folder, `.git` included, into `node_modules`.** The
       dependency `file:../memoryjs` makes bun copy the sibling folder by hard link: about 5,500 files,
       with the 2,353 files of its `.git`, `coverage`, `docs` and `benchmarks`. A write through one path
@@ -37,13 +39,20 @@ record what changed and why in `CHANGELOG.md`.
       mechanism by experiment, then add a guard that fails when a package folder below `node_modules`
       holds a `.git` entry, and run it in `bun run test` and in CI after the install step. Done: the
       dependency is `link:../memoryjs`, and the guard is `scripts/check-node-modules-clean.mjs`.
+- [x] **Documentation sweep, 2026-12-28.** Six completed or superseded plans moved to `docs/archive/`
+      with evidence notes; every broken reference fixed (README, AGENTS.md, CLAUDE.md, CHANGELOG.md,
+      specs, audits); `docs/README.md` and `scripts/README.md` added as indexes; TODO status corrected
+      (PR #26 merged, CI pin v5.2.0, SHOULD count 105). Verified: both doc gates pass and
+      `repo-tools map` output matches the committed reports. No CHANGELOG entry — the sweep task
+      forbids one.
 
-## Landed in PR #26 (awaiting merge)
+## Landed in PR #26 (merged as `0ed7d6c`, 2026-09-15)
 
 - [x] **CI was building against the WRONG MemoryJS major.** `.github/workflows/ci.yml` pinned the
       sibling checkout to `af11456` (v3.4.0) while every local run resolved `file:../memoryjs` to the
       4.2.0 clone. That pin is the only place a MemoryJS version is written down in this repo, so a
-      green CI proved nothing about 4.x. Now pinned to `2e10299` (v4.2.0). _Found mid-flight, by the
+      green CI proved nothing about 4.x. Now pinned to `2e10299` (v4.2.0); CI has since moved to
+      `7f87b53` (v5.2.0, PR #39). _Found mid-flight, by the
       first CI run on the branch — not plannable in advance._
 - [x] **The format gate held generated files to a hand-written style.** `.prettierignore` excluded the
       four generated JSON/YAML artifacts but not the three generated markdown reports that
@@ -59,8 +68,8 @@ record what changed and why in `CHANGELOG.md`.
 
 ## Deliberately left
 
-- [ ] **90 non-gated code-docs `SHOULD` findings.** A separate writing pass, far larger than this
-      verification warranted. Not a defect; the gate is at 0 MUST.
+- [ ] **105 non-gated code-docs `SHOULD` findings** (measured 2026-12-28; was 90). A separate writing
+      pass, far larger than this verification warranted. Not a defect; the gate is at 0 MUST.
 - [x] **No CI step runs either doc gate.** `ci.yml` ran typecheck, lint, test and build only, so
       architecture and code docs drifted unwatched between manual runs. This was the root cause of the
       9 findings PR #26 cleared. Fix: the job `docs` in `ci.yml` runs the claim check, the code-docs
@@ -80,4 +89,5 @@ record what changed and why in `CHANGELOG.md`.
   `compute/python-repl.ts`) gained documentation only — zero non-comment additions, zero deletions
   anywhere in `src/`.
 - **Maintainability:** improved — both doc gates at 0, attribution and stale stamps gone.
-- **LEFT:** the missing CI doc-gate step, above. Recorded rather than done.
+- **LEFT:** the missing CI doc-gate step, above. Recorded then; closed by PR #44 (`b53cab8`,
+  2026-12-04).

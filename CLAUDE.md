@@ -9,11 +9,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `docs/specs/2026-04-16-headless-dual-backend-design.md` — observer (shipped).
 - `docs/specs/2026-08-29-compute-rlm-repl-design.md` — Python REPL (shipped).
 - `docs/specs/2026-08-29-llm-intent-handler-design.md` — LLM intent handler (shipped).
-- `docs/plans/2026-04-15-neural-computer-v2-plan.md` — v1 plan; supersedes April-11.
+- `docs/archive/2026-04-15-neural-computer-v2-plan.md` — v1 plan (archived, shipped); superseded April-11.
 - `docs/architecture/OVERVIEW.md` — diagram and 13 invariants.
 - `CHANGELOG.md` and `docs/audits/` — traps not to re-introduce.
 
-New design work goes in `docs/specs/YYYY-MM-DD-<slug>.md` with a matching `docs/plans/` file before implementation.
+New design work goes in `docs/specs/YYYY-MM-DD-<slug>.md` with a matching `docs/plans/` file before implementation. Completed plans move to `docs/archive/`; `docs/README.md` is the index.
 
 ## Commands
 

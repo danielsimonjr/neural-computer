@@ -1,6 +1,6 @@
 # Ephemeral UI State in the Neural Computer Runtime
 
-**Status:** Shipped (v1, 2026-04-15). See `docs/plans/2026-04-15-neural-computer-v2-plan.md`.
+**Status:** Shipped (v1, 2026-04-15). See `docs/archive/2026-04-15-neural-computer-v2-plan.md`.
 **Date:** 2026-04-11
 **Scope:** How the Neural Computer runtime handles in-progress user input between renders.
 

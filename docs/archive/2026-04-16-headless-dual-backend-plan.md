@@ -1,3 +1,5 @@
+> Archived 2026-12-28: completed (evidence: Path C shipped 2026-04-16 — commits a370ab6 through 13fe89b).
+
 # Path C: Headless Dual-Backend Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use `superpowers:subagent-driven-development` (recommended) or `superpowers:executing-plans` to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
